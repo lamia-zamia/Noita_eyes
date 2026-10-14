@@ -1,0 +1,504 @@
+<html>
+    <head>
+        <meta content="text/html; charset=UTF-8" http-equiv="content-type">
+        <style type="text/css">
+            ol {
+                margin: 0;
+                padding: 0
+            }
+
+            table td,table th {
+                padding: 0
+            }
+
+            .c13 {
+                color: #1155cc;
+                font-weight: 400;
+                text-decoration: none;
+                vertical-align: baseline;
+                font-size: 11pt;
+                font-family: "Arial";
+                font-style: normal
+            }
+
+            .c0 {
+                color: #000000;
+                font-weight: 700;
+                text-decoration: none;
+                vertical-align: baseline;
+                font-size: 12pt;
+                font-family: "Arial";
+                font-style: normal
+            }
+
+            .c1 {
+                color: #1155cc;
+                font-weight: 400;
+                text-decoration: underline;
+                vertical-align: baseline;
+                font-size: 11pt;
+                font-family: "Arial";
+                font-style: normal
+            }
+
+            .c6 {
+                color: #000000;
+                font-weight: 400;
+                text-decoration: none;
+                vertical-align: baseline;
+                font-size: 11pt;
+                font-family: "Arial";
+                font-style: normal
+            }
+
+            .c7 {
+                color: #000000;
+                font-weight: 700;
+                text-decoration: none;
+                vertical-align: baseline;
+                font-size: 11pt;
+                font-family: "Arial";
+                font-style: normal
+            }
+
+            .c11 {
+                color: #000000;
+                text-decoration: none;
+                vertical-align: baseline;
+                font-size: 12pt;
+                font-family: "Arial";
+                font-style: italic
+            }
+
+            .c2 {
+                padding-top: 0pt;
+                padding-bottom: 0pt;
+                line-height: 1.15;
+                text-align: left;
+                height: 11pt
+            }
+
+            .c5 {
+                padding-top: 0pt;
+                padding-bottom: 0pt;
+                line-height: 1.15;
+                text-align: left
+            }
+
+            .c16 {
+                padding-top: 0pt;
+                padding-bottom: 0pt;
+                line-height: 1.15;
+                text-align: center
+            }
+
+            .c10 {
+                background-color: #ffffff;
+                max-width: 451.4pt;
+                padding: 72pt 72pt 72pt 72pt
+            }
+
+            .c17 {
+                orphans: 2;
+                widows: 2
+            }
+
+            .c3 {
+                color: inherit;
+                text-decoration: inherit
+            }
+
+            .c14 {
+                margin-left: 180pt;
+                text-indent: 36pt
+            }
+
+            .c4 {
+                color: #1155cc;
+                text-decoration: underline
+            }
+
+            .c15 {
+                font-style: italic
+            }
+
+            .c12 {
+                background-color: #ffffff
+            }
+
+            .c8 {
+                font-weight: 700
+            }
+
+            .c9 {
+                background-color: #00ff00
+            }
+
+            .title {
+                padding-top: 0pt;
+                color: #000000;
+                font-size: 26pt;
+                padding-bottom: 3pt;
+                font-family: "Arial";
+                line-height: 1.15;
+                page-break-after: avoid;
+                orphans: 2;
+                widows: 2;
+                text-align: left
+            }
+
+            .subtitle {
+                padding-top: 0pt;
+                color: #666666;
+                font-size: 15pt;
+                padding-bottom: 16pt;
+                font-family: "Arial";
+                line-height: 1.15;
+                page-break-after: avoid;
+                orphans: 2;
+                widows: 2;
+                text-align: left
+            }
+
+            li {
+                color: #000000;
+                font-size: 11pt;
+                font-family: "Arial"
+            }
+
+            p {
+                margin: 0;
+                color: #000000;
+                font-size: 11pt;
+                font-family: "Arial"
+            }
+
+            h1 {
+                padding-top: 20pt;
+                color: #000000;
+                font-size: 20pt;
+                padding-bottom: 6pt;
+                font-family: "Arial";
+                line-height: 1.15;
+                page-break-after: avoid;
+                orphans: 2;
+                widows: 2;
+                text-align: left
+            }
+
+            h2 {
+                padding-top: 18pt;
+                color: #000000;
+                font-size: 16pt;
+                padding-bottom: 6pt;
+                font-family: "Arial";
+                line-height: 1.15;
+                page-break-after: avoid;
+                orphans: 2;
+                widows: 2;
+                text-align: left
+            }
+
+            h3 {
+                padding-top: 16pt;
+                color: #434343;
+                font-size: 14pt;
+                padding-bottom: 4pt;
+                font-family: "Arial";
+                line-height: 1.15;
+                page-break-after: avoid;
+                orphans: 2;
+                widows: 2;
+                text-align: left
+            }
+
+            h4 {
+                padding-top: 14pt;
+                color: #666666;
+                font-size: 12pt;
+                padding-bottom: 4pt;
+                font-family: "Arial";
+                line-height: 1.15;
+                page-break-after: avoid;
+                orphans: 2;
+                widows: 2;
+                text-align: left
+            }
+
+            h5 {
+                padding-top: 12pt;
+                color: #666666;
+                font-size: 11pt;
+                padding-bottom: 4pt;
+                font-family: "Arial";
+                line-height: 1.15;
+                page-break-after: avoid;
+                orphans: 2;
+                widows: 2;
+                text-align: left
+            }
+
+            h6 {
+                padding-top: 12pt;
+                color: #666666;
+                font-size: 11pt;
+                padding-bottom: 4pt;
+                font-family: "Arial";
+                line-height: 1.15;
+                page-break-after: avoid;
+                font-style: italic;
+                orphans: 2;
+                widows: 2;
+                text-align: left
+            }
+        </style>
+    </head>
+    <body class="c10">
+        <div>
+            <p class="c2 c17">
+                <span class="c6"></span>
+            </p>
+        </div>
+        <p class="c5 c14">
+            <span class="c6">###</span>
+        </p>
+        <p class="c2">
+            <span class="c6"></span>
+        </p>
+        <p class="c16">
+            <span class="c0">PRESS RELEASE</span>
+        </p>
+        <p class="c5">
+            <span>FOR </span>
+            <span class="c6">IMMEDIATE RELEASE</span>
+        </p>
+        <p class="c5">
+            <span>Contact: </span>
+            <span class="c4">
+                <a class="c3" href="mailto:press@nollagames.com">press@nollagames.com</a>
+            </span>
+        </p>
+        <p class="c5">
+            <span>
+                <br>
+            </span>
+            <span class="c8 c11">Crayon Physics Deluxe, The Swapper, Environmental Station Alpha developers announce a new studio</span>
+        </p>
+        <p class="c2">
+            <span class="c11 c8"></span>
+        </p>
+        <p class="c5">
+            <span class="c8">HELSINKI, FINLAND &ndash;</span>
+            <span class="c8">13th July 2017</span>
+            <span class="c8">&nbsp;&ndash;</span>
+            <span class="c15 c8">Nolla Games</span>
+            <span class="c8">, an independent game studio formed by creators of the acclaimed indie titles </span>
+            <span class="c8 c15">Crayon Physics Deluxe</span>
+            <span class="c8">,</span>
+            <span class="c8">&nbsp;</span>
+            <span class="c15 c8">The Swapper</span>
+            <span class="c8">&nbsp;and </span>
+            <span class="c15 c8">Environmental Station Alpha</span>
+            <span class="c8">&nbsp;</span>
+            <span class="c8">announced </span>
+            <span class="c8">today its existence</span>
+        </p>
+        <p class="c2">
+            <span class="c7"></span>
+        </p>
+        <p class="c5">
+            <span class="c6">Operating under the radar for the past four years, Nolla Games was formed by Petri Purho, Olli Harjola and Arvi Teikari, independent game developers who have in total released over a hundred tiny, experimental games, along with some bigger titles.</span>
+        </p>
+        <p class="c2">
+            <span class="c6"></span>
+        </p>
+        <p class="c5">
+            <span>The announcement of the new studio coincides with the release of </span>
+            <span>mysterious</span>
+            <span>&nbsp;footage on YouTube, recorded inside </span>
+            <span class="c15">Nolla Games &rsquo;</span>
+            <span>&nbsp;</span>
+            <span>in-house </span>
+            <span class="c15">Falling Everything Engine</span>
+            <span>. The footage</span>
+            <span>&nbsp;sees</span>
+            <span class="c6">&nbsp;the studio &rsquo;s logo melting, burning, shattering, evaporating, eroding, corroding and exploding into tiny bits. </span>
+        </p>
+        <p class="c2">
+            <span class="c6"></span>
+        </p>
+        <p class="c5">
+            <span class="c6">Nolla Games is working on a new title that heavily utilizes the simulation enabled by the Falling Everything Engine. The team has been working on the game for the past four years and plans to announce it soon.</span>
+        </p>
+        <p class="c2">
+            <span class="c6"></span>
+        </p>
+        <p class="c5">
+            <span class="c15">Falling Everything Engine </span>
+            <span>is an in-house labor of love. A true love child. Handcrafted in the finest C++</span>
+            <span>&nbsp;without exceptions</span>
+            <span>, using only hand picked</span>
+            <span>,</span>
+            <span>&nbsp;organic</span>
+            <span>,</span>
+            <span class="c6">&nbsp;free license libraries. The engine allows large-scale, physics-based worlds, where everything consists of interactive, simulated pixels with varying chemical and physical properties: some are liquid, some are gas-like, some are sand, some form larger rigid bodies.</span>
+        </p>
+        <p class="c2">
+            <span class="c6 c9"></span>
+        </p>
+        <p class="c5">
+            <span>To celebrate the announcement of Nolla Games, Petri, Arvi and Olli are going to do a livestream on </span>
+            <span class="c4">
+                <a class="c3" href="https://www.twitch.tv/nollagames/">https://www.twitch.tv/nollagames</a>
+            </span>
+            <span class="c6">&nbsp;at 11 AM PST July 13, 2017. The three guys will be playing a random selection of the over 100 games that they &rsquo;ve created.</span>
+        </p>
+        <p class="c2">
+            <span class="c6 c9"></span>
+        </p>
+        <p class="c5">
+            <span class="c6">Mysterious in-engine footage:</span>
+        </p>
+        <p class="c5">
+            <span class="c4">
+                <a class="c3" href="https://www.youtube.com/watch?v=C9CBBpS_vKo">https://www.youtube.com/watch?v=C9CBBpS_vKo</a>
+            </span>
+        </p>
+        <p class="c2">
+            <span class="c6"></span>
+        </p>
+        <p class="c5">
+            <span>For more information please visit </span>
+            <span class="c4">
+                <a class="c3" href="http://nollagames.com">http://nollagames.com</a>
+            </span>
+        </p>
+        <p class="c2">
+            <span class="c6"></span>
+        </p>
+        <p class="c16">
+            <span class="c6">###</span>
+        </p>
+        <p class="c2">
+            <span class="c6"></span>
+        </p>
+        <p class="c5">
+            <span class="c7">About Petri Purho</span>
+        </p>
+        <p class="c5">
+            <span>Petri Purho is best known as the creator of the IGF Seumas McNally Grand Prize winning </span>
+            <span class="c4">
+                <a class="c3" href="http://crayonphysics.com">Crayon Physics Deluxe</a>
+            </span>
+            <span class="c6">. In his youth he also made a lot tiny freeware games. He has also made a bunch of board games, but he hasn &#39;t told about it to anyone. So please keep it a secret.</span>
+        </p>
+        <p class="c2">
+            <span class="c6"></span>
+        </p>
+        <p class="c5">
+            <span class="c7">About Olli Harjola</span>
+        </p>
+        <p class="c5">
+            <span>Olli is best known for </span>
+            <span class="c4">
+                <a class="c3" href="http://facepalmgames.com/the-swapper/">The Swapper</a>
+            </span>
+            <span>, an IndieCade award winning (among others) narrative-heavy puzzle game released in 2013. He sometimes goes to game jams to fix bugs on his new, secret programming language while he should be making games.</span>
+        </p>
+        <p class="c2">
+            <span class="c6"></span>
+        </p>
+        <p class="c5">
+            <span class="c7">About Arvi Teikari</span>
+        </p>
+        <p class="c5">
+            <span>Arvi Teikari is also known as </span>
+            <span class="c4">
+                <a class="c3" href="http://hempuli.com">Hempuli</a>
+            </span>
+            <span class="c6">. Over the years he has released a lot of tiny experimental games, so many in fact that he doesn &rsquo;t remember of all of them. One of the games he remembers making is Environmental Station Alpha. </span>
+        </p>
+        <p class="c2">
+            <span class="c6"></span>
+        </p>
+        <p class="c5">
+            <span class="c7">Contact</span>
+        </p>
+        <p class="c5">
+            <span>
+                Nolla Games<br>
+            </span>
+            <span class="c4">
+                <a class="c3" href="http://nollagames.com">http://nollagames.com</a>
+            </span>
+        </p>
+        <p class="c5">
+            <span class="c4">
+                <a class="c3" href="mailto:press@nollagames.com">press@nollagames.com</a>
+            </span>
+        </p>
+        <p class="c5">
+            <span class="c4">
+                <a class="c3" href="http://www.twitter.com/nollagames">@nollagames</a>
+            </span>
+        </p>
+        <p class="c2">
+            <span class="c1">
+                <a class="c3" href=""></a>
+            </span>
+        </p>
+        <p class="c5">
+            <span class="c7">Other Links</span>
+        </p>
+        <p class="c5">
+            <span>Crayon Physics Deluxe </span>
+            <span class="c4">
+                <a class="c3" href="http://crayonphysics.com">http://crayonphysics.com</a>
+            </span>
+        </p>
+        <p class="c5">
+            <span>Petri Purho </span>
+            <span class="c4">
+                <a class="c3" href="http://kloonigames.com">http://kloonigames.com</a>
+            </span>
+        </p>
+        <p class="c5">
+            <span>The Swapper / Olli Harjola </span>
+            <span class="c4">
+                <a class="c3" href="http://facepalmgames.com/the-swapper">http://facepalmgames.com/the-swapper</a>
+            </span>
+        </p>
+        <p class="c5">
+            <span>Environmental Station Alpha </span>
+            <span class="c4">
+                <a class="c3" href="http://hempuli.com/esa">http://hempuli.com/esa</a>
+            </span>
+        </p>
+        <p class="c5">
+            <span>Arvi Teikari </span>
+            <span class="c4">
+                <a class="c3" href="http://hempuli.com/esa">http://hempuli.com/</a>
+            </span>
+        </p>
+        <p class="c2">
+            <span class="c1"></span>
+        </p>
+        <p class="c5">
+            <span class="c7">Press kit</span>
+        </p>
+        <p class="c5">
+            <span class="c4">
+                <a class="c3" href="http://nollagames.com/press/">http://nollagames.com/press/</a>
+            </span>
+        </p>
+        <p class="c2">
+            <span class="c6"></span>
+        </p>
+        <p class="c16">
+            <span class="c6">###</span>
+        </p>
+        <p class="c2 c17">
+            <span class="c6"></span>
+        </p>
+    </body>
+</html>

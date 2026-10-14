@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eye Crib Tester — multi-cipher pin propagation</title>
+<style>
+  :root{
+    --bg:#05090c; --panel:#0a1218; --panel2:#0d1a22; --line:#12303a;
+    --ink:#c9f5e6; --dim:#5a6f74; --cyan:#22d3ee; --mint:#3ddc84;
+    --magenta:#f0abfc; --amber:#fbbf24; --err:#ff5c7a; --gold:#e7c66b; --blue:#4a9eff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:13px/1.5 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;padding:20px 22px 90px}
+  h1{font-size:16px;letter-spacing:.5px;margin:0 0 2px}
+  .sub{color:var(--dim);font-size:12px;margin-bottom:16px;max-width:1100px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+  .eyebrow{color:var(--cyan);text-transform:uppercase;letter-spacing:1.5px;font-size:11px;margin-bottom:10px}
+  label.tog{color:var(--dim);font-size:12px;margin-right:14px;cursor:pointer;user-select:none}
+  input[type=text],select{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:6px 8px;font:inherit}
+  input.pos{width:56px} input#injOrder{width:100%;letter-spacing:1px}
+  button{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:6px 10px;font:inherit;cursor:pointer}
+  button:hover{border-color:var(--cyan);color:var(--cyan)}
+  button.rm{padding:4px 8px;color:var(--err);border-color:#3a1520}
+  .place-row{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+  .place-row .idx{color:var(--gold);width:18px;text-align:right}
+  .hint{color:var(--dim);font-size:11px}
+  .cwrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:#04080b}
+  table.corpus{border-collapse:collapse;font-size:11px}
+  table.corpus td{padding:0;text-align:center}
+  td.lab{color:var(--dim);text-align:right;padding:0 8px;white-space:nowrap;position:sticky;left:0;background:#04080b;font-size:11px}
+  .cell{width:15px;height:19px;display:flex;align-items:center;justify-content:center;color:var(--dim);cursor:pointer;border-right:1px solid #0a161c;position:relative}
+  .cell:hover{outline:1px solid var(--cyan);z-index:5}
+  .rule{width:15px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none}
+  .rule span{writing-mode:vertical-rl;text-orientation:upright;font-size:9px;letter-spacing:-2px;line-height:1;color:#46585c}
+  .rule.ten span{color:var(--cyan);font-weight:700} .rule.five span{color:var(--amber)}
+  .cell.crib{background:#123;color:var(--amber);font-weight:600}
+  .cell.dec{color:var(--mint)}
+  .cell.pinned{background:#07211a}
+  .cell.clash{background:#3a1520;color:var(--err)}
+  .cell.anchor{outline:2px solid var(--gold);z-index:4}
+  .cell.depth{box-shadow:inset 0 -2px 0 var(--magenta)}
+  .cell.isoT{border-top:2px solid var(--blue)} .cell.isoB{border-bottom:2px solid var(--blue)}
+  .cell.isoL{border-left:2px solid var(--blue)} .cell.isoR{border-right:2px solid var(--blue)}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+  .card{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+  .card h3{margin:0 0 2px;font-size:13px} .card .tier{color:var(--dim);font-size:10px;text-transform:uppercase;letter-spacing:1px}
+  .stat{display:flex;justify-content:space-between;margin-top:8px;font-size:12px} .stat .k{color:var(--dim)}
+  .ok{color:var(--mint)} .bad{color:var(--err)} .warn{color:var(--amber)} .big{font-size:18px}
+  .note{color:var(--dim);font-size:11px;margin-top:8px;line-height:1.55}
+  .banner{background:#1a1030;border:1px solid #3a2a5a;color:var(--magenta);border-radius:8px;padding:10px 12px;margin-bottom:12px;font-size:12px;display:none}
+  .banner.on{display:block}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .seg button{border:0;border-radius:0;border-right:1px solid var(--line)} .seg button:last-child{border-right:0}
+  .seg button.active{background:#07211a;color:var(--mint)}
+  code{color:var(--gold)}
+  .math{border-left:2px solid var(--line);padding:2px 0 2px 12px;margin:10px 0}
+  .math .eq{color:var(--ink)} .math .lbl{color:var(--cyan);font-size:11px;text-transform:uppercase;letter-spacing:1px}
+  .math .kv{color:var(--mint)} .math .av{color:var(--amber)}
+  .blue{color:var(--blue)}
+</style>
+</head>
+<body>
+<h1>Eye Crib Tester</h1>
+<div class="sub">Drop a crib set anywhere in the corpus. Each surviving cipher family propagates the pins under <b>its own math</b> and back-decrypts everywhere the implied key forces a value. Consistency is necessary, not sufficient — a correct crib cascades into readable plaintext across the whole corpus.</div>
+
+<div class="panel">
+  <div class="eyebrow">Injection &nbsp;·&nbsp; <span style="color:var(--dim);text-transform:none;letter-spacing:0">alphabet order — index = value. The plaintext letter&rarr;value map is an unknown; this is the hypothesis. Edit it, preset it, or randomize it.</span></div>
+  <input type="text" id="injOrder" spellcheck="false" autocomplete="off">
+  <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+    <button id="pA">A-Z a-z 0-9 sym</button>
+    <button id="pB">Z-A z-a 9-0 sym</button>
+    <button id="pASCII">ASCII</button>
+    <button id="pB64">base64</button>
+    <button id="pRand">🎲 randomize</button>
+    <span class="hint" id="injStatus" style="margin-left:8px"></span>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="eyebrow">Crib set &nbsp;·&nbsp; <span style="color:var(--dim);text-transform:none;letter-spacing:0">any phrase at any message + offset; <code>.</code> = wildcard letter; add as many as you like</span></div>
+  <div id="places"></div>
+  <div style="margin-top:6px"><button id="addPlace">+ add crib</button>
+    <span class="hint" style="margin-left:12px">Click a ruler tick or a cell below to set the offset of the crib you're editing.</span></div>
+</div>
+
+<div class="panel">
+  <div class="eyebrow">Options</div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center">
+    <label class="tog"><input type="checkbox" class="cip" value="pure_pos" checked> pure σ+</label>
+    <label class="tog"><input type="checkbox" class="cip" value="pure_neg" checked> beaufort σ−</label>
+    <label class="tog"><input type="checkbox" class="cip" value="pmp" checked> pmp (base/msg)</label>
+    <label class="tog"><input type="checkbox" class="cip" value="trifid" checked> Trifid P4</label>
+    &nbsp;<span class="hint">drift:</span>
+    <span class="seg" id="drift"><button data-d="-1">−1</button><button data-d="0">0</button><button data-d="1" class="active">+1</button></span>
+    <span class="hint">Trifid phase:</span>
+    <span class="seg" id="phase"><button data-p="0" class="active">0</button><button data-p="1">1</button><button data-p="2">2</button><button data-p="3">3</button></span>
+    <label class="tog"><input type="checkbox" id="depthTog"> depth detector</label>
+    <label class="tog"><input type="checkbox" id="isoTog" checked> colored isomorph boxes</label>
+    <label class="tog"><input type="checkbox" id="sharedTog" checked> shared openings (in-depth)</label>
+    <label class="tog"><input type="checkbox" id="stutTog" checked> stutter (E4↔E5)</label>
+    <label class="tog"><input type="checkbox" id="b64Tog"> base64 → ASCII panel</label>
+  </div>
+</div>
+
+<div id="depthBanner" class="banner"></div>
+
+<div class="panel">
+  <div class="eyebrow">Corpus &nbsp;·&nbsp; <span style="color:var(--dim);text-transform:none;letter-spacing:0">click a ruler tick / cell to set crib offset</span></div>
+  <div style="margin-bottom:10px" class="hint">
+    Overlay decryption from:
+    <span class="seg" id="viewEngine">
+      <button data-e="none" class="active">glyphs</button>
+      <button data-e="pure_pos">pure σ+</button><button data-e="pure_neg">beaufort</button>
+      <button data-e="pmp">pmp</button><button data-e="trifid">Trifid P4</button>
+    </span>
+    &nbsp; <span style="color:var(--mint)">green</span>=decrypted · <span style="color:var(--amber)">amber</span>=crib · <span style="color:var(--err)">red</span>=clash · <span style="color:var(--magenta)">magenta underline</span>=in-depth · <span class="blue">blue box</span>=identified isomorph
+  </div>
+  <div class="cwrap"><table class="corpus" id="grid"></table></div>
+  <div id="isoLegend" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11px"></div>
+</div>
+
+<div class="panel" id="b64Panel" style="display:none">
+  <div class="eyebrow">base64 → ASCII &nbsp;·&nbsp; <span style="color:var(--dim);text-transform:none;letter-spacing:0">decrypted values (0–63) read as base64 sextets, decoded 4→3 to ASCII; <code>.</code> = unknown / non-base64 / undecoded</span></div>
+  <div id="b64Out" style="font-size:11px;line-height:1.7;white-space:pre-wrap;word-break:break-all"></div>
+</div>
+
+<div class="panel">
+  <div class="eyebrow">Per-cipher result</div>
+  <div class="cards" id="cards"></div>
+</div>
+
+<div class="panel">
+  <div class="eyebrow">Math · known variables · assumed variables &nbsp;<span class="hint" style="text-transform:none;letter-spacing:0">— <span class="kv">green</span> = known from ciphertext+crib, <span class="av">amber</span> = assumed / solved-for</span></div>
+  <div id="mathdoc"></div>
+</div>
+
+<script>
+const LABELS=["East 1", "West 1", "East 2", "West 2", "East 3", "West 3", "East 4", "West 4", "East 5"];
+const CORPUS_STR=[
+  "Rb%P^-k=8]Jfb^@.q(/n\"=-Q!prH_q53 HSa:.5fOLPJ3P-O3Qh?%8#K[cAQI\\5:>%94g+jX$j3g$SIKphV_oq/0L?>,AY<-`KP",
+  "pb%P^-k=8]Jfb^@.q(/n\"=-Q!=+>Tq53 9:V4.5fOLPJ3P-O3QL:[m`Ko<h`!>i7c&A9`qdN1D-15d-)NcYB^r/*i^\"+ahEL*Kd^)B2",
+  "Db%P^-k=8]Jfb^@.q(/n\"=-Q!elT)Pbp6`YHQn#0X3OHp&-`=Q`_&Q?-0*M8:m*\\q]BVf5/$bmJE>6 +IhY47YaI72hJ%#:n(%VMm9`]0LVS4_9+:MU\\FB",
+  "lb%QkVeN@!J\\:PRp@8W]O,5,QVB9D/XW4)(^-r)L=\\UrJp%Kg#pmOnB9^2*Q^`Tq+b^-O1Tf:7@?`7C@R&!9(EOK:ladp1'M_.U_\\0",
+  "_b%QkV\"\\=HnO\\kcg\\\"a'O.Mj[Ip-\\-q6CRHG\"[P?l\"pk!Xc+5(HaMkWG\\J-#6Y\"&Z)f!ZX_d9o'43`\"bi>g0,>aE4-6_2N`[Iqr6nDO1$&1%Do_!`e/K$ZX?.`Z2Lne! N4gi9C(8",
+  "Bb%QkV7j+-<:3PcYE\\B<j*1@+23K3qJ$^)NQ@SlZ$KO1co5@L0>E:<IdYBS*ef(&NK2GOK/-A>C^E E%FWE-H9)5+`%oJd+g+P#c]H6.CR]G+\"bQSU1iDkjV8>Vf",
+  ";b%QkV\"\\=H\"W)/[2d#D%OmLF!2<l$B\\_Zp1VokPVW3^`.OSfk%+OMZdeo9FMiOdRBMn:oY$X6\\2kK\\[c_JQAHaom'#:^?n:YeH$7:-cJFh+Ga\\9&pbdm[n3",
+  "mb%QkV\"\\=H\"W)/[2d#D%O\\5p!hW0rCY3!b2;G1jqG.n 9aKb`Fq78RY>gk:dVYXRgi.5(@:_%E3KbOUBb7i?VFmc+_o&65Sej5%1cE=5\\.rL>$4JC!?VN4H>",
+  "Ab%QkV\"\\=H\"W)/[2d#D%OA5[L2<l[B\\_o;,V%QPVWT^he*Y6ZPcU'B@>?3:(BN'>gWBkV)&\\%79MJp9,6l4S^5H)I*Li(Afi&?5h%H]SJb`j]9_J8I",
+];
+const N=83;
+const CORPUS=CORPUS_STR.map(s=>[...s].map(c=>c.charCodeAt(0)-32));
+const CLEN=CORPUS.reduce((a,m)=>a+m.length,0);
+const ISO=[["#1",1,34,18,"A"],["#1",1,64,18,"A"],["#1",2,39,18,"A"],["#1",2,74,18,"A"],["#2+",6,68,33,"A"],["#2+",7,71,33,"A"],["#2",6,68,30,"A"],["#2",7,71,30,"A"],["#2",8,69,30,"A"],["#F",0,30,19,"A"],["#F",1,30,19,"A"],["#F",2,35,19,"A"],["#M",0,40,9,"A"],["#M",0,68,9,"A"],["#M",1,40,9,"A"],["#M",1,70,9,"A"],["#M",2,45,9,"A"],["#M",2,80,9,"A"],["#C0",2,39,24,"A"],["#C0",2,74,24,"A"],["#C1",1,34,26,"A"],["#C1",1,64,26,"A"],["#S",7,36,31,"A"],["#S",8,35,31,"A"],["#2-",4,64,25,"B"],["#2-",6,73,25,"B"],["#2-",7,76,25,"B"],["#2-",8,74,25,"B"],["#M-",0,40,8,"B"],["#M-",0,68,8,"B"],["#M-",1,40,8,"B"],["#M-",1,70,8,"B"],["#M-",2,45,8,"B"],["#M-",2,80,8,"B"],["#M-",4,101,8,"B"],["#3+",6,51,15,"B"],["#3+",8,52,15,"B"],["#3",6,51,12,"B"],["#3",7,53,12,"B"],["#3",8,52,12,"B"],["#4",3,18,14,"C"],["#4",4,24,14,"C"],["#4",5,23,14,"C"]];
+
+const mod=(a,m=N)=>((a%m)+m)%m;
+function modpow(b,e,m){b=mod(b,m);let r=1;while(e>0){if(e&1)r=r*b%m;b=b*b%m;e>>=1;}return r;}
+const modinv=x=>modpow(mod(x),N-2,N);
+
+const UP="ABCDEFGHIJKLMNOPQRSTUVWXYZ", LOW="abcdefghijklmnopqrstuvwxyz", DIG="0123456789";
+const SYM21=" !\"#$%&'()*+,-./:;<=>";
+const PRESET_A = UP+LOW+DIG+SYM21;
+const PRESET_B = [...UP].reverse().join("")+[...LOW].reverse().join("")+[...DIG].reverse().join("")+SYM21;
+const PRESET_ASCII = Array.from({length:N},(_,v)=>String.fromCharCode(v+32)).join("");
+// base64 alphabet (values 0-63) padded to 83; values >=64 are non-base64 (decode as unknown)
+const B64="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+const PRESET_B64 = (B64+"=!\"#$%&'()*,-.:;<>?@").slice(0,N);
+// per-class colors approximating the community image, so boxes map 1:1 to its legend
+const ICOL={"#1":"#e0203a","#C0":"#8b1a2a","#2-":"#1f6b5c","#2+":"#8b3fc0","#2":"#159b8a",
+  "#C1":"#2fa84f","#M-":"#3a6ff0","#S":"#1f8f6b","#F":"#9a8a2a","#3":"#5aa0ff","#3+":"#b0a53f",
+  "#M":"#f08a1e","#4":"#e05ad0"};
+// shared opening blocks — IDENTICAL ciphertext across messages (in depth), anchored at pos 1.
+// [family, msg, start, len]. P = b%P^… branch (E1/W1/E2); Q = b%QkV… branch (the other six).
+const SHARED=[["P",0,1,24],["P",1,1,24],["P",2,1,24],
+  ["Q",3,1,5],["Q",4,1,9],["Q",5,1,5],["Q",6,1,20],["Q",7,1,20],["Q",8,1,20]];
+const SCOL={"P":"#c0392b","Q":"#16a085"};
+// stutter: E4 & E5 are in depth over 2<l · B\_ ; they differ only at pos 28 ($ vs [) — the stutter point.
+// [msg, start, len, isPoint]  isPoint=1 -> dashed marker on the single differing glyph
+const STUTTER=[[6,25,3,0],[6,28,1,1],[6,29,3,0],[8,25,3,0],[8,28,1,1],[8,29,3,0]];
+const STUTCOL="#9aa4ad";
+function buildInj(order){
+  const f={}, g={}; const arr=[...order];
+  arr.forEach((ch,v)=>{ if(v<N){ if(f[ch]===undefined)f[ch]=v; if(g[v]===undefined)g[v]=ch; }});
+  return {toVal:ch=>f[ch], toChar:v=>{v=mod(v);return g[v]!==undefined?g[v]:"·";}, order,
+          dup:(new Set(arr.slice(0,N))).size!==Math.min(arr.length,N), len:arr.length};
+}
+
+function solveMod(numVars, eqs){
+  const rows=eqs.map(eq=>{ const r=new Array(numVars+1).fill(0);
+    for(const k in eq.c) r[k]=mod(eq.c[k]); r[numVars]=mod(eq.rhs); return r; });
+  const piv=[]; let rank=0;
+  for(let col=0; col<numVars && rank<rows.length; col++){
+    let p=-1; for(let i=rank;i<rows.length;i++) if(rows[i][col]){p=i;break;}
+    if(p<0) continue;
+    [rows[rank],rows[p]]=[rows[p],rows[rank]];
+    const inv=modinv(rows[rank][col]);
+    for(let j=col;j<=numVars;j++) rows[rank][j]=mod(rows[rank][j]*inv);
+    for(let i=0;i<rows.length;i++) if(i!==rank && rows[i][col]){ const f=rows[i][col];
+      for(let j=col;j<=numVars;j++) rows[i][j]=mod(rows[i][j]-f*rows[rank][j]); }
+    piv.push(col); rank++;
+  }
+  for(let i=0;i<rows.length;i++){ let z=true; for(let j=0;j<numVars;j++) if(rows[i][j]){z=false;break;}
+    if(z && rows[i][numVars]) return {ok:false}; }
+  const sol=new Array(numVars).fill(0), known=new Array(numVars).fill(false);
+  piv.forEach((col,r)=>{ sol[col]=rows[r][numVars]; known[col]=true; });
+  return {ok:true, sol, known};
+}
+
+function clashCellsFor(pred){ const s=new Set();
+  places.forEach(p=>{ for(let j=0;j<p.word.length;j++){ if(p.word[j]===null) continue;
+    const t=p.start+j; if(t>=0&&t<CORPUS[p.m].length && pred(CORPUS[p.m][t])) s.add(p.m+":"+t); }}); return s; }
+
+function engineLinear(sign, drift, withBase, places, inj){
+  let placed=0, skipped=0;
+  if(!withBase){
+    const q={}; let clashG=null;
+    for(const pl of places) for(let j=0;j<pl.word.length;j++){
+      const ch=pl.word[j]; if(ch===null) continue;
+      const t=pl.start+j; if(t<0||t>=CORPUS[pl.m].length) continue;
+      const p=inj.toVal(ch); if(p===undefined){skipped++;continue;}
+      const g=CORPUS[pl.m][t], slot=mod(sign*p+drift*t); placed++;
+      if(q[g]!==undefined && q[g]!==slot){ clashG=g; } else q[g]=slot;
+    }
+    if(clashG!==null){ const cg=clashG;
+      return {ok:false, contradiction:"glyph "+cg+" ('"+String.fromCharCode(cg+32)+"') forced to two positions", placed, skipped, clashCells:clashCellsFor(x=>x===cg)}; }
+    const decrypt=new Map(), decVal=new Map(), pinnedSet=new Set(Object.keys(q).map(Number));
+    for(let m=0;m<9;m++) for(let t=0;t<CORPUS[m].length;t++){ const g=CORPUS[m][t];
+      if(q[g]!==undefined){ const val=mod(sign*(q[g]-drift*t)); decrypt.set(m+":"+t, inj.toChar(val)); decVal.set(m+":"+t, val); } }
+    return {ok:true, placed, skipped, pinned:Object.keys(q).length, cover:decrypt.size, decrypt, decVal, pinnedSet};
+  }
+  const gi={}, bi={}; let nv=0;
+  const gidx=g=>{if(gi[g]===undefined)gi[g]=nv++;return gi[g];};
+  const bidx=m=>{if(bi[m]===undefined)bi[m]=nv++;return bi[m];};
+  const eqs=[];
+  for(const pl of places) for(let j=0;j<pl.word.length;j++){
+    const ch=pl.word[j]; if(ch===null) continue;
+    const t=pl.start+j; if(t<0||t>=CORPUS[pl.m].length) continue;
+    const p=inj.toVal(ch); if(p===undefined){skipped++;continue;}
+    const g=CORPUS[pl.m][t]; placed++;
+    const c={}; c[gidx(g)]=1; c[bidx(pl.m)]=-1;
+    eqs.push({c, rhs:mod(sign*p+drift*t)});
+  }
+  if(!placed) return {ok:true, placed:0, skipped, pinned:0, cover:0, decrypt:new Map(), pinnedSet:new Set()};
+  const res=solveMod(nv,eqs);
+  if(!res.ok) return {ok:false, contradiction:"linear system inconsistent (a glyph forced to two positions across placements)", placed, skipped, clashCells:new Set()};
+  const q={}; for(const g in gi){ if(res.known[gi[g]]) q[g]=res.sol[gi[g]]; }
+  const base={}; for(const m in bi){ base[m]=res.sol[bi[m]]; }
+  const usable=new Set(Object.keys(bi).map(Number));
+  // union-find: a decryption is only valid where the glyph and the message's base
+  // are in the SAME connected component (else two independent gauge constants leak).
+  const parent=Array.from({length:nv},(_,i)=>i);
+  const find=x=>{while(parent[x]!==x){parent[x]=parent[parent[x]];x=parent[x];}return x;};
+  for(const eq of eqs){ const ks=Object.keys(eq.c).map(Number); if(ks.length>=2) parent[find(ks[0])]=find(ks[1]); }
+  const decrypt=new Map(), decVal=new Map(), pinnedSet=new Set(Object.keys(q).map(Number));
+  for(let m=0;m<9;m++){ if(!usable.has(m)) continue; const bm=base[m]||0, bvar=bi[m];
+    for(let t=0;t<CORPUS[m].length;t++){ const g=CORPUS[m][t];
+      if(q[g]!==undefined && gi[g]!==undefined && find(gi[g])===find(bvar)){ const val=mod(sign*(q[g]-bm-drift*t)); decrypt.set(m+":"+t, inj.toChar(val)); decVal.set(m+":"+t, val); } } }
+  return {ok:true, placed, skipped, pinned:Object.keys(q).length, cover:decrypt.size, decrypt, decVal, pinnedSet,
+    extra:"base-anchored: "+[...usable].map(i=>LABELS[i]).join(", ")+" (other messages need shared glyphs / depth to link bases)"};
+}
+
+const toD5=v=>[Math.floor(v/25)%5,Math.floor(v/5)%5,v%5];
+const frD5=d=>d[0]*25+d[1]*5+d[2];
+function trifidInputStream(vals, phase){
+  const out=new Array(vals.length).fill(-1);
+  const first=phase>0?phase:0, segs=[];
+  if(first>0) segs.push([0,first]);
+  for(let s=first;s<vals.length;s+=4) segs.push([s,Math.min(s+4,vals.length)]);
+  for(const seg of segs){ const a=seg[0], b=seg[1], bl=b-a, stream=[];
+    for(let k=a;k<b;k++){ const d=toD5(vals[k]); stream.push(d[0],d[1],d[2]); }
+    const rows=[stream.slice(0,bl),stream.slice(bl,2*bl),stream.slice(2*bl,3*bl)];
+    for(let j=0;j<bl;j++) out[a+j]=frD5([rows[0][j],rows[1][j],rows[2][j]]);
+  }
+  return out;
+}
+function engineTrifid(places, inj, phase){
+  const stream=CORPUS.map(m=>trifidInputStream(m,phase));
+  const S={}; let placed=0, skipped=0, clashTri=null;
+  for(const pl of places) for(let j=0;j<pl.word.length;j++){
+    const ch=pl.word[j]; if(ch===null) continue;
+    const t=pl.start+j; if(t<0||t>=CORPUS[pl.m].length) continue;
+    const tri=stream[pl.m][t]; placed++;
+    if(S[tri]!==undefined && S[tri]!==ch){ clashTri=tri; } else S[tri]=ch;
+  }
+  const dbp=[0,1,2,3].map(ph=>{ const s=CORPUS.map(m=>trifidInputStream(m,ph));
+    const d=new Set(); s.forEach(m=>m.forEach(v=>d.add(v))); return d.size; });
+  if(clashTri!==null) return {ok:false, contradiction:"input-trigram "+clashTri+" forced to two letters", placed, skipped,
+    clashCells:new Set(), extra:"distinct trigrams by phase [0,1,2,3]: ["+dbp.join(", ")+"]"};
+  const decrypt=new Map();
+  for(let m=0;m<9;m++) for(let t=0;t<CORPUS[m].length;t++){ const tri=stream[m][t];
+    if(S[tri]!==undefined) decrypt.set(m+":"+t, S[tri]); }
+  return {ok:true, placed, skipped, pinned:Object.keys(S).length, cover:decrypt.size, decrypt, pinnedSet:new Set(),
+    extra:"distinct input-trigrams by phase [0,1,2,3] = ["+dbp.join(", ")+"] of 125 (lowest ⇒ most Trifid-viable); phase "+phase+" ⇒ "+dbp[phase]};
+}
+
+const ENGINES={
+  pure_pos:{name:"Pure σ+",tier:"linear · absolute pins",run:(pl,inj)=>engineLinear(+1,DRIFT,false,pl,inj)},
+  pure_neg:{name:"Beaufort σ−",tier:"linear · absolute pins",run:(pl,inj)=>engineLinear(-1,DRIFT,false,pl,inj)},
+  pmp:{name:"pmp (per-msg base)",tier:"linear · GF(83) solve",run:(pl,inj)=>engineLinear(+1,DRIFT,true,pl,inj)},
+  trifid:{name:"Trifid P4",tier:"fractionation · keyless inverse",run:(pl,inj)=>engineTrifid(pl,inj,PHASE)},
+};
+
+function depthRuns(minLen=6){ const runs=[];
+  for(let a=0;a<9;a++) for(let b=a+1;b<9;b++){ const A=CORPUS[a],B=CORPUS[b],L=Math.min(A.length,B.length); let s=-1;
+    for(let t=0;t<=L;t++){ const eq=t<L&&A[t]===B[t]; if(eq&&s<0)s=t; else if(!eq&&s>=0){ if(t-s>=minLen)runs.push({a,b,s,e:t}); s=-1; } } }
+  return runs; }
+function nearIdentical(minSpan=15, maxDiffRate=0.30){ const pairs=[];
+  for(let a=0;a<9;a++)for(let b=a+1;b<9;b++){ const A=CORPUS[a],B=CORPUS[b],L=Math.min(A.length,B.length);
+    let bs=0,be=0,bl=0;
+    for(let s=0;s<L;s++){ let diff=0; for(let e=s+1;e<=L;e++){ if(A[e-1]!==B[e-1])diff++;
+      if(diff/(e-s)<=maxDiffRate && e-s>bl){bl=e-s;bs=s;be=e;} } }
+    if(bl>=minSpan){ let d=0; for(let t=bs;t<be;t++) if(A[t]!==B[t])d++; pairs.push({a,b,s:bs,e:be,diff:d,len:be-bs}); } }
+  return pairs.sort((x,y)=>y.len-x.len); }
+
+const $=id=>document.getElementById(id);
+let places=[{word:[],start:25,m:6,raw:""}];
+let editing=0, PHASE=0, DRIFT=1, viewEngine="none", lastResults={};
+let cribCells=new Set(), clashCells=new Set();
+const parseWord=raw=>[...raw].map(c=>c==="."?null:c);
+
+function renderPlaces(){
+  const host=$("places"); host.innerHTML="";
+  places.forEach((p,i)=>{
+    const row=document.createElement("div"); row.className="place-row";
+    row.innerHTML=`<span class="idx">${i+1}</span>`;
+    const w=document.createElement("input"); w.type="text"; w.value=p.raw; w.style.width="230px"; w.placeholder="plaintext… (. = wildcard)";
+    w.addEventListener("input",()=>{p.raw=w.value;p.word=parseWord(w.value);recompute();});
+    w.addEventListener("focus",()=>editing=i);
+    const msg=document.createElement("select");
+    LABELS.forEach((l,mi)=>{const o=document.createElement("option");o.value=mi;o.textContent=l;if(mi===p.m)o.selected=true;msg.appendChild(o);});
+    msg.addEventListener("change",()=>{p.m=+msg.value;recompute();});
+    const at=document.createElement("span");at.className="hint";at.textContent="@";
+    const pos=document.createElement("input");pos.type="text";pos.className="pos";pos.value=p.start;
+    pos.addEventListener("input",()=>{p.start=parseInt(pos.value)||0;recompute();});
+    const rm=document.createElement("button");rm.className="rm";rm.textContent="✕";
+    rm.addEventListener("click",()=>{places.splice(i,1);if(!places.length)places.push({word:[],start:0,m:0,raw:""});editing=0;renderPlaces();recompute();});
+    row.append(w,msg,at,pos,rm); host.appendChild(row);
+  });
+}
+
+function buildGrid(){
+  const g=$("grid"); g.innerHTML="";
+  const maxLen=Math.max(...CORPUS.map(m=>m.length));
+  const eng=lastResults[viewEngine];
+  const isoOn=$("isoTog").checked, depthOn=$("depthTog").checked, sharedOn=$("sharedTog").checked, stutOn=$("stutTog").checked;
+  const p0=places[editing];
+  const hr=document.createElement("tr");
+  const hl=document.createElement("td"); hl.className="lab"; hl.textContent="pos →"; hr.appendChild(hl);
+  for(let t=0;t<maxLen;t++){ const td=document.createElement("td");
+    const r=document.createElement("div"); r.className="rule"+(t%10===0?" ten":(t%5===0?" five":""));
+    r.innerHTML="<span>"+t+"</span>"; r.title="position "+t;
+    r.addEventListener("click",()=>{ const p=places[editing]||places[0]; p.start=t; renderPlaces(); recompute(); });
+    td.appendChild(r); hr.appendChild(td); }
+  g.appendChild(hr);
+  for(let m=0;m<9;m++){
+    const tr=document.createElement("tr");
+    const lab=document.createElement("td"); lab.className="lab"; lab.textContent=LABELS[m]; tr.appendChild(lab);
+    for(let t=0;t<CORPUS[m].length;t++){
+      const td=document.createElement("td"); const cell=document.createElement("div");
+      cell.className="cell"; cell.title=LABELS[m]+" · pos "+t+" · glyph "+CORPUS[m][t];
+      const key=m+":"+t;
+      let txt=String.fromCharCode(CORPUS[m][t]+32);
+      if(viewEngine!=="none" && eng && eng.decrypt && eng.decrypt.has(key)){txt=eng.decrypt.get(key);cell.classList.add("dec");}
+      if(txt===" ") txt="·";                       // value-0 space shown faintly so counting matches the image
+      cell.textContent=txt;
+      if(cribCells.has(key)) cell.classList.add("crib");
+      if(clashCells.has(key)) cell.classList.add("clash");
+      if(eng && eng.pinnedSet && eng.pinnedSet.has(CORPUS[m][t])) cell.classList.add("pinned");
+      if(p0 && p0.m===m && t===p0.start) cell.classList.add("anchor");
+      cell.addEventListener("click",()=>{ const p=places[editing]||places[0]; p.m=m; p.start=t; renderPlaces(); recompute(); });
+      td.appendChild(cell); tr.appendChild(td);
+    }
+    g.appendChild(tr);
+  }
+  if(isoOn) ISO.forEach(row=>{ const id=row[0],m=row[1],s=row[2],len=row[3], col=ICOL[id]||"#4a9eff";
+    for(let t=s;t<s+len && t<CORPUS[m].length;t++){
+      const c=g.querySelector(`tr:nth-child(${m+2}) td:nth-child(${t+2}) .cell`); if(!c)continue;
+      c.style.borderTop="2px solid "+col; c.style.borderBottom="2px solid "+col;
+      if(t===s)c.style.borderLeft="2px solid "+col;
+      if(t===s+len-1||t===CORPUS[m].length-1)c.style.borderRight="2px solid "+col;
+      if(!c.title.includes("iso:")) c.title+=" · iso:"+id; }});
+  if(sharedOn) SHARED.forEach(row=>{ const fam=row[0],m=row[1],s=row[2],len=row[3], col=SCOL[fam];
+    for(let t=s;t<s+len && t<CORPUS[m].length;t++){
+      const c=g.querySelector(`tr:nth-child(${m+2}) td:nth-child(${t+2}) .cell`); if(!c)continue;
+      if(!c.classList.contains("crib")) c.style.background=col+"2e";
+      c.style.borderTop="2px solid "+col; c.style.borderBottom="2px solid "+col;
+      if(t===s)c.style.borderLeft="2px solid "+col;
+      if(t===s+len-1||t===CORPUS[m].length-1)c.style.borderRight="2px solid "+col;
+      c.title+=" · shared:"+(fam==="P"?"b%P^…":"b%QkV…"); }});
+  if(stutOn) STUTTER.forEach(row=>{ const m=row[0],s=row[1],len=row[2],pt=row[3], col=STUTCOL, bs=(pt?"2px dashed ":"2px solid ")+col;
+    for(let t=s;t<s+len && t<CORPUS[m].length;t++){
+      const c=g.querySelector(`tr:nth-child(${m+2}) td:nth-child(${t+2}) .cell`); if(!c)continue;
+      if(!c.classList.contains("crib")) c.style.background=col+(pt?"3a":"22");
+      c.style.borderTop=bs; c.style.borderBottom=bs;
+      if(t===s)c.style.borderLeft=bs;
+      if(t===s+len-1)c.style.borderRight=bs;
+      c.title+=pt?" · stutter-point (E4 $ / E5 [)":" · stutter"; }});
+  if(depthOn) depthRuns(6).forEach(r=>{ for(const mm of [r.a,r.b]) for(let t=r.s;t<r.e;t++){
+      const c=g.querySelector(`tr:nth-child(${mm+2}) td:nth-child(${t+2}) .cell`); if(c)c.classList.add("depth"); }});
+}
+
+function computeCribCells(){ cribCells=new Set();
+  places.forEach(p=>{ for(let j=0;j<p.word.length;j++){ if(p.word[j]===null) continue;
+    const t=p.start+j; if(t>=0&&t<CORPUS[p.m].length) cribCells.add(p.m+":"+t); }}); }
+
+function depthBanner(){
+  const b=$("depthBanner");
+  if(!$("depthTog").checked){b.classList.remove("on");return;}
+  const runs=depthRuns(6), near=nearIdentical();
+  let cribPairs=new Set();
+  places.forEach(p=>{ for(let j=0;j<p.word.length;j++){ if(p.word[j]===null) continue; const t=p.start+j;
+    near.forEach(r=>{ if((r.a===p.m||r.b===p.m)&&t>=r.s&&t<r.e) cribPairs.add(LABELS[r.a]+"≈"+LABELS[r.b]); }); }});
+  const nl=near.slice(0,6).map(r=>LABELS[r.a]+"≈"+LABELS[r.b]+" ["+r.s+"–"+(r.e-1)+"] "+r.diff+" diffs").join(" · ");
+  let msg="<b>Depth detector on.</b> ";
+  if(cribPairs.size) msg+="Crib sits in near-identical pair <b>"+[...cribPairs].join(", ")+"</b> — on matching glyphs the plaintext AND keystream slot are shared, so a letter placed in one message is forced in the other; the isolated differences are the real single-letter changes. ";
+  msg+="Strong structure — near-identical spans (≥15, ≤30% diff): "+nl+". &nbsp; Strict identical runs (≥6): "+runs.length+".";
+  b.innerHTML=msg; b.classList.add("on");
+}
+
+function renderCards(){
+  const host=$("cards"); host.innerHTML="";
+  const active=[...document.querySelectorAll(".cip:checked")].map(c=>c.value);
+  for(const id of Object.keys(ENGINES)){ if(!active.includes(id)) continue;
+    const r=lastResults[id], e=ENGINES[id];
+    const card=document.createElement("div"); card.className="card";
+    let h=`<h3>${e.name}</h3><div class="tier">${e.tier}</div>`;
+    if(r.placed===0){ h+=`<div class="note">no crib letters land in range under this alphabet — place a crib / check injection.</div>`; }
+    else if(!r.ok){ h+=`<div class="stat"><span class="k">fit</span><span class="bad">✗ contradiction</span></div>`;
+      h+=`<div class="note bad">${r.contradiction}</div>`;
+      h+=`<div class="note">This crib cannot sit here under ${e.name} — a real elimination for this family at this placement.</div>`;
+      if(r.extra) h+=`<div class="note">${r.extra}</div>`; }
+    else { const pct=(100*r.cover/CLEN).toFixed(0);
+      h+=`<div class="stat"><span class="k">fit</span><span class="ok">✓ consistent</span></div>`;
+      h+=`<div class="stat"><span class="k">${id==="trifid"?"trigrams pinned":"glyphs pinned"}</span><span>${r.pinned}${id==="trifid"?"":" / 83"}</span></div>`;
+      h+=`<div class="stat"><span class="k">positions decrypted</span><span class="big">${r.cover} <span class="k" style="font-size:11px">(${pct}%)</span></span></div>`;
+      if(r.skipped) h+=`<div class="stat"><span class="k warn">crib letters not in alphabet</span><span class="warn">${r.skipped} skipped</span></div>`;
+      if(r.extra) h+=`<div class="note">${r.extra}</div>`; }
+    card.innerHTML=h; host.appendChild(card);
+  }
+}
+
+function recompute(){
+  const inj=buildInj($("injOrder").value);
+  $("injStatus").innerHTML = (inj.len!==N? `<span class="warn">order has ${inj.len} chars (want ${N})</span> · ` : `${N} chars · `)
+    + (inj.dup? `<span class="warn">duplicate letters present</span>`:`no duplicates`);
+  computeCribCells(); lastResults={};
+  for(const id of Object.keys(ENGINES)) lastResults[id]=ENGINES[id].run(places, inj);
+  const active=[...document.querySelectorAll(".cip:checked")].map(c=>c.value);
+  if(viewEngine!=="none" && !active.includes(viewEngine)){ viewEngine="none"; syncView(); }
+  clashCells=new Set();
+  const src=(viewEngine!=="none" && lastResults[viewEngine] && !lastResults[viewEngine].ok) ? lastResults[viewEngine]
+           : Object.values(lastResults).find(r=>!r.ok && r.clashCells && r.clashCells.size);
+  if(src && src.clashCells) clashCells=src.clashCells;
+  renderCards(); buildGrid(); depthBanner(); renderB64();
+}
+function syncView(){ document.querySelectorAll("#viewEngine button").forEach(b=>b.classList.toggle("active",b.dataset.e===viewEngine)); }
+
+function mathDoc(){
+  const K=s=>`<span class="kv">${s}</span>`, A=s=>`<span class="av">${s}</span>`;
+  const blocks=[
+    {n:"Pure σ+ (pure-progressive)",
+     eq:`c<sub>m</sub>[t] = C[( p + drift·t ) mod 83]&nbsp;&nbsp;⇒&nbsp;&nbsp;p = ( q[c] − drift·t ) mod 83,&nbsp; q = C⁻¹`,
+     known:`${K("c")} ciphertext glyph, ${K("t")} within-message position, ${K("p")} plaintext value at crib cells (via the injection)`,
+     ass:`${A("C / q")} the alphabet — solved, one entry per crib-touched glyph; ${A("base ≡ 0")} (no per-message offset); ${A("drift")} fixed by selector; ${A("injection order")}; that the crib is correct`},
+    {n:"Beaufort σ−",
+     eq:`c[t] = C[( −p + drift·t ) mod 83]&nbsp;&nbsp;⇒&nbsp;&nbsp;p = −( q[c] − drift·t ) mod 83`,
+     known:`same as pure σ+`,
+     ass:`same as pure σ+, with sign = −1`},
+    {n:"pmp (per-message base)",
+     eq:`c<sub>m</sub>[t] = C[( p + base<sub>m</sub> + drift·t ) mod 83];&nbsp; solved as q[g] − base<sub>m</sub> = p + drift·t over GF(83)`,
+     known:`${K("c")}, ${K("t")}, ${K("p")} at crib cells`,
+     ass:`${A("q")} (per glyph) and ${A("base_m")} (per crib-message) — solved together, gauged (free vars→0); ${A("drift")}, ${A("injection")}, crib correct. Decryption is per-message (the gauge cancels within a message); reaching other messages needs shared glyphs or depth to link bases`},
+    {n:"Trifid P4 (base-5 fractionation)",
+     eq:`x → S[x]=(d₂,d₁,d₀) base-5;&nbsp; period-4 keyless digit transposition → glyphs.&nbsp; Decrypt: invert the keyless fractionation → input-trigram value per cell, then S⁻¹(trigram) → letter`,
+     known:`${K("c")} → the input-trigram stream is recovered <b>keylessly</b> (no key needed); ${K("crib letters")}`,
+     ass:`${A("S⁻¹")} (trigram→letter, one entry per crib letter); ${A("period = 4")}; ${A("block phase")} (selector 0–3); base-5 trigram coordinatization (verified corpus substructure); plaintext is a substitution of the trigram stream`},
+  ];
+  $("mathdoc").innerHTML=blocks.map(b=>`<div class="math"><div class="lbl">${b.n}</div>`+
+    `<div class="eq">${b.eq}</div>`+
+    `<div class="note"><b>known:</b> ${b.known}</div>`+
+    `<div class="note"><b>assumed / solved:</b> ${b.ass}</div></div>`).join("");
+}
+
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+// base64 decode: values 0-63 = sextets; group 4 sextets -> 3 ASCII bytes; unknown/non-b64 -> "."
+function b64decode(vals){
+  const sx=vals.map(v=>(v!==undefined && v>=0 && v<64)? v : -1);
+  let out="";
+  for(let i=0;i<sx.length;i+=4){
+    const s0=sx[i], s1=sx[i+1], s2=sx[i+2], s3=sx[i+3];
+    const emit=b=>{ out += (b<0)? "." : (b>=32&&b<127? String.fromCharCode(b) : "."); };
+    if(i+1<sx.length) emit((s0<0||s1<0)?-1:((s0<<2)|(s1>>4))&255);
+    if(i+2<sx.length) emit((s1<0||s2<0)?-1:(((s1&15)<<4)|(s2>>2))&255);
+    if(i+3<sx.length) emit((s2<0||s3<0)?-1:(((s2&3)<<6)|s3)&255);
+  }
+  return out;
+}
+function renderIsoLegend(){
+  const byc={}; ISO.forEach(r=>{ (byc[r[0]]=byc[r[0]]||{n:0,len:r[3]}).n++; });
+  const order=["#1","#C0","#2-","#2+","#2","#C1","#M-","#S","#F","#3","#3+","#M","#4"];
+  const iso=order.map(id=>{ const b=byc[id]; if(!b)return"";
+    return `<span style="display:inline-flex;align-items:center;gap:5px"><span style="width:11px;height:11px;border:2px solid ${ICOL[id]};display:inline-block"></span>${id} <span class="hint">${b.n}×${b.len}</span></span>`; }).join("");
+  const sh=`<span style="display:inline-flex;align-items:center;gap:5px"><span style="width:11px;height:11px;background:${SCOL.P}2e;border:2px solid ${SCOL.P};display:inline-block"></span>b%P^… <span class="hint">E1/W1/E2 ×24</span></span>`
+    +`<span style="display:inline-flex;align-items:center;gap:5px"><span style="width:11px;height:11px;background:${SCOL.Q}2e;border:2px solid ${SCOL.Q};display:inline-block"></span>b%QkV… <span class="hint">E4/W4/E5 ×20, others shorter</span></span>`;
+  $("isoLegend").innerHTML=iso+`<span class="hint" style="margin:0 4px">|</span>`+sh
+    +`<span style="display:inline-flex;align-items:center;gap:5px"><span style="width:11px;height:11px;background:${STUTCOL}22;border:2px solid ${STUTCOL};display:inline-block"></span>stutter <span class="hint">E4↔E5 · 2&lt;l·B\\_, differ @28</span></span>`;
+}
+function renderB64(){
+  const panel=$("b64Panel"); if(!$("b64Tog").checked){ panel.style.display="none"; return; } panel.style.display="block";
+  const out=$("b64Out"), eng=lastResults[viewEngine];
+  if(viewEngine==="none" || !eng || !eng.decVal){
+    out.innerHTML=`<span class="hint">Pick a linear engine (pure σ+ / beaufort / pmp) in the corpus overlay above — base64 decode reads its value stream. (Trifid outputs letters, not base-64 sextets.) Set the injection to the <code>base64</code> preset and enter the crib in base64 characters for a like-for-like test.</span>`; return;
+  }
+  let html="";
+  for(let m=0;m<9;m++){
+    const vals=[]; for(let t=0;t<CORPUS[m].length;t++) vals.push(eng.decVal.get(m+":"+t));
+    const dec=b64decode(vals), known=[...dec].filter(c=>c!==".").length;
+    html+=`<div style="margin-bottom:4px"><span class="hint" style="display:inline-block;width:52px">${LABELS[m]}</span> <span style="color:var(--mint)">${esc(dec)}</span> <span class="hint">· ${known} byte${known===1?"":"s"}</span></div>`;
+  }
+  out.innerHTML=html;
+}
+
+$("injOrder").value=PRESET_ASCII;
+$("injOrder").addEventListener("input",recompute);
+$("pA").onclick=()=>{$("injOrder").value=PRESET_A;recompute();};
+$("pB").onclick=()=>{$("injOrder").value=PRESET_B;recompute();};
+$("pASCII").onclick=()=>{$("injOrder").value=PRESET_ASCII;recompute();};
+$("pB64").onclick=()=>{$("injOrder").value=PRESET_B64;recompute();};
+$("pRand").onclick=()=>{const a=[...$("injOrder").value];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}$("injOrder").value=a.join("");recompute();};
+$("addPlace").onclick=()=>{places.push({word:[],start:0,m:0,raw:""});editing=places.length-1;renderPlaces();recompute();};
+document.querySelectorAll(".cip").forEach(c=>c.addEventListener("change",recompute));
+$("depthTog").addEventListener("change",recompute);
+$("isoTog").addEventListener("change",()=>buildGrid());
+$("sharedTog").addEventListener("change",()=>buildGrid());
+$("stutTog").addEventListener("change",()=>buildGrid());
+$("b64Tog").addEventListener("change",renderB64);
+document.querySelectorAll("#drift button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#drift button").forEach(x=>x.classList.remove("active"));b.classList.add("active");DRIFT=+b.dataset.d;recompute();});
+document.querySelectorAll("#phase button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#phase button").forEach(x=>x.classList.remove("active"));b.classList.add("active");PHASE=+b.dataset.p;recompute();});
+document.querySelectorAll("#viewEngine button").forEach(b=>b.onclick=()=>{viewEngine=b.dataset.e;syncView();
+  clashCells=new Set(); const src=(viewEngine!=="none"&&lastResults[viewEngine]&&!lastResults[viewEngine].ok)?lastResults[viewEngine]:null;
+  if(src&&src.clashCells)clashCells=src.clashCells; buildGrid(); renderB64();});
+
+(function selfcheck(){
+  let pass=0,fail=0; const ck=(n,c)=>{c?pass++:fail++; if(!c)console.warn("[selfcheck] FAIL",n);};
+  const fwd=(tris,ph)=>{const out=new Array(tris.length).fill(-1);const first=ph>0?ph:0,segs=[];
+    if(first>0)segs.push([0,first]);for(let s=first;s<tris.length;s+=4)segs.push([s,Math.min(s+4,tris.length)]);
+    for(const seg of segs){const a=seg[0],b=seg[1],bl=b-a,dg=[];for(let k=a;k<b;k++)dg.push(toD5(tris[k]));const st=[];
+      for(let r=0;r<3;r++)for(let j=0;j<bl;j++)st.push(dg[j][r]);for(let j=0;j<bl;j++)out[a+j]=frD5([st[3*j],st[3*j+1],st[3*j+2]]);}return out;};
+  for(const ph of [0,1,2,3]) for(const L of [12,13,14,15,7]){ const inp=Array.from({length:L},()=>Math.floor(Math.random()*83));
+    ck("trifid rt ph"+ph+" L"+L, JSON.stringify(trifidInputStream(fwd(inp,ph),ph))===JSON.stringify(inp)); }
+  const C=[...Array(N).keys()];for(let i=N-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[C[i],C[j]]=[C[j],C[i]];}
+  const q={};C.forEach((g,s)=>q[g]=s);const P=Array.from({length:40},()=>Math.floor(Math.random()*N));
+  const ct=P.map((p,t)=>C[mod(p+t)]);const qh={};for(let t=8;t<24;t++)qh[ct[t]]=mod(P[t]+t);
+  let good=0,tot=0;for(let t=0;t<ct.length;t++)if(qh[ct[t]]!==undefined){tot++;if(mod(qh[ct[t]]-t)===P[t])good++;}
+  ck("pure σ+ recover",good===tot&&tot>16);
+  const r1=solveMod(3,[{c:{0:1,2:-1},rhs:5},{c:{1:1,2:-1},rhs:9},{c:{0:1},rhs:20}]);
+  ck("solver consistent",r1.ok&&r1.sol[0]===20&&mod(r1.sol[0]-r1.sol[2])===5&&mod(r1.sol[1]-r1.sol[2])===9);
+  ck("solver inconsistent",solveMod(1,[{c:{0:1},rhs:1},{c:{0:1},rhs:2}]).ok===false);
+  const inj=buildInj(PRESET_A); ck("inj round-trip", inj.toChar(inj.toVal("Q"))==="Q" && inj.toVal("A")===0);
+  ck("base64 decode", b64decode([18,6,36,33])==="Hi!");
+  ck("base64 unknown->dot", (()=>{const d=b64decode([18,undefined,36,33]);return d==="..!";})());
+  ck("base64 preset len83", buildInj(PRESET_B64).len===83);
+  console.log(`[selfcheck] ${fail===0?"ALL PASS":"FAILURES"} (${pass}/${pass+fail})`);
+})();
+
+renderPlaces(); mathDoc(); renderIsoLegend(); recompute();
+</script>
+</body>
+</html>

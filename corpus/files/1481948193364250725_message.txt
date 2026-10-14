@@ -1,0 +1,92 @@
+I've been digging through the Eye Puzzle again and I think I have some genuinely new progress relative to the stuff already collected in the local docs/wiki bundle.
+
+Short version: I still do not have a plaintext solve, but I think I found a better intermediate layer than the older 26-color transition model, and it leads to a much stronger decode path than what I was getting before.
+
+What I changed:
+
+The big correction was realizing that if you model adjacent eye transitions as a permutation/state process, you should not color individual transition occurrences. You should color unique transition types (u,v). Repeated occurrences of the same transition can and should reuse the same symbol.
+
+That sounds minor but it changes a lot.
+
+Old model:
+- color every transition occurrence
+- gave a 26-symbol layer
+- had some structure, but not enough to feel convincing
+
+Corrected model:
+- color unique transition types
+- gives a 19-symbol derived stream
+- fits the known isomorph windows much better
+
+Best current structural results on that 19-symbol layer:
+- A_main isomorph set: 120/120 positional matches
+- D_core isomorph set: 33/33 positional matches
+- C_set: 31/39
+
+It also produces repeated derived strings that I have not seen documented in the local materials:
+- QGEPLIOE
+- PPCOJADNLFK
+
+After that I ran a bunch of probes on the 19-symbol stream:
+- monoalphabetic substitution probe beats shuffled controls by a lot more than the old 26-symbol stream
+- periodicity probe says the strongest normalized signal is period 7, with 14 also elevated
+- periodic substitution with message-local resets scores way better at period 14 than period 1
+
+The interesting part is that this is NOT saying the original raw eye ciphertext is a normal periodic cipher. Existing docs already argue against that pretty strongly. What this seems to say is that after this transition-type reduction, there is still a 7/14-phase structure sitting on top of the derived layer.
+
+The best attack I have right now is:
+1. derive the 19-symbol transition-type stream
+2. split each message into two intertwined 7-phase streams inside a 14-cycle
+3. solve each half as a separate period-7 substitution problem
+4. use those two half-solves as the seed for a full period-14 refinement
+
+That seeded period-14 search is the best thing I have so far.
+
+Numbers from the saved run:
+- refined best score: -12551.47
+- shuffle mean: -13666.50
+- gap: +1115.03
+
+That is much stronger than my earlier direct period-14 random-start hillclimbs.
+
+The decode is still not plaintext, but it stops looking like total garbage. It starts showing repeated sentence-like scaffolding across message groups. Example from the current best saved run:
+
+01: MSETHATIONETINCIENTINDARASESTRACCLASINDISTICANDTHNBPLHVUKNPDPRHDNALTSTICANDTWCBYRENOWITNPOEACIFACA
+02: ESETHATIONETINCIENTINDARCHHEFRACROMDUNDISTICANDTHEYCAUCHCIPHRRTBYANKAIMSLFHBOZIEAREOFYCHVDAPEIREECORAT
+03: OSETHATIONETINCIENTINDARBFHQYGBLNCHASSINNCCLBVATWOIETHODIGWFABSPHERESWHVWVSKDRESEAUWSOIICLUDIAMSBQRHFIRRECODEDRHEMESS
+
+And later messages from the same run have a different repeated scaffold:
+
+07: RSTHESUSERIVESTHOUSIPSWADPHMETINSYSLOSEDEDUCLHVLOOSNACHANFCKNNTANYWHERRSCIPHOFALPADWIHHLHEYDRUSIVDHPBEITWNYAROISEFAIME
+08: SSTHESUSERIVESTHOUSICAGTNNHSBASEANWDOHYFAILDONEDSBGONLINALRURMUQCHATALUTUTISNOIYLCTRMLHUYLETSBYNCYMAYARYPTTOMUVOMMREEME
+09: ASTHESUSERIVESTHOUSIERMWNPHNBTIERLYALTEDITOODBNDOFLSALEBEEXLHLINDSUCKREABUHDATAPHBINIMBXIEDOUBLEKEYEDBEINTRHVZIUH
+
+I do not trust the literal phrases yet. There is still too much corpus bias in the language scoring. But I do trust the statistical result that this seeded 14-phase path is much better than the older random-start or 26-color approaches.
+
+Negative controls I checked:
+- simple 14-position block transposition on top of the decode: no improvement
+- lane-concatenation transposition of 14 deinterleaved lanes: much worse
+- final global monoalphabetic cleanup substitution on top of the best period-14 decode: no improvement
+
+So the remaining problem does not look like a trivial last-step relabeling or simple transposition.
+
+My current take:
+- the old "maybe 14 matters" intuition might have been pointing at something real, but at the wrong layer
+- raw ciphertext still does not look periodic in the ordinary sense
+- the derived 19-symbol transition layer does seem to have a strong 7/14-phase structure
+- the split-seeded 14-phase attack is currently the most promising route I have seen
+
+Files I added locally while doing this:
+- experiments/transition_type_coloring_search.py
+- experiments/period14_split7_probe.py
+- experiments/period14_seeded_refine.py
+- experiments/period14_word_refine.py
+- experiments_log.md
+- agent_memory.md
+
+If people want, I can post the exact derived 19-symbol streams and the scripts in a cleaner format next.
+
+What I would like feedback on:
+- has anyone seen this exact transition-type reduction to 19 symbols before?
+- has anyone tried splitting the apparent 14-structure into two 7-phase streams and then using that as a seed for a full 14-phase search?
+- if you think these pseudo-English outputs are just corpus hallucination, what would you use as a lower-bias scorer for omitted-space text here?

@@ -1,0 +1,86 @@
+Analysis of Results by Test:
+
+1. Chi-square (χ²):
+Real Statistic: 150.3552
+Average Statistic for Random Draws: 81.9725
+p-value: 0.000020
+Deviation Detected: Yes
+Interpretation:
+Your real statistic is far beyond the range of statistics seen in simulated random draws.
+Chi-square evaluates how significantly frequencies deviate from a uniform distribution.
+The test strongly suggests that your dataset exhibits systematic deviations from randomness.
+
+2. Mean Absolute Deviation (MAD):
+Real Statistic: 3.8345
+Average Statistic for Random Draws: 2.8112
+p-value: 0.000030
+Deviation Detected: Yes
+Interpretation:
+MAD captures the average absolute deviation of your observed frequencies from the uniform distribution.
+Your dataset shows significantly higher deviations than expected under randomness, further confirming non-randomness.
+
+3. Entropy:
+Real Statistic: 4.3478
+Average Statistic for Random Draws: 4.3787
+p-value: 0.000050
+Deviation Detected: Yes
+Interpretation:
+Your dataset shows lower entropy than simulated random datasets, indicating less "diversity" in frequencies.
+Lower entropy suggests that certain outcomes dominate more than expected in a random process.
+
+4. Kolmogorov-Smirnov (KS):
+Real Statistic: 0.0186
+Average Statistic for Random Draws: 0.0250
+p-value: 0.226910
+Deviation Detected: No
+Interpretation:
+The statistic indicates no significant difference between the cumulative frequency distribution of your dataset and that of a random process.
+KS-test reveals that the overall distribution of data points, in terms of cumulative probabilities, aligns with randomness.
+
+5. Standard Deviation (STD):
+Real Statistic: 4.7551
+Average Statistic for Random Draws: 3.5003
+p-value: 0.000020
+Deviation Detected: Yes
+Interpretation:
+STD measures the overall spread of frequencies across outcomes. Your dataset exhibits a much higher spread than random processes.
+This suggests systematic deviations in certain outcomes.
+
+6. Jarque-Bera Test (JB):
+Real Statistic: 5.9220
+Average Statistic for Random Draws: 3.1352
+p-value: 0.111300
+Deviation Detected: No
+Interpretation:
+JB-test checks for normality of frequency distribution (using skewness and kurtosis).
+Since p-value > 0.05, the deviation from normality isn't statistically significant, which means your observed frequencies are not extremely skewed or "peaked."
+
+Key Takeaways:
+Most metrics indicate deviation:
+- Chi-square, MAD, Entropy, and STD strongly detect deviation from the behavior of a random process.
+- This confirms that your dataset has systematic features that make it appear non-random.
+
+KS and JB tests did not flag deviations:
+- These tests emphasize the shape of cumulative distributions and normality, respectively. Their results suggest that any observed deviations are not extreme in those specific regards.
+
+Definitions of Key Concepts (Real Statistic, p-value, etc.):
+
+Real Statistic:
+Definition: The value of the test statistic calculated for your real dataset. It quantifies how much your data deviates from the modeled random process.
+Example: For Chi-square, it measures the difference between observed and expected frequencies.
+
+Average Statistic for Random Draws:
+Definition: The mean value of the test statistic across all simulated random datasets. This serves as a baseline for comparison.
+Example: If the average entropy for random draws is 4.3787, any significant deviation of the real entropy suggests non-randomness.
+
+p-value:
+Definition: The probability of observing a statistic at least as extreme as the real dataset’s statistic, assuming the null hypothesis (that the data is random) is true.
+Interpretation:
+- Low p-value (< 0.05): Strong evidence against the null hypothesis (data is not random).
+- High p-value (≥ 0.05): Insufficient evidence to reject the null hypothesis (data could be random).
+
+Deviation Detected (Yes/No):
+Definition: Indicates whether the test identified significant deviations from the behavior of other random datasets.
+
+Final Note:
+These results strongly suggest that your dataset is not entirely random, primarily based on distribution properties (variance, skew, entropy). That said, some elements of randomness still align with theoretical models, as shown by KS and JB tests.

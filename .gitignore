@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+
+# Raw Discord export (139 MB, personal data) — regenerate corpus with parse_export.py locally
+eyes/
+
+# Attachment bodies: 2.2 GB of media, several files over GitHub's 100 MB limit.
+# Keep only text/code/data attachments (practice ciphers, community scripts, notes).
+corpus/files/*
+!corpus/files/*.txt
+!corpus/files/*.py
+!corpus/files/*.md
+!corpus/files/*.csv
+!corpus/files/*.sh
+!corpus/files/*.html
+!corpus/files/*.json
+!corpus/files/*.zip
+!corpus/files/*.gz
+!corpus/files/*.pdf
+!corpus/files/*.docx
+!corpus/files/*.xlsm
+!corpus/files/*.ods

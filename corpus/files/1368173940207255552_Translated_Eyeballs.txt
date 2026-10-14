@@ -1,0 +1,123 @@
+Eyeball numbers in base-5
+
+East-1
+K S F U S J L N M R S S S S Q K R I H O C N J V B Q
+S Q T R J L A Q L R K K J S T U U S L U J T L V U P
+F M D T T T R V R Q J K O F J I V H W Q E W L T E L
+R T Q U O T P R H I U P O I R R M J U T U
+
+East-1 Inv.
+K U F S S J L N M W S S S Y Q K R I H K C N J T B Q
+S Q T T J H A Q L R K K J S T S U U L S J V L T U V
+F I D R T V R T R U J O O H J G V L W W E U L V E P
+R R Q W O V P T H I U V O M R X M J U R U
+
+West-1
+Q S F U S J L N M R S S S S Q K R I H O C N J V B N
+H O M R J L A J K O I K J S T U U S L U J T L V U K
+T N U T P M U U B O V L T G R J U R U S J Q J J J U
+J J S T R S S S H G V S C H R U R U G T U S J S K
+
+West-1 Inv.
+Q U F S S J L N M X S S S Y Q K R I H K C N J U B N
+H S M T J H A L K O I K J S T S U U L S J V L U U O
+T N U R P M U W B S V H T K R L U T U U J W J J J S
+J J S V R U S U H I V Y C L R W R S G R U Y J U K
+
+East-2
+Q S F U S J L N M R S S S S Q K R I H O C N J V B V
+M M J U S Q K U R Q V O D I Q L T Q Q G J U N V U T
+G V P J I G R M K N G Q R R S O S J H E S N S R O K
+A H R U R I L R R R L K U S F D K O I F O R N J U R
+I U O L I T J H K R N Q S S
+
+East-2 Inv.
+Q U F S S J L N M X S S S Y Q K R I H K C N J T B T
+M Q J S S Q K W R Q V K D I Q H T Q Q K J W N T U V
+G T P J I I R I K N G U R X S O S J H C S N S X O K
+A L R W R G L X R T L G U U F B K K I H O R M L U X
+I S O P I V J L K R N U S U
+
+West-2
+M S F V L O V S Q B S Q K U K Q Q M P R T I J I V O
+S J Q H Q P I J I S J S J U N Q N S S Q F T T D Q N
+T O S J S K G V S U M R H S S J T J M S K L Q P U L
+P Q K G B J I R T T K M R U Q J H R T K N T O I
+
+West-2 Inv.
+M U F T L O V U Q D S U K S K Q Q I P X T M J M V O
+S L Q F Q T I J I Y J U J S N U N U S Q F R T B Q N
+T K S L S G G T S W M T H T S J T J M S K H Q V U H
+P W K K B L I X T R K M R S Q J H R T K N V O I
+
+East-3
+T S F V L O C Q N Q O T Q L T T Q C R H T K R W T R
+Q J Q J R K P K Q T C T U P M C Q L B Q T H J I Q R
+R L P T Q S J D K R C G S J S B S R T U J P H I L U
+C S V O T I I O R R I J K T K S U T R R S K O Q T J
+E G J F Q P T B U V H T E S Q P K U S K U O V B A S
+I T V J P I M
+
+East-3 Inv.
+T U F T L O C U N Q O V Q J T V Q E R L T K R U T T
+Q J Q J R K P M Q V C V U V M E Q J B W T L J I Q R
+R J P V Q U J B K X C K S J S D S T T S J L H G L W
+C U V S T I I S R X I J K V K U U V R T S K O W T J
+E K J H Q L T D U T H R E U Q K K W S G U K V D A U
+I V V L P I M
+
+West-3
+S S F V L O L W H J M K L U T R R Q S M W G J Q H K
+L T L R S E S J S V Q L M S E T T J T P J Q U I O R
+K M R U R S L G V S I G S T K T T T H J R O P S R A
+R F S P R J Q J J J H U F P S U H T H U D T R Q K K
+P K R T H C S V L N J V Q L W O M O O S
+
+West-3 Inv.
+S U F T L O L U H J M O L S T X R U S M W I J W H G
+L R L T S C S J S T Q P N U E R T J T L J W U I O X
+K M R S R U L I V S I K S R K V T R H J R S P Y R A
+R H S T R J Q L J J H W F L S S H U H S D V R Q K K
+P M R V H E S T L N J T Q J W O M S O S
+
+East-4
+L S F V L O C Q N Q C P J H T K U D Q F T N U S B K
+M M E S Q T S Q J O P L U O P L S U K T L S L F H T
+R S U V P J S R V T U K S R O K P R E Q K Q K L T Q
+T T T S V R Q R P N H D K S P O K R V Q E L K J T S
+S U H T R Q J G Q S U N T O L
+
+East-4 Inv.
+L U F T L O C U N Q C T J F T G U B Q H T N U U B G
+M M E U Q V S Q J O P J U O P H S W K V L S L H H V
+R U U T P L S R V V U M S R O O P X E W K U K J T U
+T V T U V T Q R P N H B K Y P K K X V Q E H K J T U
+S W H V R U J K Q U U N T K L
+
+West-4
+N S F V L O C Q N Q C P J H T K U D Q F T Q J Q B U
+P I S P R L B S K L T J W R T K O A J R T S U S R L
+M K R O T L K U O R Q K T V K J I Q K T F R L T S T
+N S S L V P O S N T H T P G K J L V W J F J T R N J
+Q K S U O E I S P B P O S I Q O
+
+West-4 Inv.
+N U F T L O C U N Q C T J F T G S B Q H T U J Q B W
+P I S T R H B U K V T J W T T K K A J R T S U U R H
+M M R S T J K S O X Q M T T K J I W K V F X L R S V
+N U S H V V O U N V H V P K K J L T W J F J T X N J
+Q K S S O C I U P D P O S G Q S
+
+East-5
+R S F V L O C Q N Q C P J H T K U D Q F T R J T U K
+M M T S Q T P L I O F V U O P M S U V G R K S U T N
+H S Q O P L K I S S H O T P S L O J G Q F L J R S Q
+J I K M I L S J Q J R G U V I R S T G P J U F Q R L
+S S U W R J R S M R
+
+East-5 Inv.
+R U F T L O C U N Q C T J F T G U B Q H T T J V T G
+M M T U Q V P P I O F T U O P Q S W V I R K S S T N
+H U Q S P H K I S U H S T T S J O J G U F H J R S Q
+J M K M I P S J Q J R I U T I T S V G V J W F Q R P
+S U U U R L R U M T

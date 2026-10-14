@@ -1,0 +1,819 @@
+SYNTHETIC DATASET OVERVIEW
+==========================
+
+This file describes the synthetic dataset generation system used to produce
+reference data for comparing against the real Noita eye messages.
+
+Source files:
+  synthetic/generate.py         -- batch generation engine (Numba-optimized)
+  synthetic/key_generators.py   -- all 18 key type generators
+
+
+ARCHITECTURE
+------------
+
+Each synthetic dataset is a combination of three independent axes:
+
+  1. MULTIPLICATION TYPE -- left or right (how sigma composes with state)
+  2. TEXT STYLE -- what the plaintext looks like (language, casing, chars)
+  3. KEY SET -- what permutations the cipher uses (structure, complexity)
+
+Total datasets = 2 mult types x 90 text styles x 485 keys x 5 snippets
+
+All datasets share the same set of 485 keys. Keys are generated once and
+reused across all text styles and both multiplication types. This means
+statistical differences between datasets are attributable to the text or
+mult type, not key variation.
+
+
+MULTIPLICATION TYPES
+--------------------
+
+Every dataset is generated under both conventions. They produce different
+ciphertext from the same plaintext and key.
+
+
+LEFT MULTIPLICATION (left_mult/)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  State update: state' = sigma(pt) composed-with state
+  CT formula:   ct[k] = sigma(pt[k])[ ct[k-1] ]
+
+  Each ciphertext symbol is a pure function of the previous CT and the
+  current PT permutation. No full deck tracking needed. O(1) per step.
+
+  Implementation (encrypt_all_keys_left):
+    prev_ct = 0  (identity state: top card is 0)
+    for each position:
+      prev_ct = key_perms[key_idx, pt_symbol, prev_ct]
+
+  This is a 3D array lookup: key_perms[key][pt_letter][prev_ct] -> next_ct.
+
+
+RIGHT MULTIPLICATION (right_mult/)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  State update: state' = state composed-with sigma(pt)
+  CT formula:   ct[k] = state_k( sigma(pt[k])(0) )
+
+  Must track the full 83-element deck state. O(83) per step because the
+  entire deck must be recomposed.
+
+  Implementation (encrypt_all_keys_right):
+    state = identity [0, 1, 2, ..., 82]
+    for each position:
+      new_state[j] = state[perm[j]]  for all j in 0..82
+      ct = new_state[0]
+      state = new_state
+
+
+========================================================================
+TEXT STYLES (90 total)
+========================================================================
+
+The plaintext is generated from various sources and transformed into
+different character styles. The global alphabet has 65 characters:
+
+  abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 ,.
+
+All plaintext is mapped to indices 0-64 in this alphabet before encryption.
+K = 65 for all datasets (each of the 65 possible plaintext characters gets
+its own permutation in the key).
+
+
+CORPUS-BASED SOURCES (3 sources x 14 styles = 42 datasets)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  english    -- english_large.txt: large English text corpus
+  latin      -- latin_corpus.txt: Latin text
+  finnish    -- kalevala_fi.txt: the Kalevala (Finnish national epic)
+
+  These represent natural language with realistic letter frequency
+  distributions. The text is drawn sequentially from the corpus, with
+  different starting offsets for each of the 5 snippets.
+
+
+RANDOM SOURCE (1 source x 14 styles = 14 datasets)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  random     -- uniform random characters from the active character set
+
+  Each character is chosen independently with equal probability from
+  whichever characters the style allows. This produces near-uniform
+  plaintext frequency, which serves as a baseline.
+
+
+THEMED SOURCES (2 themes x 14 styles = 28 datasets)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  alchemical -- repeating word list: mercury, sulfur, salt, aqua, regia,
+                vitriol, calcination, dissolution, separation, conjunction,
+                fermentation, distillation, coagulation, tincture,
+                philosopher, stone, transmutation, elixir, quintessence,
+                prima, materia, nigredo, albedo, citrinitas, rubedo
+
+  noita      -- repeating word list: noita, spark, bolt, fireball, thunder,
+                lightning, explosion, slime, water, blood, acid, lava,
+                teleport, polymorphine, chaotic, homing, perk, wand, spell,
+                tablet, emerald, chest, fungus, worm, hiisi, stendari,
+                lukki, stevari, squidward, kolmisilma
+
+  These simulate thematic plaintext that might appear in Noita's messages.
+  Words are drawn in order from a random starting position, joined with
+  spaces, and truncated to the needed length.
+
+
+SPECIAL SOURCES (6 datasets, not combined with all 14 styles)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  url_none_lowercase     -- URL patterns: www.nollagames.com,
+                            nollagames.com/noita, noita.wiki.gg, etc.
+                            Lowercase. Active chars: a-z, 0-9, period.
+
+  url_none_uppercase     -- Same URLs, uppercased.
+                            Active chars: A-Z, 0-9, period.
+
+  hex_none_lowercase     -- Random hexadecimal: 0-9, a-f.
+                            Only 16 active chars out of 65.
+
+  hex_none_uppercase     -- Random hexadecimal: 0-9, A-F.
+                            Only 16 active chars.
+
+  numeric_none_spaced    -- Random digit runs (3-5 digits) separated by
+                            spaces. Active chars: 0-9, space.
+
+  numeric_none_nospace   -- Random digits with no spaces.
+                            Active chars: 0-9 only (10 chars).
+
+
+STYLE TRANSFORMS (14 transforms)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Each corpus/theme source is transformed through 14 style variants:
+
+  Style name             Active characters                     K_effective  Description
+  ----------             -----------------                     -----------  -----------
+  lowercase              a-z + space                           27           All lowercase, spaces preserved
+  lowercase_nospace      a-z                                   26           All lowercase, spaces stripped
+  uppercase              A-Z + space                           27           All uppercase, spaces preserved
+  uppercase_nospace      A-Z                                   26           All uppercase, spaces stripped
+  sentence               a-z, A-Z + space, comma, period       55           Mixed case with punctuation
+  sentence_nospace       a-z, A-Z + comma, period              54           Mixed case, punctuation, no space
+  camelcase              a-z, A-Z + space                      53           firstWord SecondWord style
+  camelcase_nospace      a-z, A-Z                              52           firstWordSecondWord style
+  random_case            a-z, A-Z + space                      53           Random upper/lower per letter
+  random_case_nospace    a-z, A-Z                              52           Same, no spaces
+  alphanumeric           a-z, A-Z, 0-9 + space                 63           Letters and digits
+  alphanumeric_nospace   a-z, A-Z, 0-9                         62           Same, no spaces
+  full_alphabet          a-z, A-Z, 0-9 + space, comma, period  65           All 65 characters
+  full_alphabet_nospace  a-z, A-Z, 0-9 + comma, period         64           All except space
+
+  K_effective = number of distinct characters actually used. Even though
+  the key always has K=65 permutations (one per alphabet character), styles
+  with fewer active characters only exercise a subset of those permutations.
+  For example, "lowercase" only uses 27 of the 65 permutations.
+
+  This matters because the real cipher's K is unknown. Styles with fewer
+  active chars simulate smaller effective alphabet sizes.
+
+
+NAMING CONVENTION
+~~~~~~~~~~~~~~~~~~
+
+  Dataset name format: {source}_{theme}_{style}
+
+  Examples:
+    english_none_lowercase        -- English corpus, no theme, lowercase
+    finnish_none_sentence          -- Kalevala, no theme, mixed case + punctuation
+    random_none_full_alphabet      -- Random text, all 65 chars
+    english_alchemical_uppercase   -- Alchemical words, uppercase
+    english_noita_lowercase        -- Noita words, lowercase
+
+  Directory structure:
+    synthetic/sets/{mult_type}_mult/{dataset_name}/
+      data.npz       -- compressed numpy arrays with all CT data
+      metadata.json  -- full metadata including plaintext, key info, timing
+
+
+========================================================================
+KEY TYPES (18 types, 485 keys total)
+========================================================================
+
+All keys share the same structure:
+  - 65 permutations (one per plaintext character in the alphabet)
+  - Each permutation rearranges 83 elements (deck_size)
+  - All keys satisfy the right-mult validity constraints:
+    * perm[0] != 0 for every PT letter (no-doubles)
+    * All perm[0] values are distinct across PT letters (reversibility)
+
+Key generation process:
+  1. For each key instance, a seed determines all randomness.
+  2. A random shuffle of {1, 2, ..., 82} produces 65 "target" values.
+  3. Each PT letter i gets target[i] as its perm[0] value.
+  4. The rest of the permutation is built according to the key type.
+
+  The seed for key instance N is: base_seed + N (default base_seed = 0).
+  So key 0 uses seed 0, key 1 uses seed 1, etc.
+
+  The targets ensure perm[0] != 0 (drawn from {1..82}) and all perm[0]
+  are distinct (drawn without replacement). This satisfies both right-mult
+  constraints by construction.
+
+  For left-mult, the same keys are reused. Left-mult has a different
+  reversibility requirement (sigma(x) distinct for ALL x, not just x=0),
+  which is NOT guaranteed by construction. Whether it holds depends on the
+  key type's structure.
+
+
+------------------------------------------------------------------------
+DETAILED KEY TYPE DESCRIPTIONS
+------------------------------------------------------------------------
+
+For each key type below, we describe:
+  - What each PT letter's permutation does to the deck
+  - How many positions are moved vs fixed
+  - The structural properties (derangement, cycle structure)
+  - The parameter that controls complexity
+
+
+1. MOVE_TO_TOP  (10 instances, trivial, NOT derangement)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Count: 10 key instances (indices 0-9)
+  Per-letter behavior:
+    PT letter i has target = targets[i] (a value in {1..82}).
+    The permutation slides the card at position target[i] to position 0,
+    shifting everything between down by one:
+
+      perm[0] = target[i]
+      perm[1] = 0
+      perm[2] = 1
+      ...
+      perm[target[i]] = target[i] - 1
+      perm[target[i]+1] = target[i]+1  (unchanged)
+      ...
+      perm[82] = 82                     (unchanged)
+
+  Deck effect in plain terms:
+    "Pull the card from position target out of the deck and put it on top.
+    Everything above it shifts down one slot. Everything below stays put."
+
+  Fixed points: 83 - target[i] - 1 positions are fixed (everything after
+    position target[i]). For small targets, most of the deck is untouched.
+    For target=82, only position 82 itself shifts.
+
+  Cycle structure: One cycle of length (target[i] + 1) through positions
+    0, 1, ..., target[i]. All other positions are fixed points.
+
+  Right-mult CT behavior:
+    ct = old_state[target[i]]. The cipher reads the card at a fixed
+    position in the old deck -- different position per PT letter.
+
+  Left-mult CT behavior:
+    ct = perm[prev_ct].
+    If prev_ct <= target[i]: ct = prev_ct - 1 (shifted down by 1).
+    If prev_ct = 0: ct = target[i].
+    If prev_ct > target[i]: ct = prev_ct (unchanged).
+
+  Why this matters: This is the simplest non-identity shuffle. It models
+    a cipher where each letter does minimal rearrangement to the deck.
+
+
+2. SWAP_TOP  (10 instances, trivial, NOT derangement)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Count: 10 key instances (indices 10-19)
+  Per-letter behavior:
+    PT letter i has target = targets[i].
+    The permutation swaps positions 0 and target[i]. Nothing else moves:
+
+      perm[0] = target[i]
+      perm[target[i]] = 0
+      perm[j] = j  for all other j
+
+  Deck effect in plain terms:
+    "Swap the top card with the card at position target[i].
+    Everything else stays exactly where it is."
+
+  Fixed points: 81 of 83 positions are fixed. Only positions 0 and
+    target[i] change.
+
+  Cycle structure: One 2-cycle (transposition) between positions 0 and
+    target[i]. All others are fixed.
+
+  Right-mult CT behavior:
+    ct = old_state[target[i]] (same as move_to_top -- reads from target
+    position). But the deck state evolves differently because fewer
+    positions are rearranged.
+
+  Left-mult CT behavior:
+    ct = perm[prev_ct].
+    If prev_ct = 0: ct = target[i].
+    If prev_ct = target[i]: ct = 0.
+    Otherwise: ct = prev_ct (unchanged).
+
+
+3. CYCLIC_SHIFT  (10 instances, trivial, IS derangement)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Count: 10 key instances (indices 20-29)
+  Per-letter behavior:
+    PT letter i has target = targets[i] (used as the shift amount).
+    The permutation rotates all positions by the shift amount:
+
+      perm[pos] = (pos + shift) mod 83
+
+    In other words, perm[0] = shift, perm[1] = shift+1, ...,
+    perm[82] = (82+shift) mod 83.
+
+  Deck effect in plain terms:
+    "Rotate the entire deck by [shift] positions. Every card moves the
+    same distance in the same direction. The deck wraps around."
+
+  Fixed points: ZERO. Every position changes (since shift != 0 and
+    83 is prime, no position maps to itself). This is a derangement.
+
+  Cycle structure: One single cycle of length 83 through all positions.
+    Since 83 is prime, any nonzero shift produces a full cycle.
+
+  Special property: All 65 permutations in a cyclic_shift key commute
+    with each other (shifting by A then B = shifting by B then A). This
+    makes the cipher equivalent to a simpler structure.
+
+
+4. SPARSE_3  (15 instances, low complexity, NOT derangement)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Count: 15 key instances (indices 30-44)
+  Per-letter behavior:
+    PT letter i has target = targets[i].
+    A cycle of length 3 is constructed through positions 0, target[i],
+    and one randomly chosen position:
+
+      perm[0] = target[i]
+      perm[target[i]] = random_pos
+      perm[random_pos] = 0
+      perm[j] = j  for all other j
+
+  Deck effect in plain terms:
+    "Three specific cards rotate among themselves in a triangle.
+    Card at 0 goes to where target was, card at target goes to the
+    random position, card at random goes to 0. Everything else stays."
+
+  Fixed points: 80 of 83 positions are fixed. Only 3 move.
+
+  Cycle structure: One 3-cycle.
+
+
+5. SPARSE_5  (15 instances, low complexity, NOT derangement)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Count: 15 key instances (indices 45-59)
+  Same as sparse_3 but the cycle has length 5.
+  Positions in the cycle: 0, target, and 3 randomly chosen others.
+
+  Fixed points: 78 of 83. Only 5 move.
+  Cycle structure: One 5-cycle.
+
+
+6. SPARSE_10  (20 instances, low complexity, NOT derangement)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Count: 20 key instances (indices 60-79)
+  Same structure, cycle length 10.
+
+  Fixed points: 73 of 83. Only 10 move.
+  Cycle structure: One 10-cycle.
+
+
+7. SPARSE_20  (20 instances, moderate complexity, NOT derangement)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Count: 20 key instances (indices 80-99)
+  Cycle length 20.
+
+  Fixed points: 63 of 83. Only 20 move.
+  Cycle structure: One 20-cycle.
+
+
+8. SPARSE_40  (20 instances, moderate complexity, NOT derangement)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Count: 20 key instances (indices 100-119)
+  Cycle length 40.
+
+  Fixed points: 43 of 83. About half the deck moves.
+  Cycle structure: One 40-cycle.
+
+
+9. COMPOSED_2  (20 instances, moderate complexity, NOT derangement)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Count: 20 key instances (indices 120-139)
+  Per-letter behavior:
+    Start with the identity permutation.
+    Apply 2 random transpositions (pick two random positions, swap them).
+    Then fix up position 0 to ensure perm[0] = target[i]:
+      Find where target[i] ended up, swap that position with position 0.
+
+  Deck effect in plain terms:
+    "Do 2 random card swaps, then one more swap to make sure the top
+    card lands correctly. The result is close to identity -- most cards
+    haven't moved."
+
+  Fixed points: Typically 77-81 (2 random swaps affect at most 4
+    positions, plus the fixup swap affects at most 2 more). Swaps
+    may overlap, reducing the number of displaced positions.
+
+  Cycle structure: Product of 2-3 transpositions. Usually 2-3 disjoint
+    2-cycles, but overlapping swaps can create a single longer cycle.
+
+  Why "composed": The permutation is built by composing multiple simple
+    transpositions. More transpositions = more mixing = more complex
+    permutation.
+
+
+10. COMPOSED_5  (20 instances, moderate)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Count: 20 key instances (indices 140-159)
+  Same as composed_2 but with 5 random transpositions + fixup.
+
+  Typically moves 8-12 positions. More mixed than composed_2 but still
+  has many fixed points. Cycle structure: mixture of small cycles.
+
+
+11. COMPOSED_10  (25 instances, moderate)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Count: 25 key instances (indices 160-184)
+  10 random transpositions + fixup.
+
+  Typically moves 15-25 positions. Starting to approach moderate mixing.
+
+
+12. COMPOSED_20  (25 instances, moderate)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Count: 25 key instances (indices 185-209)
+  20 random transpositions + fixup.
+
+  Typically moves 30-45 positions. Substantial mixing -- approaching
+  random permutation behavior but with residual structure from
+  overlapping swaps.
+
+
+13. COMPOSED_40  (25 instances, high complexity)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Count: 25 key instances (indices 210-234)
+  40 random transpositions + fixup.
+
+  Typically moves 50-65 positions. Very well mixed. The overlapping
+  transpositions produce a permutation that is nearly indistinguishable
+  from random, though it is NOT a uniformly random permutation.
+
+  Expected fixed points: approximately 83 * e^(-2*40/83) ~ 83 * e^(-0.96)
+  ~ 32, but this varies. In practice, composed_40 typically has fewer
+  fixed points than a truly random permutation.
+
+
+14. DERANGEMENT  (50 instances, high complexity, IS derangement)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Count: 50 key instances (indices 235-284)
+  Per-letter behavior:
+    Generate a random permutation using Sattolo's algorithm, which
+    guarantees a SINGLE cycle of length 83 (every element participates
+    in one big rotation). Then swap to place target[i] at position 0.
+    Verify the result is still a derangement (no fixed points). Retry
+    if the swap created a fixed point.
+
+  Deck effect in plain terms:
+    "Every single card moves to a new position. No card stays where it
+    was. The entire deck participates in one long chain of swaps."
+
+  Fixed points: ZERO by construction. This is the defining property.
+
+  Cycle structure: Originally a single 83-cycle from Sattolo's, but the
+    target fixup swap may split it into two cycles. Still a derangement
+    either way.
+
+  Left-mult property: Under left-mult, sigma(pt)[x] != x for all x,
+    which means no doubles can EVER occur regardless of state. This is
+    the strongest no-doubles guarantee.
+
+  Reversibility under left-mult: Since each permutation is a derangement
+    and the target values are distinct, left-mult reversibility (all
+    sigma(x) distinct for each x) is NOT automatically guaranteed.
+    It depends on the specific cycle structure.
+
+
+15. RANDOM_PERM  (100 instances, high complexity, NOT derangement)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Count: 100 key instances (indices 285-384)  [LARGEST GROUP]
+  Per-letter behavior:
+    Generate a uniformly random permutation of {0..82}.
+    Swap to ensure perm[0] = target[i].
+
+  Deck effect in plain terms:
+    "Completely random rearrangement of all cards. Each card ends up
+    at a uniformly random position, subject only to the constraint
+    that perm[0] = target."
+
+  Fixed points: Expected value ~1 per permutation (Poisson distribution
+    with lambda=1). Approximately 37% of random permutations are
+    derangements; the rest have 1 or more fixed points.
+
+  Cycle structure: Random -- mixture of cycles of various lengths.
+    This is the maximum-entropy key type. It represents "we have no
+    idea what the real key looks like" and serves as the broadest
+    baseline.
+
+  Why 100 instances: This is the largest group because it covers the
+    widest range of possible behaviors. More instances give better
+    statistical coverage.
+
+
+16. CYCLIC_POWER  (50 instances, high complexity, IS derangement)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Count: 50 key instances (indices 385-434)
+  Per-KEY behavior (not per-letter -- all 65 letters are generated together):
+    1. Generate one random full 83-cycle using Sattolo's algorithm.
+       Call this cycle C.
+    2. Set perm[i] = C^(i+1) (the (i+1)-th power of C) for i = 0..64.
+       That is:
+         perm[0] = C          (apply C once)
+         perm[1] = C o C      (apply C twice)
+         perm[2] = C o C o C  (apply C three times)
+         ...
+         perm[64] = C^65      (apply C sixty-five times)
+
+  Deck effect in plain terms:
+    "All 65 shuffles are powers of the same base rotation. Letter 0 does
+    one rotation step, letter 1 does two steps, letter 2 does three
+    steps, and so on. The base rotation visits all 83 positions before
+    repeating."
+
+  Fixed points: ZERO for all permutations. Since 83 is prime and the
+    base is a full 83-cycle, every non-identity power (1 through 82)
+    is also a full 83-cycle, hence a derangement. We use powers 1-65,
+    all of which are non-identity (65 < 83).
+
+  Cycle structure: Every permutation is a single 83-cycle.
+
+  Commutativity: ALL permutations commute (C^a o C^b = C^(a+b) =
+    C^b o C^a). This is the only key type where all PT letters commute.
+
+  Special property -- perfect reversibility:
+    For any position x, the values C^1(x), C^2(x), ..., C^65(x) are
+    all distinct (because the cycle length 83 > 65). This means
+    left-mult reversibility is GUARANTEED by construction.
+
+  NOTE: The perm[0] values are NOT the externally assigned targets.
+    Instead, perm[0] = C(0), C^2(0), ..., C^65(0) -- determined
+    entirely by the base cycle C. This is the one key type where
+    targets are ignored.
+
+  Why this matters: This key type represents the "structured algebraic"
+    extreme -- maximum internal consistency between PT letters. If the
+    real cipher uses a mathematical structure like a Solitaire-style
+    deck manipulation, it might resemble this.
+
+
+17. MIXED_SIMPLE_RANDOM  (25 instances, mixed, NOT derangement)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Count: 25 key instances (indices 435-459)
+  Per-letter behavior:
+    Letters 0 through 32 (first 33 letters):
+      Use MOVE_TO_TOP with their assigned target.
+      (see key type 1 above for details)
+
+    Letters 33 through 64 (last 32 letters):
+      Use RANDOM_PERM with their assigned target.
+      (see key type 15 above for details)
+
+  Deck effect in plain terms:
+    "Common letters get simple shuffles (just slide a card to the top).
+    Rare letters get fully random shuffles. This simulates a key where
+    the designer put less effort into less-used symbols."
+
+  This produces a bimodal key: some permutations are extremely sparse
+  (only a few positions move) and others are maximally complex. Analysis
+  techniques that assume uniform key complexity across all letters would
+  be misled by this type.
+
+
+18. MIXED_GRADUATED  (25 instances, mixed, NOT derangement)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Count: 25 key instances (indices 460-484)
+  Per-letter behavior:
+    Complexity increases smoothly across the alphabet. The formula
+    level = i * 5 // 65 assigns each letter to one of 5 levels:
+
+    Letters 0-12  (level 0, 13 letters): SWAP_TOP
+      Just swap positions 0 and target. 81 fixed points.
+
+    Letters 13-25 (level 1, 13 letters): SPARSE_5
+      5-position cycle including 0 and target. 78 fixed points.
+
+    Letters 26-38 (level 2, 13 letters): SPARSE_20
+      20-position cycle including 0 and target. 63 fixed points.
+
+    Letters 39-51 (level 3, 13 letters): COMPOSED_10
+      10 random transpositions + fixup. ~15-25 positions move.
+
+    Letters 52-64 (level 4, 13 letters): RANDOM_PERM
+      Fully random permutation. ~82 positions move, ~1 fixed point.
+
+  Deck effect in plain terms:
+    "Each letter gets a progressively more complex shuffle. The first
+    13 letters barely disturb the deck. The next 13 move 5 cards.
+    Then 20 cards. Then 10 random swaps. The last 13 are fully random.
+    It's a smooth gradient from trivial to complex."
+
+
+========================================================================
+KEY INSTANCE INDEX (where to find each type)
+========================================================================
+
+  Key index     Type                 Count   Derangement   Complexity
+  ---------     ----                 -----   -----------   ----------
+  0-9           move_to_top          10      No            trivial
+  10-19         swap_top             10      No            trivial
+  20-29         cyclic_shift         10      Yes           trivial
+  30-44         sparse_3             15      No            low
+  45-59         sparse_5             15      No            low
+  60-79         sparse_10            20      No            low
+  80-99         sparse_20            20      No            moderate
+  100-119       sparse_40            20      No            moderate
+  120-139       composed_2           20      No            moderate
+  140-159       composed_5           20      No            moderate
+  160-184       composed_10          25      No            moderate
+  185-209       composed_20          25      No            moderate
+  210-234       composed_40          25      No            high
+  235-284       derangement          50      Yes           high
+  285-384       random_perm          100     No            high
+  385-434       cyclic_power         50      Yes           high
+  435-459       mixed_simple_random  25      No            mixed
+  460-484       mixed_graduated      25      No            mixed
+                                     ---
+                TOTAL                485
+
+
+========================================================================
+WHAT EACH KEY TYPE TELLS US
+========================================================================
+
+The key types are ordered from most-structured to least-structured:
+
+  TRIVIAL (move_to_top, swap_top, cyclic_shift):
+    Very few positions move. The permutation is almost the identity.
+    If the real cipher uses trivial shuffles, these will match.
+    Cyclic_shift is the only trivial type that is a derangement.
+
+  LOW (sparse_3, sparse_5, sparse_10):
+    A single cycle of N positions, everything else fixed.
+    Models a cipher where each letter rotates a small subset of cards.
+
+  MODERATE (sparse_20, sparse_40, composed_2..20):
+    Moderate mixing. The sparse types move more cards in a single cycle;
+    the composed types create more chaotic multi-cycle structures.
+    These span the middle ground between structured and random.
+
+  HIGH (composed_40, derangement, random_perm, cyclic_power):
+    Heavy mixing. Most or all positions move. The main distinction is:
+    - composed_40: nearly random but built from transpositions
+    - derangement: random with zero fixed points guaranteed
+    - random_perm: uniformly random (baseline, maximum entropy)
+    - cyclic_power: algebraically structured (all perms commute,
+      all are full cycles, all from one base permutation)
+
+  MIXED (mixed_simple_random, mixed_graduated):
+    Different PT letters have different complexity levels within the
+    same key. Models a real cipher where the shuffle complexity varies
+    by symbol.
+
+
+PROPERTIES THAT DISTINGUISH KEY TYPES
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Property               Key types that have it       Key types that lack it
+  --------               ----------------------       ----------------------
+  Derangement            cyclic_shift, derangement,   All others
+  (no fixed points)      cyclic_power
+
+  Commutativity          cyclic_shift, cyclic_power   All others
+  (all perms commute)
+
+  Single cycle           cyclic_shift, sparse_*,      composed_*, random_perm,
+  per permutation        derangement (mostly),        mixed_*
+                         cyclic_power
+
+  Left-mult reversible   cyclic_power (guaranteed),   Others: depends on
+  by construction        cyclic_shift (guaranteed)    specific instance
+
+
+========================================================================
+WHAT MIGHT BE MISSING
+========================================================================
+
+The current dataset covers a wide range, but some scenarios are not
+represented:
+
+  1. NON-UNIFORM KEY COMPLEXITY WITH FREQUENCY CORRELATION
+     The mixed types assign complexity by letter INDEX (0-64), not by
+     letter FREQUENCY. In real text, common letters (e, t, a, ...) might
+     have simpler or more complex shuffles. A key type where the most
+     frequent letters get the simplest shuffles (or vice versa) would
+     test whether frequency-complexity correlation affects statistics.
+
+  2. KEYS WITH K < 65
+     All keys have exactly K=65 permutations. If the real cipher has
+     K=30 or K=83, the key structure is different. The text styles
+     partially address this (lowercase uses only 27 of 65 permutations),
+     but the unused permutations still exist in the key.
+
+  3. LATIN SQUARE KEYS
+     A key where for EVERY position x, all sigma(x) are distinct
+     (a Latin square). This is the left-mult reversibility condition.
+     Only cyclic_power and cyclic_shift guarantee this. A random-perm
+     key constrained to be a Latin square would be a useful addition.
+
+  4. DECK CIPHER WITH NON-IDENTITY INITIAL STATE
+     All datasets start from the identity deck. If the real cipher
+     starts from a shuffled deck, the ciphertext distribution changes.
+     Under left-mult this only affects the first CT (since subsequent
+     CTs depend only on prev_ct). Under right-mult it affects
+     everything.
+
+  5. KEYS BASED ON SPECIFIC MATHEMATICAL STRUCTURES
+     The cyclic_power type tests one algebraic structure (powers of a
+     cycle). Other structures exist: involutions (self-inverse perms),
+     affine permutations (ax+b mod 83), polynomial permutations, etc.
+
+  6. VARIABLE K PER KEY TYPE
+     Currently all key types generate exactly K=65 permutations.
+     Testing K=19 (minimum), K=40, K=83 (full) with the same key
+     structures would help constrain the alphabet size.
+
+
+========================================================================
+SNIPPETS AND MESSAGES
+========================================================================
+
+Each dataset contains 5 text snippets (configurable via --snippets).
+Each snippet is a set of 9 plaintext messages matching the real eye
+message lengths:
+
+  Message 0 (East 1):  99 trigrams
+  Message 1 (West 1): 103 trigrams
+  Message 2 (East 2): 118 trigrams
+  Message 3 (West 2): 102 trigrams
+  Message 4 (East 3): 137 trigrams
+  Message 5 (West 3): 124 trigrams
+  Message 6 (East 4): 119 trigrams
+  Message 7 (West 4): 120 trigrams
+  Message 8 (East 5): 114 trigrams
+
+  Total: 1036 trigrams per snippet (matching the real data exactly).
+
+Different snippets sample different parts of the source text (different
+starting offsets in the corpus, or different random seeds for generated
+text). This provides variance within the same (text style, key type)
+combination.
+
+
+DATA FORMAT
+-----------
+
+Each dataset directory contains:
+
+  data.npz:
+    seeds:                    (485,) int64 -- RNG seed per key
+    ct_s{S}_m{M}:             (485, msg_len) int8 -- ciphertext arrays
+                              S = snippet index (0-4)
+                              M = message index (0-8)
+                              Values 0-82 (deck_size)
+
+  metadata.json:
+    name, source, theme, style, multiplication, deck_size, K, alphabet,
+    active_chars, num_keys, num_snippets, key_types (list of dicts with
+    name/start_idx/count/derangement/complexity), snippets (with full
+    plaintext strings for each message), timing.
+
+
+SEED DETERMINISM
+-----------------
+
+All generation is deterministic:
+  - Key seeds: base_seed + key_index (default base_seed=0)
+  - Text snippets: snippet_index * 1000
+  - Random text: RandomState seeded per snippet
+  - Random case: fixed seed 0 (same randomization every time)
+
+Regenerating with the same parameters produces identical output.

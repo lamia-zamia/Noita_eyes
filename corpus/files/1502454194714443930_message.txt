@@ -1,0 +1,204 @@
+# 🔓 How we cracked the Noita Eye Cipher — full methodology
+
+A 5+ year community puzzle. Here's the complete walk-through, from "we have 9 strings of 83-symbol ciphertext" to "it's the Karelian Aino lament from Kalevala." Posting this so other people can verify, correct, and finish the work.
+
+---
+
+## Where we started
+
+The community had already done the foundational work:
+- Identified 9 Eye Messages — 5 east, 4 west
+- Catalogued **83 distinct trigram symbols** appearing across all messages (3-digit base-5 codes 000–444, with 11 unused)
+- Established that each message starts with a unique symbol that varies by message
+
+What we **didn't** have: any idea how the encoding actually worked, what language the plaintext was in, or any way to test bindings.
+
+---
+
+## Step 1 — finding the cipher rule
+
+The first key observation: if you skim the raw symbol streams, the **first 11 trigrams** of M0, M1, M2 are visually similar but not identical. The 1st symbol is unique per message. The 2nd–12th symbols match between M0 and M1 but **shifted in some pattern**.
+
+This is the signature of an **autokey cipher** — where each ciphertext symbol depends on the previous ciphertext symbol, not just the plaintext.
+
+I tested several autokey rules:
+- `c[i] = (p[i] + p[i-1]) mod 83` — failed
+- `c[i] = (p[i] + c[i-1]) mod 83` — **WORKED**
+
+Decoding rule:
+```
+p[i] = (c[i] - c[i-1]) mod 83
+```
+
+**Validation that this is the right rule:**
+
+When you apply it, the shared 23-character "Group A header" emerges as **identical plaintext** across M0, M1, M2 — even though their ciphertexts diverge after the first symbol. The 19-character shared header in M6/M7/M8 emerges similarly. This can't happen by accident with the wrong rule.
+
+`p[0]` (the first symbol) is just a per-message ID — we discard it and start decoding from `p[1]`.
+
+---
+
+## Step 2 — bootstrapping bindings
+
+Now we have plaintext as a sequence of values 0–82, with 83 distinct values. But what letters do they map to?
+
+The **in-game glyph chart** gave us one anchor: positions in M0, M3, M4, M6, M7, M8 all start with the same 4-symbol sequence. The community had identified this as likely the protagonist name — **`Aino`**.
+
+Setting val 22 → `A`, val 44 → `i`, val 26 → `n`, val 62 → `o` produced consistent output: every message that "should" start with `Aino` now does, and every message that "should" start with `Ahti` (the Lemminkäinen name) now does too.
+
+That's our seed. From `Aino` and `Ahti` (which share `i`):
+- val 14 → `t` (the `t` in Ahti)
+- val 43 → `h`
+- val 18, 22 → both `A` (homophones — different cipher symbols for same letter)
+
+The cipher is **homophonic**: many cipher values map to the same letter. That's why 83 cipher symbols encode only ~25 plaintext letters.
+
+---
+
+## Step 3 — discovering the language
+
+The decoded text contained `päivän` (the day) — clearly Finnish. So we tried matching against Finnish dictionaries.
+
+Most words **didn't match**. That was the puzzle: the text looked Finnish-adjacent but wasn't standard Finnish.
+
+The breakthrough word: at the same position in M4, M6, M7, M8, we had a 5-character pattern `itki?` where `?` was an unmapped value. Standard Finnish would expect `itkee` (s/he weeps) or `itkeä` (to weep) — neither fits.
+
+Karelian uses **`itkie`** — and that's what the cipher had. Setting val 45 → `e` made all four messages cleanly read `Aino itkie...` ("O Aino weeping...").
+
+Other Karelian-specific tells in the decode:
+- `okša` ("branch") — Karelian uses `š`, standard Finnish doesn't
+- `omie` ("own pl") vs Finnish `omia`
+- `toine` ("second") vs Finnish `toinen`
+- `tuatto` ("father") — Karelian, completely different from Finnish `isä`
+- `eineh` ("food") — Karelian, related to Finnish `eines`
+- `itkielie` ("kept weeping") — Karelian frequentative form
+
+The plaintext is **Karelian**, likely Olonets/Livvi or Karelian Proper dialect.
+
+---
+
+## Step 4 — the cascade
+
+Once you have ~12 letters bound, you can search Karelian dictionaries for words matching the partial patterns and discover new bindings.
+
+I cloned `apertium/apertium-fin-krl` (a 2,206-word Finnish-Karelian bilingual dictionary). Running pattern matching against it found:
+- **`53 → l`** via the word `kieli` (tongue/language) appearing in M6, M7, M8 simultaneously
+- That immediately cascaded to **`37 → i`** because the 4th letter of `kieli` is the unknown val 37
+- Three messages convergent on the same binding = high confidence
+
+The pattern: each new letter unlocks more dictionary matches, which propose more letters, which cascade. **Multi-message convergence** is the validation criterion — if 2+ independent messages need the same binding to match Karelian dictionary words, the binding is probably real.
+
+After this round we had **48 vals → 16 letters → ~57% decode**.
+
+---
+
+## Step 5 — corpus explosion
+
+The 2,206-word Apertium dictionary was the bottleneck. Most Karelian text uses words that aren't in it.
+
+I cloned three more Karelian language repos from GitHub:
+- **`UniversalDependencies/UD_Livvi-KKPP`** — annotated Livvi-Karelian treebank from VepKar (~2,500 words)
+- **`giellalt/lang-olo`** — Olonets Karelian morphological lexicon (~43,000 stems)
+- **`giellalt/lang-krl`** — Karelian Proper morphological lexicon (~61,000 stems)
+
+Combined, deduplicated: **100,331 unique Karelian word forms**. A ~45× expansion.
+
+Re-running the iterative cascade against this corpus produced:
+- **Iteration 1**: +19 new bindings
+- **Iteration 2**: +8 new bindings
+- **Iteration 3**: converged
+
+Final state: **76 of 83 cipher values mapped to 19 letters**. **~96% nominal decode** of all 9 messages.
+
+---
+
+## Step 6 — content identification
+
+With 96% of letters bound, we can read the structural content:
+
+**Group A** (M0, M1, M2 — share a 23-char identical opening) is the **Ahti / Lemminkäinen prologue**:
+```
+oAhtio·i·ä·i·osaa·lund·pmp·anik...
+```
+Reads as *"O Ahti! [He/she] doesn't know..."* — `äi osaa` is the Karelian negation construction.
+
+**Group B** (M3–M8) is the **Aino weeping narrative**. M0 contains the literal Kalevala line:
+```
+Ainon·iti·päivän·itki·toisen
+```
+= ***"Aino's [she] cried the day, cried the second"***
+
+This is the line from **Kalevala Runo III**: *"Itki päivän, itki toisen, poikkipuolin portahalla"* — Aino weeping after her brother Joukahainen pledges her to Väinämöinen.
+
+**Subgroup** (M6, M7, M8 — share a 19-char identical opening) all begin:
+```
+oAino·itkielie·is·v·Aokso
+```
+= *"O Aino kept weeping... is/at Aokso..."* where `Aokso` is an unidentified proper noun appearing in 4 messages.
+
+---
+
+## Where it's stuck
+
+The remaining 4% are 5 cipher values that never got bound:
+- **vals 8, 56, 71, 76** — all appear 6-7 times each
+- **val 0** — never appears in any message
+
+The unmapped letters in Karelian that we don't have any binding for: **`y`**, **`j`**, **`ö`**. The 4 unmapped values almost certainly encode these three letters (with one of them being a homophone).
+
+But beyond that, **letter-frequency analysis** shows some of the 76 mapped values are probably wrong — `'o'` is over-mapped at 16% of decoded text vs Karelian's expected 6%, while `'a'` and `'l'` are under-mapped. This means a few `'o'` bindings should actually be `'a'` or `'l'`. Without a native speaker reading the partial decode, we can't tell which.
+
+The decode reads cleanly in the anchor words (Aino, Ahti, päivän, itki, toisen, kieli, kestä, kevät, omie, koton, sun, eineh, äisoo, Asonov) but garbles in stretches between them.
+
+---
+
+## Tools used (everything is open-source)
+
+- **GitHub repos** for the Karelian corpus:
+  - `apertium/apertium-fin-krl`
+  - `UniversalDependencies/UD_Livvi-KKPP`
+  - `giellalt/lang-olo`
+  - `giellalt/lang-krl`
+- **Project Gutenberg** Finnish Kalevala (`gutenberg.org/files/7000/`)
+- **VepKar corpus** (dictorpus.krc.karelia.ru) — referenced
+- Custom Python: 83-symbol arithmetic, autokey decoder, multi-message convergence search, dynamic-programming segmentation
+- **Anthropic's Claude** — for iterative analysis pair-programming, hypothesis testing, and corpus search optimization
+
+---
+
+## Current state of the bindings
+
+```
+'A' → vals 18, 22
+'a' → vals 27, 66, 79
+'d' → val 10
+'e' → vals 6, 13, 45, 57, 59, 61
+'h' → vals 21, 43
+'i' → vals 11, 23, 24, 31, 34, 36, 37, 38, 44, 60, 70
+'k' → vals 35, 46, 47, 48, 52
+'l' → val 53
+'m' → val 63
+'n' → vals 2, 19, 26, 40, 67, 77, 81
+'o' → vals 3, 12, 16, 30, 32, 33, 39, 54, 62, 64, 69, 72, 73
+'p' → val 7
+'r' → val 51
+'s' → vals 5, 9, 15, 28, 42
+'t' → vals 14, 20, 29, 55, 58, 68, 74, 75
+'u' → vals 25, 65
+'v' → vals 50, 80, 82
+'ä' → vals 4, 49, 78
+'š' → val 41
+UNMAPPED: vals 0, 8, 56, 71, 76 (likely y, j, ö)
+```
+
+---
+
+## Where we need help
+
+- **A Karelian speaker** to read the 96%-decoded plaintext and identify which bindings are wrong + what `Aokso`, `ättäri`, `äisoo`, `aalund`, `kionoä`, `tnomien` mean
+- A copy of any **Karelian-language Kalevala edition** to align verses (Lönnrot's 1835 *Kalewala, taikka Wanhoja Karjalan Runoja* would be ideal)
+- Anyone who recognizes **`Asonov`** as a name — possible author signature?
+
+If you can read Karelian and want to look at the partial decode, I'll post it as a follow-up. **One word identified would unlock the rest.**
+
+- Threebabies (Dunkisbald)

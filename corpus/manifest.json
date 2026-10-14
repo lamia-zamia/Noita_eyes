@@ -1,0 +1,2031 @@
+{
+ "total_threads": 96,
+ "total_messages": 59704,
+ "total_attachments": 3138,
+ "threads": [
+  {
+   "name": "silmä-cryptography",
+   "category": "Palapeli Huoneet",
+   "channel_id": "817530812454010910",
+   "messages": 31606,
+   "attachments": 1444,
+   "first": "2025-01-01 00:01",
+   "last": "2026-07-11 07:18",
+   "authors": 561,
+   "top_authors": [
+    {
+     "name": "Lymm",
+     "n": 4861
+    },
+    {
+     "name": "MrJakobLaich",
+     "n": 1626
+    },
+    {
+     "name": "Crabmaster",
+     "n": 1568
+    },
+    {
+     "name": "NathanSnail 🐌",
+     "n": 1258
+    },
+    {
+     "name": "tomster12",
+     "n": 1211
+    },
+    {
+     "name": "Työskentely Juho ⌾",
+     "n": 1153
+    },
+    {
+     "name": "orionsayshi 🗡",
+     "n": 959
+    },
+    {
+     "name": "sdlwdr",
+     "n": 851
+    }
+   ],
+   "file": "threads/silmä-cryptography-817530812454010910.md"
+  },
+  {
+   "name": "silmä-novel",
+   "category": "Palapeli Huoneet",
+   "channel_id": "1063583558154854521",
+   "messages": 21045,
+   "attachments": 1249,
+   "first": "2025-01-05 13:34",
+   "last": "2026-07-11 01:21",
+   "authors": 401,
+   "top_authors": [
+    {
+     "name": "Lymm",
+     "n": 2664
+    },
+    {
+     "name": "MrJakobLaich",
+     "n": 1328
+    },
+    {
+     "name": "NathanSnail 🐌",
+     "n": 902
+    },
+    {
+     "name": "sdlwdr",
+     "n": 858
+    },
+    {
+     "name": "tomster12",
+     "n": 730
+    },
+    {
+     "name": "gonzo",
+     "n": 724
+    },
+    {
+     "name": "hämis248",
+     "n": 706
+    },
+    {
+     "name": "REDHAT",
+     "n": 633
+    }
+   ],
+   "file": "threads/silmä-novel-1063583558154854521.md"
+  },
+  {
+   "name": "pata-huone",
+   "category": "Palapeli Huoneet",
+   "channel_id": "832606301498245130",
+   "messages": 5505,
+   "attachments": 229,
+   "first": "2025-01-02 12:16",
+   "last": "2026-07-10 06:22",
+   "authors": 182,
+   "top_authors": [
+    {
+     "name": "https://noita.wiki.gg/User:UserK",
+     "n": 648
+    },
+    {
+     "name": "NathanSnail 🐌",
+     "n": 479
+    },
+    {
+     "name": "Lymm",
+     "n": 434
+    },
+    {
+     "name": "sdlwdr",
+     "n": 356
+    },
+    {
+     "name": "Voidwalker0x",
+     "n": 336
+    },
+    {
+     "name": "hämis248",
+     "n": 272
+    },
+    {
+     "name": "gonzo",
+     "n": 226
+    },
+    {
+     "name": "WannaBeATree",
+     "n": 222
+    }
+   ],
+   "file": "threads/pata-huone-832606301498245130.md"
+  },
+  {
+   "name": "silmä-introduction",
+   "category": "Palapeli Huoneet",
+   "channel_id": "1124192497879494738",
+   "messages": 1,
+   "attachments": 0,
+   "first": "2025-12-23 18:16",
+   "last": "2025-12-23 18:16",
+   "authors": 1,
+   "top_authors": [
+    {
+     "name": "hämis248",
+     "n": 1
+    }
+   ],
+   "file": "threads/silmä-introduction-1124192497879494738.md"
+  },
+  {
+   "name": "What if the Eyes are coordinates?",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1380404096535760986",
+   "messages": 383,
+   "attachments": 5,
+   "first": "2025-06-06 05:33",
+   "last": "2025-07-24 01:03",
+   "authors": 8,
+   "top_authors": [
+    {
+     "name": "hämis248",
+     "n": 151
+    },
+    {
+     "name": "fanta",
+     "n": 84
+    },
+    {
+     "name": "Lymm",
+     "n": 59
+    },
+    {
+     "name": "Abyssaloid",
+     "n": 42
+    },
+    {
+     "name": "NathanSnail 🐌",
+     "n": 33
+    },
+    {
+     "name": "theh*ckromancer",
+     "n": 7
+    },
+    {
+     "name": "LeaftenantHill",
+     "n": 6
+    },
+    {
+     "name": "Noitabotti",
+     "n": 1
+    }
+   ],
+   "file": "threads/what-if-the-eyes-are-coordinates-1380404096535760986.md"
+  },
+  {
+   "name": "Group Ciphertext-Autokey with Hidden State",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1378641548811702322",
+   "messages": 213,
+   "attachments": 64,
+   "first": "2025-06-01 08:49",
+   "last": "2025-10-08 17:43",
+   "authors": 7,
+   "top_authors": [
+    {
+     "name": "Lymm",
+     "n": 167
+    },
+    {
+     "name": "simplesmiler",
+     "n": 24
+    },
+    {
+     "name": "Naugam",
+     "n": 14
+    },
+    {
+     "name": "Torben",
+     "n": 4
+    },
+    {
+     "name": "Työskentely Juho ⌾",
+     "n": 2
+    },
+    {
+     "name": "sdlwdr",
+     "n": 1
+    },
+    {
+     "name": "Abstinent Turtle",
+     "n": 1
+    }
+   ],
+   "file": "threads/group-ciphertext-autokey-with-hidden-state-1378641548811702322.md"
+  },
+  {
+   "name": "Orbs of true knowledge.",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1400092677848039424",
+   "messages": 87,
+   "attachments": 6,
+   "first": "2025-07-30 13:28",
+   "last": "2025-08-02 13:52",
+   "authors": 6,
+   "top_authors": [
+    {
+     "name": "REDHAT",
+     "n": 37
+    },
+    {
+     "name": "Soulinor",
+     "n": 21
+    },
+    {
+     "name": "ᓚᘏᗢ ᵐᵉᵒʷ ~ Noby",
+     "n": 15
+    },
+    {
+     "name": "Abyssaloid",
+     "n": 10
+    },
+    {
+     "name": "GrahamBurger",
+     "n": 3
+    },
+    {
+     "name": "Noitabotti",
+     "n": 1
+    }
+   ],
+   "file": "threads/orbs-of-true-knowledge-1400092677848039424.md"
+  },
+  {
+   "name": "Tablet texts, secret texts, Magick disc, eyes",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1393176745859088444",
+   "messages": 86,
+   "attachments": 3,
+   "first": "2025-07-11 11:27",
+   "last": "2025-07-25 00:41",
+   "authors": 6,
+   "top_authors": [
+    {
+     "name": "NathanSnail 🐌",
+     "n": 42
+    },
+    {
+     "name": "REDHAT",
+     "n": 36
+    },
+    {
+     "name": "thenoit",
+     "n": 3
+    },
+    {
+     "name": "maxbyte9p",
+     "n": 3
+    },
+    {
+     "name": "Noitabotti",
+     "n": 1
+    },
+    {
+     "name": "Atomguy",
+     "n": 1
+    }
+   ],
+   "file": "threads/tablet-texts-secret-texts-magick-disc-eyes-1393176745859088444.md"
+  },
+  {
+   "name": "Another solvable GAK",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1498805023931633744",
+   "messages": 72,
+   "attachments": 14,
+   "first": "2026-04-28 22:56",
+   "last": "2026-07-03 17:57",
+   "authors": 4,
+   "top_authors": [
+    {
+     "name": "Torben",
+     "n": 23
+    },
+    {
+     "name": "Lymm",
+     "n": 18
+    },
+    {
+     "name": "Yexrob",
+     "n": 16
+    },
+    {
+     "name": "Surfinite",
+     "n": 15
+    }
+   ],
+   "file": "threads/another-solvable-gak-1498805023931633744.md"
+  },
+  {
+   "name": "Practice Cipher for a known-plaintext attack on a large group GAK",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1522526192400470056",
+   "messages": 61,
+   "attachments": 7,
+   "first": "2026-07-03 09:55",
+   "last": "2026-07-07 00:23",
+   "authors": 4,
+   "top_authors": [
+    {
+     "name": "Yexrob",
+     "n": 25
+    },
+    {
+     "name": "Tuska",
+     "n": 13
+    },
+    {
+     "name": "Lymm",
+     "n": 13
+    },
+    {
+     "name": "Torben",
+     "n": 10
+    }
+   ],
+   "file": "threads/practice-cipher-for-a-known-plaintext-attack-on-a-large-grou-1522526192400470056.md"
+  },
+  {
+   "name": "Isomorph Viewer",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1315512485356245052",
+   "messages": 53,
+   "attachments": 6,
+   "first": "2025-01-08 18:55",
+   "last": "2025-12-23 21:10",
+   "authors": 4,
+   "top_authors": [
+    {
+     "name": "tomster12",
+     "n": 38
+    },
+    {
+     "name": "Lymm",
+     "n": 9
+    },
+    {
+     "name": "simplesmiler",
+     "n": 4
+    },
+    {
+     "name": "Naugam",
+     "n": 2
+    }
+   ],
+   "file": "threads/isomorph-viewer-1315512485356245052.md"
+  },
+  {
+   "name": "The Hidden Holy Mountain Map",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1318843595570151434",
+   "messages": 43,
+   "attachments": 1,
+   "first": "2025-03-31 03:33",
+   "last": "2026-01-15 00:21",
+   "authors": 15,
+   "top_authors": [
+    {
+     "name": "Abyssaloid",
+     "n": 8
+    },
+    {
+     "name": "Chase The Magic Dragon",
+     "n": 4
+    },
+    {
+     "name": "gonzo",
+     "n": 4
+    },
+    {
+     "name": "Lymm",
+     "n": 4
+    },
+    {
+     "name": "maxbyte9p",
+     "n": 3
+    },
+    {
+     "name": "Ciderhelm",
+     "n": 3
+    },
+    {
+     "name": "Zimber",
+     "n": 3
+    },
+    {
+     "name": "MrJakobLaich",
+     "n": 3
+    }
+   ],
+   "file": "threads/the-hidden-holy-mountain-map-1318843595570151434.md"
+  },
+  {
+   "name": "A practice cipher",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1353799556076146708",
+   "messages": 39,
+   "attachments": 21,
+   "first": "2025-03-24 18:36",
+   "last": "2025-04-04 16:36",
+   "authors": 3,
+   "top_authors": [
+    {
+     "name": "simplesmiler",
+     "n": 18
+    },
+    {
+     "name": "Lymm",
+     "n": 11
+    },
+    {
+     "name": "sdlwdr",
+     "n": 10
+    }
+   ],
+   "file": "threads/a-practice-cipher-1353799556076146708.md"
+  },
+  {
+   "name": "numbers's nice ciphers for cute children",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1419015713489817711",
+   "messages": 39,
+   "attachments": 1,
+   "first": "2025-09-20 18:41",
+   "last": "2025-12-08 08:18",
+   "authors": 5,
+   "top_authors": [
+    {
+     "name": "2578916",
+     "n": 25
+    },
+    {
+     "name": "Lymm",
+     "n": 8
+    },
+    {
+     "name": "simplesmiler",
+     "n": 3
+    },
+    {
+     "name": "dogefan9999",
+     "n": 2
+    },
+    {
+     "name": "sdlwdr",
+     "n": 1
+    }
+   ],
+   "file": "threads/numbers-s-nice-ciphers-for-cute-children-1419015713489817711.md"
+  },
+  {
+   "name": "Hex Patterns",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1395966725287317647",
+   "messages": 34,
+   "attachments": 6,
+   "first": "2025-07-19 04:13",
+   "last": "2025-07-20 17:01",
+   "authors": 3,
+   "top_authors": [
+    {
+     "name": "maxbyte9p",
+     "n": 31
+    },
+    {
+     "name": "Työskentely Juho ⌾",
+     "n": 2
+    },
+    {
+     "name": "thenoit",
+     "n": 1
+    }
+   ],
+   "file": "threads/hex-patterns-1395966725287317647.md"
+  },
+  {
+   "name": "Universal Deck Cipher",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1391245306238341160",
+   "messages": 29,
+   "attachments": 6,
+   "first": "2025-07-06 03:32",
+   "last": "2025-07-15 00:09",
+   "authors": 2,
+   "top_authors": [
+    {
+     "name": "Naugam",
+     "n": 22
+    },
+    {
+     "name": "Lymm",
+     "n": 7
+    }
+   ],
+   "file": "threads/universal-deck-cipher-1391245306238341160.md"
+  },
+  {
+   "name": "The Atomic Wand and other Nuclear Things",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1319042040142626849",
+   "messages": 26,
+   "attachments": 8,
+   "first": "2025-05-16 17:25",
+   "last": "2026-03-02 04:27",
+   "authors": 5,
+   "top_authors": [
+    {
+     "name": "Abyssaloid",
+     "n": 21
+    },
+    {
+     "name": "MrJakobLaich",
+     "n": 2
+    },
+    {
+     "name": "REDHAT",
+     "n": 1
+    },
+    {
+     "name": "Olovo",
+     "n": 1
+    },
+    {
+     "name": "Hämis_hoh",
+     "n": 1
+    }
+   ],
+   "file": "threads/the-atomic-wand-and-other-nuclear-things-1319042040142626849.md"
+  },
+  {
+   "name": "All Noita normal map discrepancies",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1391631664362426378",
+   "messages": 23,
+   "attachments": 0,
+   "first": "2025-07-07 05:07",
+   "last": "2025-07-11 13:13",
+   "authors": 4,
+   "top_authors": [
+    {
+     "name": "Abyssaloid",
+     "n": 10
+    },
+    {
+     "name": "hämis248",
+     "n": 8
+    },
+    {
+     "name": "Lymm",
+     "n": 4
+    },
+    {
+     "name": "thenoit",
+     "n": 1
+    }
+   ],
+   "file": "threads/all-noita-normal-map-discrepancies-1391631664362426378.md"
+  },
+  {
+   "name": "Eye Portal Room Background Noise",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1407287411557273640",
+   "messages": 23,
+   "attachments": 2,
+   "first": "2025-08-19 09:57",
+   "last": "2025-11-02 16:29",
+   "authors": 7,
+   "top_authors": [
+    {
+     "name": "https://noita.wiki.gg/User:UserK",
+     "n": 7
+    },
+    {
+     "name": "Kaiyn",
+     "n": 4
+    },
+    {
+     "name": "Mr. Shyness",
+     "n": 3
+    },
+    {
+     "name": "Abyssaloid",
+     "n": 3
+    },
+    {
+     "name": "Mixer",
+     "n": 3
+    },
+    {
+     "name": "NathanSnail 🐌",
+     "n": 2
+    },
+    {
+     "name": "ordity",
+     "n": 1
+    }
+   ],
+   "file": "threads/eye-portal-room-background-noise-1407287411557273640.md"
+  },
+  {
+   "name": "A Funny Looking Cipher Puzzle",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1229165336448860341",
+   "messages": 22,
+   "attachments": 2,
+   "first": "2025-09-19 07:44",
+   "last": "2025-09-23 05:52",
+   "authors": 2,
+   "top_authors": [
+    {
+     "name": "Työskentely Juho ⌾",
+     "n": 15
+    },
+    {
+     "name": "codewarrior0",
+     "n": 7
+    }
+   ],
+   "file": "threads/a-funny-looking-cipher-puzzle-1229165336448860341.md"
+  },
+  {
+   "name": "Sand Pattern in Cauldron Room",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1396453208079073370",
+   "messages": 22,
+   "attachments": 1,
+   "first": "2025-07-20 12:26",
+   "last": "2026-05-01 00:33",
+   "authors": 8,
+   "top_authors": [
+    {
+     "name": "thenoit",
+     "n": 5
+    },
+    {
+     "name": "MrJakobLaich",
+     "n": 4
+    },
+    {
+     "name": "Sam",
+     "n": 4
+    },
+    {
+     "name": "Scarlet",
+     "n": 3
+    },
+    {
+     "name": "Tachyonites",
+     "n": 2
+    },
+    {
+     "name": "NathanSnail 🐌",
+     "n": 2
+    },
+    {
+     "name": "Abyssaloid",
+     "n": 1
+    },
+    {
+     "name": "Vanitas",
+     "n": 1
+    }
+   ],
+   "file": "threads/sand-pattern-in-cauldron-room-1396453208079073370.md"
+  },
+  {
+   "name": "Another practice cipher",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1353814989357453384",
+   "messages": 21,
+   "attachments": 29,
+   "first": "2025-03-24 19:38",
+   "last": "2025-05-10 00:26",
+   "authors": 3,
+   "top_authors": [
+    {
+     "name": "simplesmiler",
+     "n": 14
+    },
+    {
+     "name": "sdlwdr",
+     "n": 4
+    },
+    {
+     "name": "Lymm",
+     "n": 3
+    }
+   ],
+   "file": "threads/another-practice-cipher-1353814989357453384.md"
+  },
+  {
+   "name": "The Walls Want Your Attention (Unsolved Mystery Data)",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1318833630008578068",
+   "messages": 20,
+   "attachments": 2,
+   "first": "2025-01-17 00:17",
+   "last": "2026-06-09 06:33",
+   "authors": 7,
+   "top_authors": [
+    {
+     "name": "MEOW MAN",
+     "n": 7
+    },
+    {
+     "name": "Ciderhelm",
+     "n": 5
+    },
+    {
+     "name": "Spork",
+     "n": 4
+    },
+    {
+     "name": "Odyssey",
+     "n": 1
+    },
+    {
+     "name": "Wren",
+     "n": 1
+    },
+    {
+     "name": "AyayaFan",
+     "n": 1
+    },
+    {
+     "name": "sdlwdr",
+     "n": 1
+    }
+   ],
+   "file": "threads/the-walls-want-your-attention-unsolved-mystery-data-1318833630008578068.md"
+  },
+  {
+   "name": "Orb Room Decorations",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1393212408532701348",
+   "messages": 19,
+   "attachments": 2,
+   "first": "2025-07-11 13:48",
+   "last": "2025-07-22 18:54",
+   "authors": 4,
+   "top_authors": [
+    {
+     "name": "NathanSnail 🐌",
+     "n": 13
+    },
+    {
+     "name": "thenoit",
+     "n": 4
+    },
+    {
+     "name": "sdlwdr",
+     "n": 1
+    },
+    {
+     "name": "maxbyte9p",
+     "n": 1
+    }
+   ],
+   "file": "threads/orb-room-decorations-1393212408532701348.md"
+  },
+  {
+   "name": "The Repository.",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1443574326795173908",
+   "messages": 18,
+   "attachments": 0,
+   "first": "2025-11-27 12:08",
+   "last": "2026-06-01 14:00",
+   "authors": 4,
+   "top_authors": [
+    {
+     "name": "MrJakobLaich",
+     "n": 9
+    },
+    {
+     "name": "MEOW MAN",
+     "n": 5
+    },
+    {
+     "name": "Lymm",
+     "n": 3
+    },
+    {
+     "name": "defektu",
+     "n": 1
+    }
+   ],
+   "file": "threads/the-repository-1443574326795173908.md"
+  },
+  {
+   "name": "GCTAK-24-001",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1446307817689579581",
+   "messages": 17,
+   "attachments": 1,
+   "first": "2025-12-05 01:10",
+   "last": "2026-05-21 06:05",
+   "authors": 1,
+   "top_authors": [
+    {
+     "name": "Lymm",
+     "n": 17
+    }
+   ],
+   "file": "threads/gctak-24-001-1446307817689579581.md"
+  },
+  {
+   "name": "Lymm's Binoculars (find the eyes in your seed)",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1227369264374354121",
+   "messages": 15,
+   "attachments": 1,
+   "first": "2025-07-26 17:11",
+   "last": "2026-01-18 23:27",
+   "authors": 3,
+   "top_authors": [
+    {
+     "name": "Lymm",
+     "n": 8
+    },
+    {
+     "name": "Chillie",
+     "n": 5
+    },
+    {
+     "name": "https://noita.wiki.gg/User:UserK",
+     "n": 2
+    }
+   ],
+   "file": "threads/lymm-s-binoculars-find-the-eyes-in-your-seed-1227369264374354121.md"
+  },
+  {
+   "name": "Mysterious Rail",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1445849033120677989",
+   "messages": 15,
+   "attachments": 2,
+   "first": "2025-12-03 18:47",
+   "last": "2025-12-07 21:37",
+   "authors": 3,
+   "top_authors": [
+    {
+     "name": "Lymm",
+     "n": 9
+    },
+    {
+     "name": "Crabmaster",
+     "n": 5
+    },
+    {
+     "name": "James",
+     "n": 1
+    }
+   ],
+   "file": "threads/mysterious-rail-1445849033120677989.md"
+  },
+  {
+   "name": "Eye messages connection to starry cutscene?",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1430733035866816582",
+   "messages": 13,
+   "attachments": 2,
+   "first": "2025-10-23 02:42",
+   "last": "2026-02-24 18:31",
+   "authors": 5,
+   "top_authors": [
+    {
+     "name": "Harrow",
+     "n": 6
+    },
+    {
+     "name": "Zimber",
+     "n": 4
+    },
+    {
+     "name": "ILLI",
+     "n": 1
+    },
+    {
+     "name": "Lymm",
+     "n": 1
+    },
+    {
+     "name": "QuasiGame0",
+     "n": 1
+    }
+   ],
+   "file": "threads/eye-messages-connection-to-starry-cutscene-1430733035866816582.md"
+  },
+  {
+   "name": "The Mystery of the QR Noise",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1473579690798223464",
+   "messages": 13,
+   "attachments": 4,
+   "first": "2026-02-18 07:19",
+   "last": "2026-02-21 06:25",
+   "authors": 5,
+   "top_authors": [
+    {
+     "name": "Lymm",
+     "n": 5
+    },
+    {
+     "name": "orionsayshi 🗡",
+     "n": 4
+    },
+    {
+     "name": "MrJakobLaich",
+     "n": 2
+    },
+    {
+     "name": "Työskentely Juho ⌾",
+     "n": 1
+    },
+    {
+     "name": "Orbwave 👁",
+     "n": 1
+    }
+   ],
+   "file": "threads/the-mystery-of-the-qr-noise-1473579690798223464.md"
+  },
+  {
+   "name": "Maps: Fungal Pentagram (Cauldron ++) and Portal Intersection Axes",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1312365563909115965",
+   "messages": 12,
+   "attachments": 4,
+   "first": "2025-09-06 16:14",
+   "last": "2025-12-06 17:58",
+   "authors": 4,
+   "top_authors": [
+    {
+     "name": "MrJakobLaich",
+     "n": 6
+    },
+    {
+     "name": "WishiCoffee",
+     "n": 3
+    },
+    {
+     "name": "Schuben",
+     "n": 2
+    },
+    {
+     "name": "Zyrak Cloud",
+     "n": 1
+    }
+   ],
+   "file": "threads/maps-fungal-pentagram-cauldron-and-portal-intersection-axes-1312365563909115965.md"
+  },
+  {
+   "name": "Cauldron Forecast",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1227291663680933978",
+   "messages": 11,
+   "attachments": 1,
+   "first": "2025-12-31 19:54",
+   "last": "2025-12-31 20:27",
+   "authors": 2,
+   "top_authors": [
+    {
+     "name": "Treeways",
+     "n": 10
+    },
+    {
+     "name": "sdlwdr",
+     "n": 1
+    }
+   ],
+   "file": "threads/cauldron-forecast-1227291663680933978.md"
+  },
+  {
+   "name": "Developer talks about future puzzles *before* making Noita",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1397169478743232532",
+   "messages": 11,
+   "attachments": 0,
+   "first": "2025-07-22 11:52",
+   "last": "2025-07-23 10:29",
+   "authors": 2,
+   "top_authors": [
+    {
+     "name": "Lymm",
+     "n": 7
+    },
+    {
+     "name": "thenoit",
+     "n": 4
+    }
+   ],
+   "file": "threads/developer-talks-about-future-puzzles-before-making-noita-1397169478743232532.md"
+  },
+  {
+   "name": "Challenge: Swap and Rotate",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1333244472720363601",
+   "messages": 10,
+   "attachments": 0,
+   "first": "2025-01-27 01:17",
+   "last": "2025-01-28 15:28",
+   "authors": 2,
+   "top_authors": [
+    {
+     "name": "simplesmiler",
+     "n": 8
+    },
+    {
+     "name": "Randomiser",
+     "n": 2
+    }
+   ],
+   "file": "threads/challenge-swap-and-rotate-1333244472720363601.md"
+  },
+  {
+   "name": "README.txt and wall glyphs",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1474338915652730962",
+   "messages": 10,
+   "attachments": 0,
+   "first": "2026-02-20 09:36",
+   "last": "2026-02-21 01:22",
+   "authors": 4,
+   "top_authors": [
+    {
+     "name": "dasistjahimbeer",
+     "n": 4
+    },
+    {
+     "name": "Badger",
+     "n": 4
+    },
+    {
+     "name": "sdlwdr",
+     "n": 1
+    },
+    {
+     "name": "🫪",
+     "n": 1
+    }
+   ],
+   "file": "threads/readme-txt-and-wall-glyphs-1474338915652730962.md"
+  },
+  {
+   "name": "A solvable GAK",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1486461163901554821",
+   "messages": 9,
+   "attachments": 1,
+   "first": "2026-03-25 20:25",
+   "last": "2026-04-24 06:20",
+   "authors": 2,
+   "top_authors": [
+    {
+     "name": "Surfinite",
+     "n": 6
+    },
+    {
+     "name": "simplesmiler",
+     "n": 3
+    }
+   ],
+   "file": "threads/a-solvable-gak-1486461163901554821.md"
+  },
+  {
+   "name": "Insomniacs random brain blast/Questions about reading the eyes in binary",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1372387449082482759",
+   "messages": 8,
+   "attachments": 0,
+   "first": "2025-05-15 02:37",
+   "last": "2025-05-15 23:03",
+   "authors": 3,
+   "top_authors": [
+    {
+     "name": "MovingTarget_086",
+     "n": 5
+    },
+    {
+     "name": "sirreldar",
+     "n": 2
+    },
+    {
+     "name": "NathanSnail 🐌",
+     "n": 1
+    }
+   ],
+   "file": "threads/insomniacs-random-brain-blast-questions-about-reading-the-ey-1372387449082482759.md"
+  },
+  {
+   "name": "Practice cipher #4",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1398401433153572934",
+   "messages": 8,
+   "attachments": 1,
+   "first": "2025-07-25 21:28",
+   "last": "2025-07-25 23:05",
+   "authors": 3,
+   "top_authors": [
+    {
+     "name": "sdlwdr",
+     "n": 4
+    },
+    {
+     "name": "Lymm",
+     "n": 3
+    },
+    {
+     "name": "simplesmiler",
+     "n": 1
+    }
+   ],
+   "file": "threads/practice-cipher-4-1398401433153572934.md"
+  },
+  {
+   "name": "Practice Cipher #5",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1446258502107533604",
+   "messages": 6,
+   "attachments": 3,
+   "first": "2025-12-04 21:54",
+   "last": "2026-01-17 20:03",
+   "authors": 2,
+   "top_authors": [
+    {
+     "name": "sdlwdr",
+     "n": 4
+    },
+    {
+     "name": "Lymm",
+     "n": 2
+    }
+   ],
+   "file": "threads/practice-cipher-5-1446258502107533604.md"
+  },
+  {
+   "name": "Cessation cipher idea",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1441073012261785761",
+   "messages": 5,
+   "attachments": 0,
+   "first": "2025-11-20 14:29",
+   "last": "2025-11-21 13:30",
+   "authors": 3,
+   "top_authors": [
+    {
+     "name": "Solaire",
+     "n": 3
+    },
+    {
+     "name": "bambi",
+     "n": 1
+    },
+    {
+     "name": "Nyan",
+     "n": 1
+    }
+   ],
+   "file": "threads/cessation-cipher-idea-1441073012261785761.md"
+  },
+  {
+   "name": "Decided to make a practice cipher of my own",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1353603372296437862",
+   "messages": 5,
+   "attachments": 0,
+   "first": "2025-03-24 05:36",
+   "last": "2025-03-24 18:13",
+   "authors": 4,
+   "top_authors": [
+    {
+     "name": "Silent Ninja",
+     "n": 2
+    },
+    {
+     "name": "simplesmiler",
+     "n": 1
+    },
+    {
+     "name": "noopathy",
+     "n": 1
+    },
+    {
+     "name": "ZeroPoint",
+     "n": 1
+    }
+   ],
+   "file": "threads/decided-to-make-a-practice-cipher-of-my-own-1353603372296437862.md"
+  },
+  {
+   "name": "Eye-mimic cipher",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1229864650829598771",
+   "messages": 5,
+   "attachments": 0,
+   "first": "2025-01-03 05:15",
+   "last": "2025-05-20 00:25",
+   "authors": 3,
+   "top_authors": [
+    {
+     "name": "simplesmiler",
+     "n": 2
+    },
+    {
+     "name": "Lymm",
+     "n": 2
+    },
+    {
+     "name": "Deleted User",
+     "n": 1
+    }
+   ],
+   "file": "threads/eye-mimic-cipher-1229864650829598771.md"
+  },
+  {
+   "name": "Yet Another Practice Cipher",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1352389936690499686",
+   "messages": 5,
+   "attachments": 0,
+   "first": "2025-03-20 21:14",
+   "last": "2025-03-28 15:56",
+   "authors": 3,
+   "top_authors": [
+    {
+     "name": "Lymm",
+     "n": 3
+    },
+    {
+     "name": "simplesmiler",
+     "n": 1
+    },
+    {
+     "name": "Lemons",
+     "n": 1
+    }
+   ],
+   "file": "threads/yet-another-practice-cipher-1352389936690499686.md"
+  },
+  {
+   "name": "Has anyone tried changing all backgrounds to cave_02?",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1405540377963921498",
+   "messages": 4,
+   "attachments": 0,
+   "first": "2025-08-14 14:15",
+   "last": "2025-08-14 14:25",
+   "authors": 2,
+   "top_authors": [
+    {
+     "name": "Wanano 🤠",
+     "n": 2
+    },
+    {
+     "name": "sdlwdr",
+     "n": 2
+    }
+   ],
+   "file": "threads/has-anyone-tried-changing-all-backgrounds-to-cave_02-1405540377963921498.md"
+  },
+  {
+   "name": "Luminosity Line (3, 20, -33)",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1418295999943938301",
+   "messages": 4,
+   "attachments": 0,
+   "first": "2025-09-18 19:01",
+   "last": "2025-09-18 19:30",
+   "authors": 2,
+   "top_authors": [
+    {
+     "name": "Ciderhelm",
+     "n": 2
+    },
+    {
+     "name": "sdlwdr",
+     "n": 2
+    }
+   ],
+   "file": "threads/luminosity-line-3-20--33-1418295999943938301.md"
+  },
+  {
+   "name": "Method: Earthquake Gears",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1227365285791666176",
+   "messages": 4,
+   "attachments": 2,
+   "first": "2025-11-17 02:35",
+   "last": "2025-11-19 21:47",
+   "authors": 2,
+   "top_authors": [
+    {
+     "name": "Lymm",
+     "n": 3
+    },
+    {
+     "name": "orionsayshi 🗡",
+     "n": 1
+    }
+   ],
+   "file": "threads/method-earthquake-gears-1227365285791666176.md"
+  },
+  {
+   "name": "Script for Testing Ciphers / The Eyes are not Wadsworth",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1362169511804928219",
+   "messages": 4,
+   "attachments": 3,
+   "first": "2025-04-16 21:55",
+   "last": "2025-05-14 05:17",
+   "authors": 3,
+   "top_authors": [
+    {
+     "name": "Naugam",
+     "n": 2
+    },
+    {
+     "name": "sirreldar",
+     "n": 1
+    },
+    {
+     "name": "TypicalJava",
+     "n": 1
+    }
+   ],
+   "file": "threads/script-for-testing-ciphers-the-eyes-are-not-wadsworth-1362169511804928219.md"
+  },
+  {
+   "name": "Eye Message Reflection",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1369637835354804295",
+   "messages": 3,
+   "attachments": 0,
+   "first": "2025-05-07 12:31",
+   "last": "2025-05-07 23:10",
+   "authors": 2,
+   "top_authors": [
+    {
+     "name": "Clockwork Sphinx",
+     "n": 2
+    },
+    {
+     "name": "sirreldar",
+     "n": 1
+    }
+   ],
+   "file": "threads/eye-message-reflection-1369637835354804295.md"
+  },
+  {
+   "name": "New year, new challenge cipher",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1325271134458871860",
+   "messages": 3,
+   "attachments": 2,
+   "first": "2025-01-05 01:14",
+   "last": "2025-01-08 16:01",
+   "authors": 1,
+   "top_authors": [
+    {
+     "name": "Naugam",
+     "n": 3
+    }
+   ],
+   "file": "threads/new-year-new-challenge-cipher-1325271134458871860.md"
+  },
+  {
+   "name": "This one might just be unsolvable",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1377213722560430090",
+   "messages": 3,
+   "attachments": 1,
+   "first": "2025-05-28 10:15",
+   "last": "2025-05-28 22:59",
+   "authors": 1,
+   "top_authors": [
+    {
+     "name": "Lymm",
+     "n": 3
+    }
+   ],
+   "file": "threads/this-one-might-just-be-unsolvable-1377213722560430090.md"
+  },
+  {
+   "name": "A somewhat different practice cipher",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1354671018949738526",
+   "messages": 2,
+   "attachments": 1,
+   "first": "2025-03-27 04:18",
+   "last": "2025-03-27 04:23",
+   "authors": 1,
+   "top_authors": [
+    {
+     "name": "sdlwdr",
+     "n": 2
+    }
+   ],
+   "file": "threads/a-somewhat-different-practice-cipher-1354671018949738526.md"
+  },
+  {
+   "name": "Gun names, the eye messages, and the number 23, oh my!",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1473884080151199867",
+   "messages": 2,
+   "attachments": 0,
+   "first": "2026-02-19 03:29",
+   "last": "2026-02-19 05:09",
+   "authors": 2,
+   "top_authors": [
+    {
+     "name": "Luc",
+     "n": 1
+    },
+    {
+     "name": "louie",
+     "n": 1
+    }
+   ],
+   "file": "threads/gun-names-the-eye-messages-and-the-number-23-oh-my-1473884080151199867.md"
+  },
+  {
+   "name": "LLM-vomit prevention measures",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1514705840223817928",
+   "messages": 2,
+   "attachments": 1,
+   "first": "2026-06-11 20:00",
+   "last": "2026-06-11 20:10",
+   "authors": 1,
+   "top_authors": [
+    {
+     "name": "MrJakobLaich",
+     "n": 2
+    }
+   ],
+   "file": "threads/llm-vomit-prevention-measures-1514705840223817928.md"
+  },
+  {
+   "name": "some ciphers that may be hard to crack",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1379682601547206829",
+   "messages": 2,
+   "attachments": 0,
+   "first": "2025-06-04 05:46",
+   "last": "2025-06-04 05:47",
+   "authors": 1,
+   "top_authors": [
+    {
+     "name": "meox_",
+     "n": 2
+    }
+   ],
+   "file": "threads/some-ciphers-that-may-be-hard-to-crack-1379682601547206829.md"
+  },
+  {
+   "name": "what if eye message is not a puzzle but the key itself",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1377955476746010644",
+   "messages": 2,
+   "attachments": 0,
+   "first": "2025-05-30 11:23",
+   "last": "2025-05-30 17:18",
+   "authors": 2,
+   "top_authors": [
+    {
+     "name": "Mik",
+     "n": 1
+    },
+    {
+     "name": "Lymm",
+     "n": 1
+    }
+   ],
+   "file": "threads/what-if-eye-message-is-not-a-puzzle-but-the-key-itself-1377955476746010644.md"
+  },
+  {
+   "name": "New Year's Practice Puzzle To End 2025!",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1456058023490617414",
+   "messages": 1,
+   "attachments": 0,
+   "first": "2025-12-31 22:54",
+   "last": "2025-12-31 22:54",
+   "authors": 1,
+   "top_authors": [
+    {
+     "name": "Crabmaster",
+     "n": 1
+    }
+   ],
+   "file": "threads/new-year-s-practice-puzzle-to-end-2025-1456058023490617414.md"
+  },
+  {
+   "name": "Cauldron Function",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1233843078394282084",
+   "messages": 0,
+   "attachments": 0,
+   "first": "",
+   "last": "",
+   "authors": 0,
+   "top_authors": [],
+   "file": "threads/cauldron-function-1233843078394282084.md"
+  },
+  {
+   "name": "Cessation Cipher Generator",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1233474535882362930",
+   "messages": 0,
+   "attachments": 0,
+   "first": "",
+   "last": "",
+   "authors": 0,
+   "top_authors": [],
+   "file": "threads/cessation-cipher-generator-1233474535882362930.md"
+  },
+  {
+   "name": "Cessation Document [SOLVED]",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1227194868757954570",
+   "messages": 0,
+   "attachments": 0,
+   "first": "",
+   "last": "",
+   "authors": 0,
+   "top_authors": [],
+   "file": "threads/cessation-document-solved-1227194868757954570.md"
+  },
+  {
+   "name": "Challenge: A strangely symmetric symbol",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1227332776752320585",
+   "messages": 0,
+   "attachments": 0,
+   "first": "",
+   "last": "",
+   "authors": 0,
+   "top_authors": [],
+   "file": "threads/challenge-a-strangely-symmetric-symbol-1227332776752320585.md"
+  },
+  {
+   "name": "Challenge: Easy Puzzle",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1227354308195127397",
+   "messages": 0,
+   "attachments": 0,
+   "first": "",
+   "last": "",
+   "authors": 0,
+   "top_authors": [],
+   "file": "threads/challenge-easy-puzzle-1227354308195127397.md"
+  },
+  {
+   "name": "Challenge: Icosahedron Cipher",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1227331995873579081",
+   "messages": 0,
+   "attachments": 0,
+   "first": "",
+   "last": "",
+   "authors": 0,
+   "top_authors": [],
+   "file": "threads/challenge-icosahedron-cipher-1227331995873579081.md"
+  },
+  {
+   "name": "Challenge: Micro alchemy lab",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1227355569996693634",
+   "messages": 0,
+   "attachments": 0,
+   "first": "",
+   "last": "",
+   "authors": 0,
+   "top_authors": [],
+   "file": "threads/challenge-micro-alchemy-lab-1227355569996693634.md"
+  },
+  {
+   "name": "Challenge: New year, new cipher",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1227356640970543185",
+   "messages": 0,
+   "attachments": 0,
+   "first": "",
+   "last": "",
+   "authors": 0,
+   "top_authors": [],
+   "file": "threads/challenge-new-year-new-cipher-1227356640970543185.md"
+  },
+  {
+   "name": "Challenge: Why does alphabet chaining fail?",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1227323817526038608",
+   "messages": 0,
+   "attachments": 0,
+   "first": "",
+   "last": "",
+   "authors": 0,
+   "top_authors": [],
+   "file": "threads/challenge-why-does-alphabet-chaining-fail-1227323817526038608.md"
+  },
+  {
+   "name": "Community Tools Compilation",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1229058921994387527",
+   "messages": 0,
+   "attachments": 0,
+   "first": "",
+   "last": "",
+   "authors": 0,
+   "top_authors": [],
+   "file": "threads/community-tools-compilation-1229058921994387527.md"
+  },
+  {
+   "name": "Custom Eye Message - Can you solve?",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1227049127506874442",
+   "messages": 0,
+   "attachments": 0,
+   "first": "",
+   "last": "",
+   "authors": 0,
+   "top_authors": [],
+   "file": "threads/custom-eye-message---can-you-solve-1227049127506874442.md"
+  },
+  {
+   "name": "Decompiled Eye Functions in Python",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1280617808417521705",
+   "messages": 0,
+   "attachments": 0,
+   "first": "",
+   "last": "",
+   "authors": 0,
+   "top_authors": [],
+   "file": "threads/decompiled-eye-functions-in-python-1280617808417521705.md"
+  },
+  {
+   "name": "Eye Analysis Site",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1230659508729020456",
+   "messages": 0,
+   "attachments": 0,
+   "first": "",
+   "last": "",
+   "authors": 0,
+   "top_authors": [],
+   "file": "threads/eye-analysis-site-1230659508729020456.md"
+  },
+  {
+   "name": "Eye Messages - Braille Approach",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1280638956890886144",
+   "messages": 0,
+   "attachments": 0,
+   "first": "",
+   "last": "",
+   "authors": 0,
+   "top_authors": [],
+   "file": "threads/eye-messages---braille-approach-1280638956890886144.md"
+  },
+  {
+   "name": "Eye Messages Mapped To 25 Characters",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1266630975086137404",
+   "messages": 0,
+   "attachments": 0,
+   "first": "",
+   "last": "",
+   "authors": 0,
+   "top_authors": [],
+   "file": "threads/eye-messages-mapped-to-25-characters-1266630975086137404.md"
+  },
+  {
+   "name": "Eyes JSON data + Gun approach + Pixel approach",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1290101214951899237",
+   "messages": 0,
+   "attachments": 0,
+   "first": "",
+   "last": "",
+   "authors": 0,
+   "top_authors": [],
+   "file": "threads/eyes-json-data-gun-approach-pixel-approach-1290101214951899237.md"
+  },
+  {
+   "name": "Funny-Looking Obstacle and 2-gaps",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1242978717744103484",
+   "messages": 0,
+   "attachments": 0,
+   "first": "",
+   "last": "",
+   "authors": 0,
+   "top_authors": [],
+   "file": "threads/funny-looking-obstacle-and-2-gaps-1242978717744103484.md"
+  },
+  {
+   "name": "Gaps / Doubles",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1227191570189652110",
+   "messages": 0,
+   "attachments": 0,
+   "first": "",
+   "last": "",
+   "authors": 0,
+   "top_authors": [],
+   "file": "threads/gaps-doubles-1227191570189652110.md"
+  },
+  {
+   "name": "Gears in Noita",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1318836551907807253",
+   "messages": 0,
+   "attachments": 0,
+   "first": "",
+   "last": "",
+   "authors": 0,
+   "top_authors": [],
+   "file": "threads/gears-in-noita-1318836551907807253.md"
+  },
+  {
+   "name": "Isomorph search script / metric",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1230856268810555412",
+   "messages": 0,
+   "attachments": 0,
+   "first": "",
+   "last": "",
+   "authors": 0,
+   "top_authors": [],
+   "file": "threads/isomorph-search-script-metric-1230856268810555412.md"
+  },
+  {
+   "name": "Isomorphs",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1227190058080141373",
+   "messages": 0,
+   "attachments": 0,
+   "first": "",
+   "last": "",
+   "authors": 0,
+   "top_authors": [],
+   "file": "threads/isomorphs-1227190058080141373.md"
+  },
+  {
+   "name": "Kabbalah is Key?",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1290175090322833500",
+   "messages": 0,
+   "attachments": 0,
+   "first": "",
+   "last": "",
+   "authors": 0,
+   "top_authors": [],
+   "file": "threads/kabbalah-is-key-1290175090322833500.md"
+  },
+  {
+   "name": "Like the eye message?",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1271641266374967359",
+   "messages": 0,
+   "attachments": 0,
+   "first": "",
+   "last": "",
+   "authors": 0,
+   "top_authors": [],
+   "file": "threads/like-the-eye-message-1271641266374967359.md"
+  },
+  {
+   "name": "Lumikki tool for eyes",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1315268976913420368",
+   "messages": 0,
+   "attachments": 0,
+   "first": "",
+   "last": "",
+   "authors": 0,
+   "top_authors": [],
+   "file": "threads/lumikki-tool-for-eyes-1315268976913420368.md"
+  },
+  {
+   "name": "Masters, Transformations, and the Alchemy Lab Symbol",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1318835127756787722",
+   "messages": 0,
+   "attachments": 0,
+   "first": "",
+   "last": "",
+   "authors": 0,
+   "top_authors": [],
+   "file": "threads/masters-transformations-and-the-alchemy-lab-symbol-1318835127756787722.md"
+  },
+  {
+   "name": "Maybe it's cipher?",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1297995369598418944",
+   "messages": 0,
+   "attachments": 0,
+   "first": "",
+   "last": "",
+   "authors": 0,
+   "top_authors": [],
+   "file": "threads/maybe-it-s-cipher-1297995369598418944.md"
+  },
+  {
+   "name": "Noita Rune Translation Keys",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1227054367169970297",
+   "messages": 0,
+   "attachments": 0,
+   "first": "",
+   "last": "",
+   "authors": 0,
+   "top_authors": [],
+   "file": "threads/noita-rune-translation-keys-1227054367169970297.md"
+  },
+  {
+   "name": "Rare Adjacent \"Doubled\" Values",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1304708220576862259",
+   "messages": 0,
+   "attachments": 0,
+   "first": "",
+   "last": "",
+   "authors": 0,
+   "top_authors": [],
+   "file": "threads/rare-adjacent-doubled-values-1304708220576862259.md"
+  },
+  {
+   "name": "Raw Eye Data",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1272255989927645350",
+   "messages": 0,
+   "attachments": 0,
+   "first": "",
+   "last": "",
+   "authors": 0,
+   "top_authors": [],
+   "file": "threads/raw-eye-data-1272255989927645350.md"
+  },
+  {
+   "name": "Shared Sections",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1227181159205834783",
+   "messages": 0,
+   "attachments": 0,
+   "first": "",
+   "last": "",
+   "authors": 0,
+   "top_authors": [],
+   "file": "threads/shared-sections-1227181159205834783.md"
+  },
+  {
+   "name": "Strange Hieroglyphics",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1299128450384269322",
+   "messages": 0,
+   "attachments": 0,
+   "first": "",
+   "last": "",
+   "authors": 0,
+   "top_authors": [],
+   "file": "threads/strange-hieroglyphics-1299128450384269322.md"
+  },
+  {
+   "name": "Subpixels",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1308753215088627762",
+   "messages": 0,
+   "attachments": 0,
+   "first": "",
+   "last": "",
+   "authors": 0,
+   "top_authors": [],
+   "file": "threads/subpixels-1308753215088627762.md"
+  },
+  {
+   "name": "The Alchemist Secret, Music, and the Magick Disc",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1318839961906188328",
+   "messages": 0,
+   "attachments": 0,
+   "first": "",
+   "last": "",
+   "authors": 0,
+   "top_authors": [],
+   "file": "threads/the-alchemist-secret-music-and-the-magick-disc-1318839961906188328.md"
+  },
+  {
+   "name": "The Eye Progress Doc",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1227042558677487646",
+   "messages": 0,
+   "attachments": 0,
+   "first": "",
+   "last": "",
+   "authors": 0,
+   "top_authors": [],
+   "file": "threads/the-eye-progress-doc-1227042558677487646.md"
+  },
+  {
+   "name": "Trailer Altar Mystery",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1227042271325716480",
+   "messages": 0,
+   "attachments": 0,
+   "first": "",
+   "last": "",
+   "authors": 0,
+   "top_authors": [],
+   "file": "threads/trailer-altar-mystery-1227042271325716480.md"
+  },
+  {
+   "name": "Trigram Frequency Distribution",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1227187483482259537",
+   "messages": 0,
+   "attachments": 0,
+   "first": "",
+   "last": "",
+   "authors": 0,
+   "top_authors": [],
+   "file": "threads/trigram-frequency-distribution-1227187483482259537.md"
+  },
+  {
+   "name": "Trigrams / 83",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1227182908524072990",
+   "messages": 0,
+   "attachments": 0,
+   "first": "",
+   "last": "",
+   "authors": 0,
+   "top_authors": [],
+   "file": "threads/trigrams-83-1227182908524072990.md"
+  },
+  {
+   "name": "Unusual Periodicity of Eye Messages",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1234085454802980904",
+   "messages": 0,
+   "attachments": 0,
+   "first": "",
+   "last": "",
+   "authors": 0,
+   "top_authors": [],
+   "file": "threads/unusual-periodicity-of-eye-messages-1234085454802980904.md"
+  },
+  {
+   "name": "Welcome to the Secrets Storehouse!",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1227029697309970482",
+   "messages": 0,
+   "attachments": 0,
+   "first": "",
+   "last": "",
+   "authors": 0,
+   "top_authors": [],
+   "file": "threads/welcome-to-the-secrets-storehouse-1227029697309970482.md"
+  },
+  {
+   "name": "test [FIXED BUT BUGGED(discordium)]",
+   "category": "silmä-secrets-storehouse",
+   "channel_id": "1227038606439223397",
+   "messages": 0,
+   "attachments": 0,
+   "first": "",
+   "last": "",
+   "authors": 0,
+   "top_authors": [],
+   "file": "threads/test-fixed-but-bugged-discordium-1227038606439223397.md"
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+void __fastcall EyesCheck(int param_1) {
+  int iVar1;
+  bool bVar2;
+  GameGlobal *pGVar3;
+  int iVar4;
+  int iVar5;
+  BiomeMap2dData *pBVar6;
+  undefined auVar7 [16];
+  double local_2c;
+  int local_20;
+  int local_1c;
+  int message_idx;
+  BiomeMap2dData *local_14;
+  void *local_10;
+  undefined *puStack_c;
+  undefined4 local_8;
+  void ***fVar2;
+  
+  local_8 = 0xffffffff;
+  puStack_c = &LAB_00e2a46c;
+  local_10 = ExceptionList;
+  ExceptionList = &local_10;
+  local_20 = param_1;
+  if (GameGlobal == (GameGlobal *)0x0) {
+    local_1c = (int)operator_new(0x1a0);
+    local_8 = 0;
+    if ((GameGlobal *)local_1c == (GameGlobal *)0x0) {
+      GameGlobal = (GameGlobal *)0x0;
+    }
+    else {
+      GameGlobal = GameGlobalInit((GameGlobal *)local_1c);
+    }
+  }
+  local_8 = 0xffffffff;
+  if ((WorldState->mods_have_been_active_during_this_run == false) &&
+     (pGVar3 = GameGlobalGet(), pGVar3->if_0_do_eyes_and_cauldron < 1)) {
+    pGVar3 = GameGlobalGet();
+    pBVar6 = &pGVar3->grid_world->biome_map->data;
+    if (pBVar6 != (BiomeMap2dData *)0x0) {
+      local_14 = pBVar6;
+      RandomiseDouble(&local_2c,
+                      (double)(WorldSeed::Seed ^ 0xe4bc7e0U) +
+                      (&UintToDoubleConverter)[-((int)(WorldSeed::Seed ^ 0xe4bc7e0U) >> 0x1f)]);
+      GameGlobalGet();
+      auVar7._8_8_ = 0.0;
+      auVar7._0_8_ = local_2c;
+      message_idx = 0;
+      do {
+        if ((((message_idx & 1U) != 0) || (param_1 != -1)) &&
+           (((message_idx & 1U) != 1 || (param_1 != 1)))) {
+          iVar5 = 0;
+          do {
+            iVar1 = (pBVar6->map_shape).x;
+            iVar4 = (int)auVar7._0_8_ * 0x41a7 + ((int)auVar7._0_8_ / 0x1f31d) * -0x7fffffff;
+            if (iVar4 < 1) {
+              iVar4 = iVar4 + 0x7fffffff;
+            }
+            local_1c = (int)((double)iVar4 * 4.656612875e-10 * (double)iVar1);
+            iVar4 = (int)(double)iVar4;
+            iVar4 = iVar4 * 0x41a7 + (iVar4 / 0x1f31d) * -0x7fffffff;
+            if (iVar4 < 1) {
+              iVar4 = iVar4 + 0x7fffffff;
+            }
+            auVar7._0_8_ = (double)iVar4;
+            auVar7._8_8_ = (double)(int)((ulonglong)auVar7._0_8_ >> 0x20);
+            iVar4 = (int)(auVar7._0_8_ * 4.656612875e-10 * (double)(pBVar6->map_shape).y);
+            if ((((-1 < local_1c) && (-1 < iVar4)) && (local_1c < iVar1)) &&
+               ((iVar4 < (local_14->map_shape).y &&
+                (local_14->data[iVar1 * iVar4 + local_1c] != (Biome *)0x0)))) {
+              local_2c = auVar7._0_8_;
+              bVar2 = StdString::EqCstr(&local_14->data[iVar1 * iVar4 + local_1c]->background,
+                                        "data/weather_gfx/background_cave_02.png");
+              if (bVar2) {
+                pGVar3 = GameGlobalGet();
+                pBVar6 = local_14;
+                param_1 = local_20;
+                fVar2 = (void ***)pGVar3->grid_world->biome_map;
+                EyesDataBase7AndMakeImages
+                          ((int)((float)local_20 * 512.0 * (float)(local_14->map_shape).x +
+                                 (float)((double)local_1c * 512.0 - *(double *)(fVar2 + 0xe)) + 48.0
+                                ),(int)((float)((double)iVar4 * 512.0 - *(double *)(fVar2 + 0x10)) +
+                                       64.0),message_idx);
+                auVar7._8_8_ = 0.0;
+                auVar7._0_8_ = local_2c;
+                break;
+              }
+              auVar7._8_8_ = 0.0;
+              auVar7._0_8_ = local_2c;
+            }
+            iVar5 = iVar5 + 1;
+            param_1 = local_20;
+            pBVar6 = local_14;
+          } while (iVar5 < 1000);
+        }
+        message_idx = message_idx + 1;
+      } while (message_idx < 9);
+    }
+  }
+  ExceptionList = local_10;
+  return;
+}

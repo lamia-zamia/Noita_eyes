@@ -1,0 +1,283 @@
+Deathmatch::Update(): average 42.2897, max 35346.5, total 50324.8, call# 1190
+DeathMatch::Load_Part1: average 35170.3, max 35170.3, total 35170.3, call# 1
+ProceduralTerrain - Step 2: average 21339.6, max 21339.6, total 21339.6, call# 1
+Deathmatch::Update() - game related: average 14.3569, max 904.343, total 14270.7, call# 994
+Deathmatch::Update() - Entity processes: average 5.02751, max 112.982, total 4997.35, call# 994
+Deathmatch::Update() - GameWorld: average 3.56432, max 424.83, total 3542.94, call# 994
+ProceduralTerrain - Step 3: average 2792.22, max 2792.22, total 2792.22, call# 1
+DeathMatch_UpdateDoFinalThings(): average 2.06091, max 22.619, total 2450.42, call# 1189
+Deathmatch::Update() - GG.Update(): average 1.90738, max 76.4608, total 1895.94, call# 994
+BiomeSpawnScripts::Update(): average 26.0572, max 76.4132, total 1771.89, call# 68
+LoadEntity(2): average 3.30608, max 167.632, total 1696.02, call# 513
+GridWorld::UpdateNewWorlds(): average 1.64006, max 419.728, total 1630.22, call# 994
+GridWorld::UpdateGrid: average 1.49983, max 7.4353, total 1490.83, call# 994
+GridWorldThreadImpl::Update(): average 1.43479, max 7.4199, total 1426.18, call# 994
+ProceduralTerrain::Update(): average 1.11466, max 54.0269, total 1274.06, call# 1143
+DoBufferedPixelScenes(): average 1.11229, max 54.0234, total 1271.35, call# 1143
+AudioEngine::Update: average 1.05439, max 3.0667, total 1254.72, call# 1190
+DoBufferedPixelScenes() - 1: average 1.0927, max 54.0168, total 1248.96, call# 1143
+DeathMatch::Draw() - before debug UI: average 0.899926, max 87.5502, total 1070.01, call# 1189
+FireComponentInsertedEvent: average 1.43803, max 111.139, total 1068.46, call# 743
+PostFx::Update: average 1.02579, max 9.9918, total 1020.66, call# 995
+PostFx::Update - hotloader: average 1.02186, max 9.9861, total 1016.76, call# 995
+GameWorld::Draw: average 0.769394, max 1.3128, total 764.778, call# 994
+class DamageModelComponent: average 0.713886, max 1.2018, total 708.889, call# 993
+GameWorld::Draw - foreground: average 0.690855, max 1.1505, total 686.71, call# 994
+GridWorld - World Creation (part 2): average 41.2975, max 223.064, total 660.76, call# 16
+Lua::EntityLoadCameraBound: average 2.23471, max 37.9015, total 625.719, call# 280
+SpriteRenderList::Draw: average 0.609431, max 1.0799, total 605.775, call# 994
+Deathmatch::Update() - PARALLEL_GRID_RENDER_WHILE_RENDERING_SPRITES: average 0.592023, max 2.2155, total 588.471, call# 994
+GridWorld::StartRenderingJobs: average 0.582734, max 2.2039, total 579.237, call# 994
+GridworldRender::FindDirtyTiles: average 0.57939, max 2.2009, total 575.913, call# 994
+GridWorld::RenderTiles: average 0.571128, max 2.1895, total 567.701, call# 994
+Deathmatch::Update() - other: average 0.56374, max 372.184, total 560.357, call# 994
+GridWorldSprite::Draw: average 0.492253, max 1.0676, total 489.3, call# 994
+class LuaComponent: average 0.472366, max 44.6488, total 469.059, call# 993
+LuaSystem::GetCachedLuaManager: average 2.25111, max 10.9261, total 463.728, call# 206
+Deathmatch::Update() - mDebugUI->Update(): average 0.431169, max 372.103, total 428.582, call# 994
+MessageListener::HandleMessage: average 0.00678689, max 94.0529, total 420.936, call# 62022
+GridWorld::FinishRendering(): average 0.420713, max 0.7926, total 418.188, call# 994
+GridWorld - World Creation (scripts): average 24.7045, max 223.04, total 395.272, call# 16
+GameEffectSystem::GetGameEffect: average 0.000615369, max 0.1456, total 390.961, call# 635327
+class InventoryGuiComponent: average 0.38866, max 31.6912, total 385.162, call# 991
+InventoryGuiSystem::UpdateComponent: average 0.385713, max 31.6861, total 382.242, call# 991
+Lua::EntityLoad: average 7.21709, max 72.437, total 353.637, call# 49
+class SpriteStainsComponent: average 0.336682, max 13.9925, total 334.325, call# 993
+Gridworld::RenderTiles() - run jobs: average 0.33417, max 1.4748, total 332.165, call# 994
+class CameraBoundComponent: average 0.314373, max 13.7711, total 312.487, call# 994
+BitmapNoise::LoadFromImageData: average 2.14958, max 13.193, total 270.847, call# 126
+class ParticleEmitterComponent: average 0.265784, max 2.7362, total 263.392, call# 991
+CameraBoundSystem::RestoreArea(): average 0.0102031, max 13.7137, total 253.73, call# 24868
+CellFactory::LoadFromFile: average 249.898, max 249.898, total 249.898, call# 1
+IMPL_DoBufferedPixelScene: average 12.3316, max 47.4196, total 246.631, call# 20
+GridWorld::Box2D - the rest: average 0.20691, max 0.9565, total 205.669, call# 994
+class ControlsComponent: average 0.202535, max 2.2897, total 201.117, call# 993
+ExplosionFactory::IMPL_DoExplosion: average 13.1524, max 94.0267, total 197.285, call# 15
+Mods_HookOnPlayerSpawned: average 195.212, max 195.212, total 195.212, call# 1
+LuaSystem::HandleMessage: average 18.944, max 82.2376, total 189.44, call# 10
+class SpriteParticleEmitterComponent: average 0.188496, max 2.2452, total 186.799, call# 991
+class ProjectileComponent: average 0.186549, max 96.3125, total 184.87, call# 991
+SpriteParticleEmitterSystem::CreateParticle: average 0.783526, max 2.2407, total 184.128, call# 235
+class PathFindingGridMarkerComponent: average 0.185068, max 0.3742, total 183.773, call# 993
+data/scripts/buildings/flynest.lua: average 0.0156762, max 9.6041, total 182.392, call# 11635
+SpriteParticleEmitterSystem::LoadSprite: average 0.773068, max 2.229, total 181.671, call# 235
+class PhysicsBody2Component: average 0.178766, max 94.3545, total 177.693, call# 994
+class StatusEffectDataComponent: average 0.178906, max 1.9369, total 177.654, call# 993
+Deathmatch - hotload: average 0.178185, max 59.3661, total 177.116, call# 994
+DamageModelSystem::KillMe: average 88.3812, max 92.3036, total 176.762, call# 2
+class AnimalAIComponent: average 0.168322, max 23.6739, total 167.143, call# 993
+DamageModelSystem::KillMe - Msg death: average 83.3725, max 84.4277, total 166.745, call# 2
+BitmapNoise::LoadFromImageData - part 1: average 1.23853, max 10.1606, total 156.055, call# 126
+class CharacterPlatformingComponent: average 0.156771, max 0.3513, total 155.673, call# 993
+class PlayerCollisionComponent: average 0.155396, max 0.2821, total 153.997, call# 991
+MagicNumbersImpl::Update: average 0.0698596, max 11.8272, total 152.503, call# 2183
+GridWorldThreadImpl::GG.GetPathFinding()->UpdateGridData(): average 0.152898, max 1.1877, total 151.828, call# 993
+GridWorld::UpdateBodies(): average 0.149127, max 0.8266, total 148.232, call# 994
+PathFinding::UpdateGridData: average 0.14796, max 1.1803, total 146.924, call# 993
+data/scripts/particles/scatter_position.lua: average 1.11106, max 11.0163, total 145.549, call# 131
+CharacterPlatformingSystem::DoParallelUpdate: average 0.145188, max 0.3172, total 144.172, call# 993
+ParallaxBackground::Draw(): average 0.113939, max 87.4936, total 135.474, call# 1189
+PhysicsBodySystem::RefreshComponent: average 0.528894, max 62.2425, total 130.108, call# 246
+Gridworld::RenderTiles() - grass buffers: average 0.126703, max 0.4198, total 125.942, call# 994
+IMPL_DoBufferedPixelScene - DoEdgeBuffer: average 6.57018, max 26.6989, total 111.693, call# 17
+BitmapNoise::LoadFromImageData - part 3: average 1.03675, max 4.4294, total 109.895, call# 106
+class VerletPhysicsComponent: average 0.109185, max 0.3793, total 108.312, call# 992
+VerletPhysicsSystem::DoParallelUpdate: average 0.100333, max 0.3689, total 99.5304, call# 992
+class PhysicsBodyComponent: average 0.0944112, max 84.7201, total 93.6559, call# 992
+Gridworld::RenderTiles() - waiting cleanrect: average 0.0940748, max 0.7584, total 93.5104, call# 994
+DeathMatch::Load_Part2: average 91.5616, max 91.5616, total 91.5616, call# 1
+Mods_HookOnWorldPreUpdate: average 0.0917316, max 0.7208, total 91.1812, call# 994
+IMPL_DoBufferedPixelScene - bitmap noise loop: average 4.07465, max 17.6304, total 81.4931, call# 20
+class PlatformShooterPlayerComponent: average 0.0721371, max 0.1795, total 71.4879, call# 991
+Deathmatch::Update() - update streaming + mods_hook: average 0.0712933, max 38.5268, total 70.8655, call# 994
+LoadEntity(1): average 0.404799, max 2.9966, total 67.1967, call# 166
+CreateHerringboneWang: average 1.84209, max 4.8503, total 66.3153, call# 36
+Gridworld::UpdateGrid - job: average 0.139358, max 1.497, total 62.1536, call# 446
+GridWorldThreaded::UpdateGrid: average 0.135418, max 1.4914, total 60.3963, call# 446
+Liquid cell pre-alloc: average 0.62285, max 0.8851, total 59.7936, call# 96
+DamageModelSystem::DoParallelUpdate: average 0.0600068, max 0.3501, total 59.5868, call# 993
+GridWorld::UpdateOverwrittenCells(): average 0.0594104, max 0.4885, total 59.0539, call# 994
+Mods_HookOnWorldPostUpdate: average 0.0547284, max 36.5606, total 54.4, call# 994
+class VelocityComponent: average 0.0540105, max 0.1907, total 53.6864, call# 994
+class CharacterCollisionComponent: average 0.0535882, max 0.216, total 53.2131, call# 993
+IMGUI.cpp - StartFrame() - Hot Reload: average 0.0164482, max 3.4466, total 52.1738, call# 3172
+GridWorld::UpdateNewWorlds() - log spam: average 3.08789, max 3.5628, total 49.4062, call# 16
+Fog of war update: average 0.049368, max 0.1523, total 48.9237, call# 991
+IMPL_DoBufferedPixelScene - add to cell grid: average 2.41443, max 8.4689, total 48.2887, call# 20
+class SimplePhysicsComponent: average 0.0479677, max 0.1266, total 47.6799, call# 994
+PostFx: average 0.047381, max 0.1625, total 47.0967, call# 994
+class ItemPickUpperComponent: average 0.046156, max 10.7771, total 45.8329, call# 993
+GameWorld::mForegroundSprites - Update: average 0.0457026, max 0.1665, total 45.4284, call# 994
+ProjectileSystem::KillEntity(): average 10.909, max 39.8002, total 43.6358, call# 4
+class SpriteComponent: average 0.0405725, max 0.2299, total 40.2885, call# 993
+STEP 3 - LoadFromImageData: average 0.0389989, max 22.6289, total 38.9209, call# 998
+class LoadEntitiesComponent: average 0.0404383, max 14.7273, total 38.4164, call# 950
+GridWorldSprite::Draw - upload textures: average 0.0369616, max 0.1474, total 36.7398, call# 994
+data/scripts/magic/player_biome_check.lua: average 0.0361959, max 9.6146, total 35.9063, call# 992
+GridWorld::UpdateParticles: average 0.0347836, max 0.2238, total 34.5749, call# 994
+GameWorld::SpriteContainer - Update: average 0.033653, max 0.1687, total 33.4511, call# 994
+GridParticles::Update: average 0.0324106, max 0.2186, total 32.2161, call# 994
+Text_UpdateHotload: average 0.0254238, max 2.1139, total 30.2289, call# 1189
+Mods_Update(): average 0.0242302, max 11.8979, total 28.8097, call# 1189
+ImGuiEndFrame: average 0.0226489, max 0.345, total 26.9295, call# 1189
+GridWorldSprite::Draw - children: average 0.0266437, max 0.573, total 26.4838, call# 994
+class SpriteAnimatorComponent: average 0.0257637, max 0.1123, total 25.5834, call# 993
+GridWorldThreadImpl::GG.GetGameAudio()->Update(): average 0.0255714, max 0.1704, total 25.3924, call# 993
+Deathmatch::Update() - UpdateCamera: average 0.0216915, max 3.0022, total 21.5614, call# 994
+GComponents::InitMemberAndBuildSchemas(): average 21.397, max 21.397, total 21.397, call# 1
+LoadImage - material_image: average 1.02187, max 2.3274, total 20.4374, call# 20
+GameWorld::Draw - parallax background: average 0.0195838, max 0.1216, total 19.4663, call# 994
+data/scripts/magic/orb_map_init.lua: average 1.54691, max 12.4572, total 17.016, call# 11
+EntityManager::_DestroyEntity(): average 0.0436709, max 0.2285, total 16.8133, call# 385
+GameAudioPrivates::Update: average 0.0167723, max 0.0905, total 16.6549, call# 993
+PostFx - Lights: average 0.0154479, max 0.1202, total 15.3552, call# 994
+UpdateEdgeGraphics: average 0.943069, max 3.3399, total 15.0891, call# 16
+DoBufferedPixelScenes() - 2: average 0.0126218, max 6.2654, total 14.1743, call# 1123
+Deathmatch::Update() - UI Sprite: average 0.0135219, max 0.0482, total 13.4408, call# 994
+class MaterialSuckerComponent: average 0.0124598, max 0.1239, total 12.3477, call# 991
+UpdateStreaming(): average 0.0112056, max 5.2254, total 11.1384, call# 994
+GridParticles::IMPL_UpdateFinish - hitbox building: average 0.0257151, max 0.074, total 10.7489, call# 418
+class PixelSpriteComponent: average 0.0107607, max 0.8402, total 10.6961, call# 994
+PostFx - emissive sprites and particles: average 0.0107316, max 0.1237, total 10.6672, call# 994
+class PathFindingComponent: average 0.0101685, max 0.0976, total 10.0973, call# 993
+DamageModelSystem::KillMe - RAGDOLL_FX::BLOOD_SPRAY: average 9.9346, max 9.9346, total 9.9346, call# 1
+ReadBinaryFile: average 0.142512, max 0.2315, total 9.2633, call# 65
+class InheritTransformComponent: average 0.00926176, max 0.221, total 9.1784, call# 991
+class AudioComponent: average 0.00891813, max 0.5593, total 8.8557, call# 993
+class Inventory2Component: average 0.00853229, max 0.2912, total 8.4555, call# 991
+HitboxSystem::GetEntitiesWithHitboxAndTagInsideAABB: average 0.0177782, max 0.0651, total 7.4313, call# 418
+GridWorldThreadImpl::Update() - safe areas: average 0.00737676, max 0.1277, total 7.3325, call# 994
+Deathmatch::Update() - PathFinding: average 0.00721006, max 0.0722, total 7.1668, call# 994
+class LifetimeComponent: average 0.00729713, max 0.4, total 7.1074, call# 974
+GameLog::Update(): average 0.00344296, max 0.0245, total 6.8446, call# 1988
+class AudioLoopComponent: average 0.00690101, max 0.0996, total 6.8389, call# 991
+DrawGrid::BufferedGrass: average 5.92698e-005, max 0.018, total 6.5927, call# 111232
+Stream_LoadAreaIntoGame: average 0.00643313, max 2.8193, total 6.4267, call# 999
+GridCellSprite::Draw - expand edge colors: average 0.00595312, max 0.427, total 5.9174, call# 994
+data/scripts/gun/procedural/starting_bomb_wand.lua: average 5.8625, max 5.8625, total 5.8625, call# 1
+class GameEffectComponent: average 0.00569869, max 0.0951, total 5.6588, call# 993
+DrawGrid::BufferedGas: average 4.91711e-005, max 0.0829, total 5.4694, call# 111232
+class LightComponent: average 0.0053718, max 0.0689, total 5.3342, call# 993
+PostFx - Environment texture upload: average 0.00530272, max 0.0217, total 5.2709, call# 994
+IMPL_SaveWorldChunk_Thread: average 1.27985, max 1.6643, total 5.1194, call# 4
+CameraBoundSystem::SaveChunk: average 1.26515, max 3.6631, total 5.0606, call# 4
+CreateShapesFromPixels: average 0.0408024, max 0.3536, total 5.0595, call# 124
+data/scripts/gun/procedural/starting_wand.lua: average 5.0337, max 5.0337, total 5.0337, call# 1
+CameraBoundSystem::SaveChunk - 3: average 1.22997, max 3.6013, total 4.9199, call# 4
+data/scripts/perks/gold_explosion.lua: average 4.8846, max 4.8846, total 4.8846, call# 1
+SerializeEntities: average 1.21493, max 3.5811, total 4.8597, call# 4
+data/scripts/gun/procedural/level_1_wand.lua: average 4.7222, max 4.7222, total 4.7222, call# 1
+class CollisionTriggerComponent: average 0.00474267, max 0.0207, total 4.6241, call# 975
+PhysicsRagdollSystem::LoadRagdoll: average 4.5818, max 4.5818, total 4.5818, call# 1
+GridWorld::UpdateJoints(): average 0.00452344, max 0.0326, total 4.4963, call# 994
+data/scripts/items/potion_starting.lua: average 4.4935, max 4.4935, total 4.4935, call# 1
+TriangulatePixels: average 0.0359242, max 0.3444, total 4.4546, call# 124
+class ItemComponent: average 0.00449253, max 0.0195, total 4.4521, call# 991
+PlayerCollisionSystem::UpdatePlatformingSafest: average 0.00444359, max 0.0643, total 4.4036, call# 991
+LoadCachedRagdollImpl: average 4.227, max 4.227, total 4.227, call# 1
+PixelSprite::CollidesWithCircle(): average 0.00102285, max 0.0126, total 3.9523, call# 3864
+data/scripts/magic/amulet.lua: average 3.9105, max 3.9105, total 3.9105, call# 1
+class PhysicsPickUpComponent: average 0.00385897, max 0.0189, total 3.8281, call# 992
+data/scripts/items/potion.lua: average 3.8103, max 3.8103, total 3.8103, call# 1
+class StreamingKeepAliveComponent: average 0.00383895, max 0.0122, total 3.8044, call# 991
+GridParticles::Draw: average 0.00373692, max 0.017, total 3.7145, call# 994
+class TorchComponent: average 0.00372598, max 0.0174, total 3.6999, call# 993
+GameWorld::EmissiveSpriteContainer - Update: average 0.00369859, max 0.0301, total 3.6764, call# 994
+Deathmatch::Update() - UpdateGTweens: average 0.00368159, max 0.0643, total 3.6595, call# 994
+class VerletWorldJointComponent: average 0.00334456, max 0.0305, total 3.3178, call# 992
+GenerateParticleVertices - start jobs: average 0.00325402, max 0.1057, total 3.2345, call# 994
+class DrugEffectComponent: average 0.00309788, max 0.0196, total 3.07, call# 991
+class HitboxComponent: average 0.0028568, max 0.0164, total 2.8368, call# 993
+class MaterialInventoryComponent: average 0.002443, max 0.1266, total 2.4259, call# 993
+PhysicsListener::Update(): average 0.00242706, max 0.0554, total 2.4125, call# 994
+GameWorld::ParallaxBackground UpdateDrawDescriptor: average 0.00225594, max 0.0106, total 2.2424, call# 994
+class WorldStateComponent: average 0.00221972, max 0.0047, total 2.2064, call# 994
+GridParticles::DrawFront: average 0.00215201, max 0.0101, total 2.1391, call# 994
+GridParticles::DrawGlowSharp: average 0.00212243, max 0.0061, total 2.1097, call# 994
+HitboxSystem::GetEntitiesWithHitboxAndTagIntersectingRay: average 0.000208963, max 0.0088, total 2.0376, call# 9751
+class ManaReloaderComponent: average 0.00202694, max 0.0081, total 2.0087, call# 991
+class PotionComponent: average 0.00196579, max 0.0101, total 1.9481, call# 991
+BitmapNoise::LoadFromImageData - part 2: average 0.546767, max 0.5672, total 1.6403, call# 3
+class DieIfSpeedBelowComponent: average 0.00168368, max 0.1979, total 1.5995, call# 950
+IMPL_DoBufferedPixelScene - do the solid types: average 1.5639, max 1.5639, total 1.5639, call# 1
+BaseBitSerialize: average 0.00204924, max 0.0188, total 1.4898, call# 727
+class AudioListenerComponent: average 0.00145156, max 0.0103, total 1.4385, call# 991
+WriteBinaryFile: average 1.3625, max 1.3625, total 1.3625, call# 1
+class AbilityComponent: average 0.00135964, max 0.8959, total 1.3474, call# 991
+GridParticles::IMPL_UpdateFinish: average 0.000918262, max 0.0863, total 1.1515, call# 1254
+class MaterialAreaCheckerComponent: average 0.00109929, max 0.0117, total 1.0894, call# 991
+GenerateAndUploadParticleVertices_WaitAndFinish: average 0.000355466, max 0.0138, total 1.06, call# 2982
+ExplosionFactory::CastRays: average 0.0684, max 0.3411, total 1.026, call# 15
+Deletes: average 0.050295, max 0.2521, total 1.0059, call# 20
+GridParticles::Update - forces: average 0.000974646, max 0.0526, total 0.9649, call# 990
+class SpriteOffsetAnimatorComponent: average 0.000944097, max 0.0027, total 0.9356, call# 991
+class PhysicsThrowableComponent: average 0.000925025, max 0.0128, total 0.9167, call# 991
+class ItemChestComponent: average 0.000832998, max 0.0162, total 0.828, call# 994
+GridworldRender::DirtyAreas + GridWorldRender::RenderTiles: average 0.4085, max 0.7335, total 0.817, call# 2
+class ElectricityComponent: average 0.000810737, max 0.1364, total 0.7702, call# 950
+noise_utils - ClearArea: average 0.00135476, max 0.0525, total 0.6828, call# 504
+SpriteRenderList::Draw - sort: average 0.00470956, max 0.0157, total 0.6405, call# 136
+GridWorld::DoCachedFreePhysicsBlocks: average 0.000641147, max 0.2435, total 0.6373, call# 994
+class IngestionComponent: average 0.000620888, max 0.0021, total 0.6153, call# 991
+GridWorldThreadImpl::Update() - max distance: average 0.000613783, max 0.2627, total 0.6101, call# 994
+class ExplodeOnDamageComponent: average 0.000591541, max 0.0067, total 0.5874, call# 993
+class PhysicsBodyCollisionDamageComponent: average 0.000577241, max 0.008, total 0.5732, call# 993
+DestroyPhysicsBlocksImpl2: average 0.0471909, max 0.1733, total 0.5191, call# 11
+class ItemAlchemyComponent: average 0.000498952, max 0.0074, total 0.476, call# 954
+LoadCSV: average 0.4624, max 0.4624, total 0.4624, call# 1
+class UIInfoComponent: average 0.00043219, max 0.0011, total 0.4283, call# 991
+Box2D_SetCollision: average 0.00320076, max 0.0101, total 0.4193, call# 131
+class ConsumableTeleportComponent: average 0.000403219, max 0.0014, total 0.4008, call# 994
+SpriteParticleEmitterSystem::NewParticle: average 0.00167404, max 0.0083, total 0.3934, call# 235
+Mods_HookOnBiomeConfigLoaded: average 0.3837, max 0.3837, total 0.3837, call# 1
+class MusicEnergyAffectorComponent: average 0.000367774, max 0.0016, total 0.3652, call# 993
+GridWorld::Box2D - waiting for thread: average 0.000363078, max 0.0081, total 0.3609, call# 994
+class GameLogComponent: average 0.000333401, max 0.0011, total 0.3304, call# 991
+class VariableStorageComponent: average 0.000326034, max 0.001, total 0.3231, call# 991
+FindSpawnLocation: average 0.0057, max 0.0241, total 0.3192, call# 56
+MoveToSurfaceOnCreateSystem::OnComponentAddedToEntity: average 0.01948, max 0.042, total 0.2922, call# 15
+class GunComponent: average 0.000260949, max 0.001, total 0.2586, call# 991
+GridParticles::Update - fire: average 0.000243461, max 0.0218, total 0.242, call# 994
+class WalletComponent: average 0.000240061, max 0.0015, total 0.2379, call# 991
+class ElectricChargeComponent: average 0.000232046, max 0.0186, total 0.2223, call# 958
+VirtualTextureManager::Update: average 0.000217523, max 0.0116, total 0.216, call# 993
+PaintPixelsBoundryImpl: average 0.00435102, max 0.0177, total 0.2132, call# 49
+DestroyPhysicsBlocksImpl2 - ParseIntoMultiplePieces: average 0.0176667, max 0.1453, total 0.212, call# 12
+GameWorld::mWorldUISprite - Update: average 0.000206539, max 0.0009, total 0.2053, call# 994
+class PhysicsJointComponent: average 0.000195736, max 0.001, total 0.1928, call# 985
+class MoveToSurfaceOnCreateComponent: average 0.000191129, max 0.0008, total 0.1896, call# 992
+class SetStartVelocityComponent: average 0.000190947, max 0.0008, total 0.1814, call# 950
+class TeleportComponent: average 0.000172032, max 0.006, total 0.171, call# 994
+ParticleEffects::Draw(): average 0.000141952, max 0.0054, total 0.1411, call# 994
+GridWorld::DoCachedConverts: average 0.000133602, max 0.0007, total 0.1328, call# 994
+class LiquidDisplacerComponent: average 0.000130373, max 0.0007, total 0.1292, call# 991
+GridWorld::FreeAllSinglePixelPhysicsCells(): average 0.01124, max 0.0448, total 0.1124, call# 10
+Deathmatch::Update() - intro: average 0.000112274, max 0.0007, total 0.1116, call# 994
+LimitParticleCount: average 0.000105936, max 0.0019, total 0.1053, call# 994
+GridWorld::FinishRendering() - waiting for jobs: average 9.5674e-005, max 0.0003, total 0.0951, call# 994
+class MagicConvertMaterialComponent: average 8.06841e-005, max 0.0003, total 0.0802, call# 994
+class GameStatsComponent: average 6.95171e-005, max 0.0006, total 0.0691, call# 994
+PostFx - Begin foreground: average 6.90141e-005, max 0.0004, total 0.0686, call# 994
+PostFx - Begin background: average 6.69014e-005, max 0.0002, total 0.0665, call# 994
+ExplosionFactory::DamageMortals: average 0.00366667, max 0.0133, total 0.055, call# 15
+PostFx::End - end previous target rendering: average 5.17103e-005, max 0.0001, total 0.0514, call# 994
+CameraBoundSystem::OnComponentAddedToEntity: average 0.000489691, max 0.0022, total 0.0475, call# 97
+PaintPixelsImpl: average 0.0022, max 0.0127, total 0.0418, call# 19
+CameraBoundSystem::SaveChunk - 2: average 0.00795, max 0.0115, total 0.0318, call# 4
+IMPL_DoBufferedPixelScene - call the scripts: average 0.00257, max 0.0049, total 0.0257, call# 10
+GridWorld::UpdateNewWorlds() - AddToUpdateRect(): average 0.00126875, max 0.0053, total 0.0203, call# 16
+GridWorld::FreePhysicsBlock: average 0.000447727, max 0.0083, total 0.0197, call# 44
+GridWorld::UpdateNewWorlds() - remove us: average 0.0092, max 0.0123, total 0.0184, call# 2
+Mods_HookOnMagicNumbersAndWorldSeedInitialized: average 0.0181, max 0.0181, total 0.0181, call# 1
+BiomeHelper::Serialize - new BitmapNoise: average 0.000361905, max 0.001, total 0.0152, call# 42
+GridWorld::UpdateNewWorlds() - NewWorldData: average 0.000775, max 0.0022, total 0.0124, call# 16
+World_ApplyCutsThroughWorld: average 0.000333333, max 0.001, total 0.012, call# 36
+Box2D_CreateFilterData: average 6e-005, max 0.0002, total 0.0099, call# 165
+CameraBoundSystem::StoreEntityForLaterRespawn(): average 0.000217241, max 0.0009, total 0.0063, call# 29
+Gridworld::Render() - recalculating dirty_full_rects: average 0.0053, max 0.0053, total 0.0053, call# 1
+Mods_HookOnWorldInitialized: average 0.005, max 0.005, total 0.005, call# 1
+PhysicsBridge::RemovePhysicsCell(): average 7.03704e-005, max 0.0002, total 0.0019, call# 27
+GridWorld::RenderTiles - resizing the buffer: average 0.0017, max 0.0017, total 0.0017, call# 1
+Mods_HookOnPausedChanged: average 0.0005, max 0.0005, total 0.0005, call# 1
+GameLog::PrintWorldSpaceDamage(): average 0.00015, max 0.0002, total 0.0003, call# 2
+DamageModelSystem::KillMe - RAGDOLL_FX::FROZEN etc: average 0.0001, max 0.0001, total 0.0001, call# 1

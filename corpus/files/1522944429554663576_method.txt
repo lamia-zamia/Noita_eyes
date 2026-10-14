@@ -1,0 +1,141 @@
+# Recovering the swaps in Lymm's deck cipher — a known-plaintext method
+
+A general procedure for answering "what swaps are what": given the plaintexts, the
+group (S83), the ciphertext alphabet, the base permutation, and the number of swaps
+per letter, recover each plaintext letter's swap sequence (the key). It is written to
+be reimplementable from this document alone; a reference implementation lives in this
+folder (`solver.rs` + `decrypter.py`).
+
+## 1. The cipher, restated
+
+- Deck of **N = 83** cards. Plaintext alphabet `A..Z` (26). Ciphertext alphabet = 83
+  symbols (`chr(33+i)`, i = 0..82); the CT symbol *is* the card index.
+- **Key**: each plaintext letter `p` owns a permutation `perm_p`, built by applying
+  `s` top-card swaps to a public base permutation (a top-card swap `k` exchanges
+  entries 0 and `k`). All messages share one key.
+- **Encryption** (stateful; deck carries across letters, resets to identity per
+  message):
+
+  ```
+  state = identity
+  for each plaintext letter p:
+      state = state ∘ perm_p          # i.e. new_state[i] = state[perm_p[i]]
+      emit  ct_alphabet[ state[0] ]   # only deck position 0 is ever output
+  ```
+
+**Unknown**: the swap sequence (equivalently `perm_p`) for each letter.
+**Known**: plaintexts, base, both alphabets, `s`.
+
+## 2. Why it is not a straightforward search
+
+- Each observation exposes **one** deck cell (position 0). A single output reveals
+  only `perm_p[0]`; the other 82 entries of `perm_p` act invisibly and surface only
+  through downstream outputs, many steps later.
+- `perm_p` differs from base in at most `s+1` positions, but the candidate space per
+  letter is 83 (s=1), **6,725** (s=2), **541,406** (s=3) — and the letters are coupled
+  into one long chain (T→H→E→…), so:
+  - **exact forward DFS explodes** — an early letter's unobserved ("far") swaps
+    branch (~6,500-wide for s=3) long before any output prunes them;
+  - **plain local search stalls** — if the *substitution layer* (see below) is wrong,
+    the simulated deck is wrong from step ~1 onward and every local score is garbage.
+
+## 3. The three structural facts the method rests on
+
+**(a) The hidden substitution layer.** Define `q_t` = the position the observed card
+occupied in the *pre-output* deck. By construction `q_t = perm_{p_t}[0]`: the same
+letter always reads the same q. So the 24-ish values `{perm_p[0]}` form a
+monoalphabetic substitution sitting under the cipher, and they are the load-bearing
+unknown.
+
+**(b) The refinement pivot** (empirical; validate on your own generated instances,
+§7): **once `perm[0]` is correct for every letter, coordinate refinement of the far
+swaps drives the corpus mismatch count to zero in ~3 rounds.** Wrong far swaps under a
+correct substitution produce *localized, honest* error signals; wrong substitution
+poisons everything. Consequence: solve the substitution first; the far swaps then fall
+out almost deterministically.
+
+**(c) Exact anchors.** Every message starts from the identity deck, so for the first
+letter of each message, `perm[0]` = the index of the message's first CT symbol.
+These letters are read off exactly and never searched.
+
+## 4. The pipeline
+
+```
+0. Preprocess
+   - strip non-alphabet characters; map CT symbols to integers 0..82
+   - list letters actually used; compute per-letter frequency
+
+1. Enumerate candidates
+   - for each letter: all DISTINCT perms reachable from base by s top-card swaps
+     (dedupe — different swap sequences often give the same perm),
+     grouped by perm[0]
+
+2. Pin anchors
+   - first letter of each message: perm[0] := first CT symbol (exact, fixed)
+
+3. Substitution co-optimization        <- the step that makes it work
+   - coordinate descent over the perm[0] ASSIGNMENT:
+     for each non-anchor letter, try each available perm[0] value using a cheap
+     single-swap representative perm for that value; score = corpus mismatches
+     under full re-simulation; keep the best; iterate over letters to fixpoint
+   - do NOT refine far swaps yet: representatives are enough to rank perm[0]s,
+     and this is what escapes the wrong-substitution basins
+
+4. Far-swap refinement (in-bucket polish)
+   - with perm[0] fixed per letter, coordinate descent over each letter's full
+     candidate bucket; score = corpus mismatches; iterate to fixpoint
+     (expect ~3 rounds to residual 0 if step 3 landed correctly)
+
+5. Basin hopping (rarely needed)
+   - if stalled at residual > 0: perturb the worst-scoring letters' assignments,
+     rerun steps 3-4 (use a deterministic RNG for reproducibility)
+
+6. Verify — non-negotiable
+   - accept ONLY residual 0: re-encrypting every plaintext with the recovered key
+     must reproduce every ciphertext byte-for-byte
+   - independently decrypt the ciphertexts from scratch as a second check
+```
+
+## 5. Making it fast
+
+The hot loop is scoring a candidate by re-simulating the corpus. Two levers took the
+full three-file run (s = 1, 2, 3) from ~2m40s to **~6.6 s**:
+
+- **Prefix scoring.** The key is heavily over-determined by a repetitive multi-message
+  corpus, so score candidates on only the first ~90 characters of each message; use
+  the full corpus solely for the final residual check. ~8× cheaper per candidate, and
+  the sharper early signal also removed the need for basin hopping in practice.
+- **A compiled, threaded search** (Rust, plain `std::thread`) instead of an
+  interpreted inner loop.
+
+## 6. Pitfalls and caveats
+
+- **Never polish far swaps under an unsettled substitution.** That is the classic
+  failure (~2,000+/2,400 mismatch plateaus that look like progress and are not).
+  Substitution first (step 3), always.
+- **Far-swap non-uniqueness for rare letters.** `perm[0]` is uniquely determined for
+  every letter that occurs, but a letter used only a few times may have several far
+  swap sequences that reproduce the ciphertext identically. The solver returns one
+  valid member of that equivalence class; decryption is unaffected. Report it as a
+  class, not a unique answer.
+- **Absent letters are unrecoverable** (nothing observed = nothing to recover).
+- **Scaling.** Cost grows with the in-bucket size at step 4 (~82^(s-1) per letter).
+  s=1 is trivial (83 candidates, anchors + one descent pass); s=2 and s=3 are seconds
+  with prefix scoring.
+
+## 7. Validation protocol (do this before trusting any real run)
+
+The generator draws keys with an unseeded RNG, so you can mint fresh labelled
+instances at will: generate a corpus with a known key, run the method blind, then
+compare against the printed mapping (exact match up to the CT-equivalence class of
+§6). The method above was validated this way and then recovered the keys of all three
+practice files (s = 1, 2, 3) with residual 0, re-encryption exact, and decryption
+correct from scratch.
+
+---
+
+*Scope note: this is the known-plaintext method — the task as posed ("use the known
+plaintext, group, CT alphabet and base permutation to reverse what the swaps are").
+Ciphertext-only recovery is a different and much harder problem: solvable for s=1
+(the q-layer becomes a plain monoalphabetic substitution with a fully determined
+deck), and measurably out of reach for s≥2 with this corpus size.*

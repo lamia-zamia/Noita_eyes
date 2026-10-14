@@ -1,0 +1,102 @@
+including character if cauldron[char % 365] = 1
+including newlines
+
+Deted eer ae u ismw thiswerewtchno.
+---------
+Wh Whyd youokee Wtwers a y tyng on n e?
+---------
+Wenow h your tr
+B s not reKnwr t 
+---------
+Whare odointi h a readinth?
+ht d  hnku illfn nhreThe wet th tsre
+---------
+Whmusty go srigevyg? WhyFoglr? Fru reusgodo os
+s  rea wt al t?Is? sia
+---------
+Wh do oworsp udn'eknow i
+Y tik yuo heswr, u o o'tYou nkh tras ilatsy,it o't.You dot vewhat our[] seng.ik u o,bt ou n
+---------
+Yogaveyr fr i othtgod. W ee old er?Whls wol erainthise ned ou omer.Wnou orea this!outh havefre l?
+eadem he.Wemdeyouethi.
+---------
+Whdo yuorsh?W syo  Your alod ou o
+vn w t. o o' veundeani. Yu est s
+i we iy yu  poolitl. Youve oso
+a yeae  fr ogo Ora yo udesande
+thanwe th ou inio yn know our
+dis? urtugod eod oo, the on eoYothin 're efs odbe cread urgd adu od gds.Nwwoi t reaodI weveeteou od go f gds andouanfree illathi rldlthwold.Al ofte aloedyu tve fre willuthiavell.oor thiou d'. Yothn
+ ar eonst.e're not    rl mosr?
+Yrg s yr of go ith ealmtr
+Y tue o stere monr.
+---------
+Yocomehe seignwrsYhink wha altheaes
+Wont nt o hnke aro feret. ree ae serethesame g.
+he manygod.e gde've.
+u hikyo'reeoyig s.Yu aot.
+Yo are ig u
+---------
+Yothin u cadso s?oll notesoyu.
+W eyu r reewl.W adthisac
+nd ots t paelplae, al the mesil thefre ls.Y th'e metosea fr 
+No w soe fyou.
+W stolu tiounnd anity.
+---------
+Th is e cleroyu Vyver.
+Wrempesedw o, we toB.
+---------
+Whe werimprsdw usaou thiist ellywhtanibng hs?D
+oueallxptus hevale elre cntel you ts itsiblebute wed't w
+
+====
+including character if cauldron[char % 365] = 0
+ignoring newlines
+
+vosekftrtrewdo
+kno   a aig yu
+---------
+y? id lo hr?ha
+ansreourit fidiher
+---------
+ kwat aeafe.utit ihe, oeoBe.
+---------
+y yu g hs?Wyreyou g isWaoyouti yow idi e?
+ansr oereau?
+---------
+y  oudetoyn erthin?
+r oyo yorpcio  fgd.Iitllyorhlhis  itI t relly?
+---------
+atyu hi?Yo ot ven t.ouhno knwt anebtyudn.
+thi teeurewl sif you but
+wn n'en know y siceki
+You thnyod uydo't.
+---------
+u  oueewllt e rue hylswub hee
+y eeudb edg ? Wwaty toce he
+e wated yt d Y ink you ewilW m you coeer  a  rad s
+---------
+o o wip hoi urgod?re g?Ydn'teeknoiYudnten rstd toundrandolttlethat ptor te thing'cme fr,t you hvsoat . mybeunrt mor ink?Yare readg ths? Dou evewho ygo Yo re ?Th gf gdsetru gd? u
+kweth aleg, ut wteyo on yorg
+ofo o h shel g? f' crad yrgd an
+yourdoo y d your w nd swo and
+al e rs l i. Wlw oo hae. Yo
+nk you he fre wi You png. Yontu ikweeth mers W.Whoistheeanteou odi,ou goddss er onse.ourrgdi h alste
+---------
+u  erekn ase?
+ou te vel  nswr?e d'o.Yuti we sdifn
+Wea thsm. Weboth v  odT god of s Tho we creatdYotn u dstrnu ore nuhelpns.
+---------
+u kyon etryu
+Yu wi dtr segav oyouf il
+eme  ple.An juthislc,
+al the csldinons,
+al ewil ouink
+youvco  tlomus?,etlrom ee yorme and yr
+moey ayour s
+---------
+isvryve f o.er clee' irs ithyuKnor e
+---------
+il'e ese, emt sk ys
+ ira ort rscritee oy ry eec t ree thra secet?
+Wa lhi  is pos 
+ven onknow ho.

@@ -1,0 +1,1405 @@
+=== Frequency Distribution (Raw Eye Messages) ===
+
+--- Per-Message Statistics ---
+
+Message 0 (East 1):
+  Length: 99
+  Min count: 0
+  Max count: 4
+  Mean count: 1.1928
+  Std count: 1.0580
+
+  Per-Symbol Frequencies (sorted by symbol index):
+    Symbol  0:   1
+    Symbol  1:   1
+    Symbol  2:   1
+    Symbol  3:   1
+    Symbol  4:   2
+    Symbol  5:   3
+    Symbol  8:   1
+    Symbol 11:   1
+    Symbol 12:   1
+    Symbol 13:   4
+    Symbol 14:   2
+    Symbol 15:   2
+    Symbol 16:   1
+    Symbol 19:   4
+    Symbol 20:   1
+    Symbol 21:   3
+    Symbol 24:   2
+    Symbol 25:   1
+    Symbol 26:   2
+    Symbol 28:   1
+    Symbol 29:   2
+    Symbol 30:   2
+    Symbol 31:   2
+    Symbol 32:   1
+    Symbol 33:   2
+    Symbol 40:   2
+    Symbol 41:   2
+    Symbol 42:   2
+    Symbol 43:   3
+    Symbol 44:   2
+    Symbol 47:   2
+    Symbol 48:   4
+    Symbol 49:   3
+    Symbol 50:   1
+    Symbol 51:   2
+    Symbol 54:   1
+    Symbol 56:   1
+    Symbol 57:   1
+    Symbol 59:   1
+    Symbol 60:   1
+    Symbol 61:   1
+    Symbol 62:   2
+    Symbol 63:   2
+    Symbol 64:   1
+    Symbol 65:   1
+    Symbol 66:   2
+    Symbol 67:   1
+    Symbol 70:   2
+    Symbol 71:   2
+    Symbol 72:   2
+    Symbol 74:   2
+    Symbol 75:   1
+    Symbol 78:   1
+    Symbol 79:   1
+    Symbol 80:   2
+    Symbol 81:   3
+    Symbol 82:   1
+
+  Per-Symbol Frequencies (sorted by count, descending):
+    Symbol 13:   4
+    Symbol 19:   4
+    Symbol 48:   4
+    Symbol  5:   3
+    Symbol 21:   3
+    Symbol 43:   3
+    Symbol 49:   3
+    Symbol 81:   3
+    Symbol  4:   2
+    Symbol 14:   2
+    Symbol 15:   2
+    Symbol 24:   2
+    Symbol 26:   2
+    Symbol 29:   2
+    Symbol 30:   2
+    Symbol 31:   2
+    Symbol 33:   2
+    Symbol 40:   2
+    Symbol 41:   2
+    Symbol 42:   2
+    Symbol 44:   2
+    Symbol 47:   2
+    Symbol 51:   2
+    Symbol 62:   2
+    Symbol 63:   2
+    Symbol 66:   2
+    Symbol 70:   2
+    Symbol 71:   2
+    Symbol 72:   2
+    Symbol 74:   2
+    Symbol 80:   2
+    Symbol  0:   1
+    Symbol  1:   1
+    Symbol  2:   1
+    Symbol  3:   1
+    Symbol  8:   1
+    Symbol 11:   1
+    Symbol 12:   1
+    Symbol 16:   1
+    Symbol 20:   1
+    Symbol 25:   1
+    Symbol 28:   1
+    Symbol 32:   1
+    Symbol 50:   1
+    Symbol 54:   1
+    Symbol 56:   1
+    Symbol 57:   1
+    Symbol 59:   1
+    Symbol 60:   1
+    Symbol 61:   1
+    Symbol 64:   1
+    Symbol 65:   1
+    Symbol 67:   1
+    Symbol 75:   1
+    Symbol 78:   1
+    Symbol 79:   1
+    Symbol 82:   1
+
+Message 1 (West 1):
+  Length: 103
+  Min count: 0
+  Max count: 5
+  Mean count: 1.2410
+  Std count: 1.1364
+
+  Per-Symbol Frequencies (sorted by symbol index):
+    Symbol  0:   1
+    Symbol  1:   2
+    Symbol  2:   2
+    Symbol  5:   1
+    Symbol  6:   1
+    Symbol  8:   1
+    Symbol  9:   2
+    Symbol 10:   2
+    Symbol 11:   2
+    Symbol 13:   5
+    Symbol 14:   2
+    Symbol 15:   2
+    Symbol 17:   2
+    Symbol 18:   1
+    Symbol 19:   3
+    Symbol 20:   1
+    Symbol 21:   3
+    Symbol 23:   1
+    Symbol 24:   1
+    Symbol 25:   2
+    Symbol 26:   2
+    Symbol 28:   1
+    Symbol 29:   3
+    Symbol 30:   2
+    Symbol 32:   1
+    Symbol 33:   1
+    Symbol 34:   2
+    Symbol 36:   1
+    Symbol 37:   1
+    Symbol 42:   2
+    Symbol 43:   2
+    Symbol 44:   3
+    Symbol 46:   2
+    Symbol 47:   2
+    Symbol 48:   3
+    Symbol 49:   2
+    Symbol 52:   1
+    Symbol 54:   1
+    Symbol 57:   1
+    Symbol 59:   1
+    Symbol 61:   1
+    Symbol 62:   5
+    Symbol 64:   3
+    Symbol 65:   1
+    Symbol 66:   2
+    Symbol 67:   2
+    Symbol 68:   3
+    Symbol 70:   2
+    Symbol 72:   2
+    Symbol 73:   2
+    Symbol 75:   1
+    Symbol 77:   1
+    Symbol 78:   1
+    Symbol 79:   1
+    Symbol 80:   1
+    Symbol 81:   3
+    Symbol 82:   1
+
+  Per-Symbol Frequencies (sorted by count, descending):
+    Symbol 13:   5
+    Symbol 62:   5
+    Symbol 19:   3
+    Symbol 21:   3
+    Symbol 29:   3
+    Symbol 44:   3
+    Symbol 48:   3
+    Symbol 64:   3
+    Symbol 68:   3
+    Symbol 81:   3
+    Symbol  1:   2
+    Symbol  2:   2
+    Symbol  9:   2
+    Symbol 10:   2
+    Symbol 11:   2
+    Symbol 14:   2
+    Symbol 15:   2
+    Symbol 17:   2
+    Symbol 25:   2
+    Symbol 26:   2
+    Symbol 30:   2
+    Symbol 34:   2
+    Symbol 42:   2
+    Symbol 43:   2
+    Symbol 46:   2
+    Symbol 47:   2
+    Symbol 49:   2
+    Symbol 66:   2
+    Symbol 67:   2
+    Symbol 70:   2
+    Symbol 72:   2
+    Symbol 73:   2
+    Symbol  0:   1
+    Symbol  5:   1
+    Symbol  6:   1
+    Symbol  8:   1
+    Symbol 18:   1
+    Symbol 20:   1
+    Symbol 23:   1
+    Symbol 24:   1
+    Symbol 28:   1
+    Symbol 32:   1
+    Symbol 33:   1
+    Symbol 36:   1
+    Symbol 37:   1
+    Symbol 52:   1
+    Symbol 54:   1
+    Symbol 57:   1
+    Symbol 59:   1
+    Symbol 61:   1
+    Symbol 65:   1
+    Symbol 75:   1
+    Symbol 77:   1
+    Symbol 78:   1
+    Symbol 79:   1
+    Symbol 80:   1
+    Symbol 82:   1
+
+Message 2 (East 2):
+  Length: 118
+  Min count: 0
+  Max count: 4
+  Mean count: 1.4217
+  Std count: 1.1420
+
+  Per-Symbol Frequencies (sorted by symbol index):
+    Symbol  0:   1
+    Symbol  1:   1
+    Symbol  2:   1
+    Symbol  3:   2
+    Symbol  4:   1
+    Symbol  5:   3
+    Symbol  6:   2
+    Symbol  8:   2
+    Symbol  9:   1
+    Symbol 10:   2
+    Symbol 11:   2
+    Symbol 13:   4
+    Symbol 14:   1
+    Symbol 15:   2
+    Symbol 16:   3
+    Symbol 18:   1
+    Symbol 19:   1
+    Symbol 20:   2
+    Symbol 21:   1
+    Symbol 22:   2
+    Symbol 23:   2
+    Symbol 24:   2
+    Symbol 25:   2
+    Symbol 26:   3
+    Symbol 29:   3
+    Symbol 30:   1
+    Symbol 31:   1
+    Symbol 32:   1
+    Symbol 34:   2
+    Symbol 36:   1
+    Symbol 37:   1
+    Symbol 38:   1
+    Symbol 40:   2
+    Symbol 41:   2
+    Symbol 42:   3
+    Symbol 44:   1
+    Symbol 45:   3
+    Symbol 47:   1
+    Symbol 48:   2
+    Symbol 49:   4
+    Symbol 51:   1
+    Symbol 52:   1
+    Symbol 53:   1
+    Symbol 54:   3
+    Symbol 56:   1
+    Symbol 57:   3
+    Symbol 60:   2
+    Symbol 61:   3
+    Symbol 62:   2
+    Symbol 63:   2
+    Symbol 64:   4
+    Symbol 65:   1
+    Symbol 66:   4
+    Symbol 69:   1
+    Symbol 70:   2
+    Symbol 72:   2
+    Symbol 75:   1
+    Symbol 76:   1
+    Symbol 77:   3
+    Symbol 78:   3
+    Symbol 80:   2
+    Symbol 81:   2
+
+  Per-Symbol Frequencies (sorted by count, descending):
+    Symbol 13:   4
+    Symbol 49:   4
+    Symbol 64:   4
+    Symbol 66:   4
+    Symbol  5:   3
+    Symbol 16:   3
+    Symbol 26:   3
+    Symbol 29:   3
+    Symbol 42:   3
+    Symbol 45:   3
+    Symbol 54:   3
+    Symbol 57:   3
+    Symbol 61:   3
+    Symbol 77:   3
+    Symbol 78:   3
+    Symbol  3:   2
+    Symbol  6:   2
+    Symbol  8:   2
+    Symbol 10:   2
+    Symbol 11:   2
+    Symbol 15:   2
+    Symbol 20:   2
+    Symbol 22:   2
+    Symbol 23:   2
+    Symbol 24:   2
+    Symbol 25:   2
+    Symbol 34:   2
+    Symbol 40:   2
+    Symbol 41:   2
+    Symbol 48:   2
+    Symbol 60:   2
+    Symbol 62:   2
+    Symbol 63:   2
+    Symbol 70:   2
+    Symbol 72:   2
+    Symbol 80:   2
+    Symbol 81:   2
+    Symbol  0:   1
+    Symbol  1:   1
+    Symbol  2:   1
+    Symbol  4:   1
+    Symbol  9:   1
+    Symbol 14:   1
+    Symbol 18:   1
+    Symbol 19:   1
+    Symbol 21:   1
+    Symbol 30:   1
+    Symbol 31:   1
+    Symbol 32:   1
+    Symbol 36:   1
+    Symbol 37:   1
+    Symbol 38:   1
+    Symbol 44:   1
+    Symbol 47:   1
+    Symbol 51:   1
+    Symbol 52:   1
+    Symbol 53:   1
+    Symbol 56:   1
+    Symbol 65:   1
+    Symbol 69:   1
+    Symbol 75:   1
+    Symbol 76:   1
+
+Message 3 (West 2):
+  Length: 102
+  Min count: 0
+  Max count: 4
+  Mean count: 1.2289
+  Std count: 1.0451
+
+  Per-Symbol Frequencies (sorted by symbol index):
+    Symbol  1:   2
+    Symbol  3:   1
+    Symbol  5:   2
+    Symbol  6:   1
+    Symbol  7:   1
+    Symbol  8:   2
+    Symbol  9:   2
+    Symbol 10:   1
+    Symbol 11:   1
+    Symbol 12:   2
+    Symbol 13:   2
+    Symbol 14:   1
+    Symbol 15:   1
+    Symbol 16:   1
+    Symbol 17:   2
+    Symbol 18:   1
+    Symbol 20:   1
+    Symbol 21:   1
+    Symbol 23:   2
+    Symbol 24:   1
+    Symbol 25:   3
+    Symbol 26:   3
+    Symbol 29:   1
+    Symbol 31:   1
+    Symbol 32:   4
+    Symbol 34:   2
+    Symbol 35:   1
+    Symbol 36:   1
+    Symbol 37:   1
+    Symbol 42:   2
+    Symbol 43:   2
+    Symbol 44:   1
+    Symbol 45:   1
+    Symbol 46:   1
+    Symbol 47:   4
+    Symbol 48:   1
+    Symbol 49:   3
+    Symbol 50:   2
+    Symbol 52:   2
+    Symbol 53:   2
+    Symbol 54:   2
+    Symbol 55:   2
+    Symbol 56:   1
+    Symbol 60:   3
+    Symbol 61:   1
+    Symbol 62:   4
+    Symbol 63:   2
+    Symbol 64:   2
+    Symbol 65:   1
+    Symbol 66:   2
+    Symbol 68:   1
+    Symbol 69:   1
+    Symbol 70:   1
+    Symbol 71:   1
+    Symbol 75:   1
+    Symbol 76:   2
+    Symbol 77:   1
+    Symbol 78:   1
+    Symbol 80:   4
+    Symbol 81:   1
+    Symbol 82:   2
+
+  Per-Symbol Frequencies (sorted by count, descending):
+    Symbol 32:   4
+    Symbol 47:   4
+    Symbol 62:   4
+    Symbol 80:   4
+    Symbol 25:   3
+    Symbol 26:   3
+    Symbol 49:   3
+    Symbol 60:   3
+    Symbol  1:   2
+    Symbol  5:   2
+    Symbol  8:   2
+    Symbol  9:   2
+    Symbol 12:   2
+    Symbol 13:   2
+    Symbol 17:   2
+    Symbol 23:   2
+    Symbol 34:   2
+    Symbol 42:   2
+    Symbol 43:   2
+    Symbol 50:   2
+    Symbol 52:   2
+    Symbol 53:   2
+    Symbol 54:   2
+    Symbol 55:   2
+    Symbol 63:   2
+    Symbol 64:   2
+    Symbol 66:   2
+    Symbol 76:   2
+    Symbol 82:   2
+    Symbol  3:   1
+    Symbol  6:   1
+    Symbol  7:   1
+    Symbol 10:   1
+    Symbol 11:   1
+    Symbol 14:   1
+    Symbol 15:   1
+    Symbol 16:   1
+    Symbol 18:   1
+    Symbol 20:   1
+    Symbol 21:   1
+    Symbol 24:   1
+    Symbol 29:   1
+    Symbol 31:   1
+    Symbol 35:   1
+    Symbol 36:   1
+    Symbol 37:   1
+    Symbol 44:   1
+    Symbol 45:   1
+    Symbol 46:   1
+    Symbol 48:   1
+    Symbol 56:   1
+    Symbol 61:   1
+    Symbol 65:   1
+    Symbol 68:   1
+    Symbol 69:   1
+    Symbol 70:   1
+    Symbol 71:   1
+    Symbol 75:   1
+    Symbol 77:   1
+    Symbol 78:   1
+    Symbol 81:   1
+
+Message 4 (East 3):
+  Length: 137
+  Min count: 0
+  Max count: 6
+  Mean count: 1.6506
+  Std count: 1.3028
+
+  Per-Symbol Frequencies (sorted by symbol index):
+    Symbol  0:   1
+    Symbol  1:   4
+    Symbol  2:   6
+    Symbol  3:   1
+    Symbol  4:   2
+    Symbol  5:   2
+    Symbol  6:   2
+    Symbol  7:   2
+    Symbol  8:   2
+    Symbol  9:   1
+    Symbol 11:   1
+    Symbol 12:   1
+    Symbol 13:   4
+    Symbol 14:   2
+    Symbol 15:   1
+    Symbol 16:   1
+    Symbol 17:   2
+    Symbol 18:   2
+    Symbol 19:   1
+    Symbol 20:   3
+    Symbol 21:   1
+    Symbol 22:   4
+    Symbol 24:   1
+    Symbol 25:   2
+    Symbol 29:   1
+    Symbol 30:   2
+    Symbol 31:   2
+    Symbol 35:   2
+    Symbol 36:   2
+    Symbol 37:   1
+    Symbol 39:   2
+    Symbol 40:   3
+    Symbol 41:   2
+    Symbol 42:   1
+    Symbol 43:   1
+    Symbol 44:   1
+    Symbol 45:   2
+    Symbol 46:   2
+    Symbol 47:   3
+    Symbol 48:   1
+    Symbol 49:   1
+    Symbol 50:   1
+    Symbol 54:   1
+    Symbol 55:   1
+    Symbol 56:   3
+    Symbol 57:   1
+    Symbol 58:   4
+    Symbol 59:   3
+    Symbol 60:   5
+    Symbol 63:   4
+    Symbol 64:   4
+    Symbol 65:   3
+    Symbol 66:   2
+    Symbol 67:   2
+    Symbol 68:   1
+    Symbol 69:   2
+    Symbol 70:   1
+    Symbol 71:   3
+    Symbol 73:   2
+    Symbol 74:   1
+    Symbol 75:   4
+    Symbol 76:   1
+    Symbol 78:   3
+    Symbol 79:   2
+    Symbol 80:   2
+    Symbol 81:   2
+    Symbol 82:   1
+
+  Per-Symbol Frequencies (sorted by count, descending):
+    Symbol  2:   6
+    Symbol 60:   5
+    Symbol  1:   4
+    Symbol 13:   4
+    Symbol 22:   4
+    Symbol 58:   4
+    Symbol 63:   4
+    Symbol 64:   4
+    Symbol 75:   4
+    Symbol 20:   3
+    Symbol 40:   3
+    Symbol 47:   3
+    Symbol 56:   3
+    Symbol 59:   3
+    Symbol 65:   3
+    Symbol 71:   3
+    Symbol 78:   3
+    Symbol  4:   2
+    Symbol  5:   2
+    Symbol  6:   2
+    Symbol  7:   2
+    Symbol  8:   2
+    Symbol 14:   2
+    Symbol 17:   2
+    Symbol 18:   2
+    Symbol 25:   2
+    Symbol 30:   2
+    Symbol 31:   2
+    Symbol 35:   2
+    Symbol 36:   2
+    Symbol 39:   2
+    Symbol 41:   2
+    Symbol 45:   2
+    Symbol 46:   2
+    Symbol 66:   2
+    Symbol 67:   2
+    Symbol 69:   2
+    Symbol 73:   2
+    Symbol 79:   2
+    Symbol 80:   2
+    Symbol 81:   2
+    Symbol  0:   1
+    Symbol  3:   1
+    Symbol  9:   1
+    Symbol 11:   1
+    Symbol 12:   1
+    Symbol 15:   1
+    Symbol 16:   1
+    Symbol 19:   1
+    Symbol 21:   1
+    Symbol 24:   1
+    Symbol 29:   1
+    Symbol 37:   1
+    Symbol 42:   1
+    Symbol 43:   1
+    Symbol 44:   1
+    Symbol 48:   1
+    Symbol 49:   1
+    Symbol 50:   1
+    Symbol 54:   1
+    Symbol 55:   1
+    Symbol 57:   1
+    Symbol 68:   1
+    Symbol 70:   1
+    Symbol 74:   1
+    Symbol 76:   1
+    Symbol 82:   1
+
+Message 5 (West 3):
+  Length: 124
+  Min count: 0
+  Max count: 6
+  Mean count: 1.4940
+  Std count: 1.2061
+
+  Per-Symbol Frequencies (sorted by symbol index):
+    Symbol  0:   1
+    Symbol  2:   1
+    Symbol  3:   1
+    Symbol  4:   2
+    Symbol  5:   3
+    Symbol  6:   1
+    Symbol  8:   1
+    Symbol  9:   2
+    Symbol 10:   2
+    Symbol 11:   6
+    Symbol 13:   3
+    Symbol 14:   1
+    Symbol 15:   1
+    Symbol 16:   1
+    Symbol 17:   3
+    Symbol 18:   2
+    Symbol 19:   3
+    Symbol 21:   2
+    Symbol 22:   1
+    Symbol 23:   1
+    Symbol 24:   1
+    Symbol 25:   1
+    Symbol 26:   2
+    Symbol 28:   3
+    Symbol 30:   3
+    Symbol 32:   3
+    Symbol 33:   1
+    Symbol 34:   3
+    Symbol 35:   2
+    Symbol 36:   1
+    Symbol 37:   5
+    Symbol 38:   1
+    Symbol 39:   2
+    Symbol 40:   2
+    Symbol 41:   1
+    Symbol 42:   2
+    Symbol 43:   4
+    Symbol 44:   1
+    Symbol 46:   2
+    Symbol 47:   2
+    Symbol 48:   2
+    Symbol 49:   3
+    Symbol 50:   1
+    Symbol 51:   3
+    Symbol 53:   1
+    Symbol 54:   3
+    Symbol 55:   1
+    Symbol 57:   2
+    Symbol 58:   1
+    Symbol 60:   1
+    Symbol 61:   2
+    Symbol 62:   2
+    Symbol 64:   1
+    Symbol 66:   2
+    Symbol 67:   3
+    Symbol 68:   2
+    Symbol 69:   1
+    Symbol 70:   2
+    Symbol 71:   1
+    Symbol 73:   1
+    Symbol 74:   3
+    Symbol 75:   2
+    Symbol 76:   1
+    Symbol 79:   2
+    Symbol 81:   1
+
+  Per-Symbol Frequencies (sorted by count, descending):
+    Symbol 11:   6
+    Symbol 37:   5
+    Symbol 43:   4
+    Symbol  5:   3
+    Symbol 13:   3
+    Symbol 17:   3
+    Symbol 19:   3
+    Symbol 28:   3
+    Symbol 30:   3
+    Symbol 32:   3
+    Symbol 34:   3
+    Symbol 49:   3
+    Symbol 51:   3
+    Symbol 54:   3
+    Symbol 67:   3
+    Symbol 74:   3
+    Symbol  4:   2
+    Symbol  9:   2
+    Symbol 10:   2
+    Symbol 18:   2
+    Symbol 21:   2
+    Symbol 26:   2
+    Symbol 35:   2
+    Symbol 39:   2
+    Symbol 40:   2
+    Symbol 42:   2
+    Symbol 46:   2
+    Symbol 47:   2
+    Symbol 48:   2
+    Symbol 57:   2
+    Symbol 61:   2
+    Symbol 62:   2
+    Symbol 66:   2
+    Symbol 68:   2
+    Symbol 70:   2
+    Symbol 75:   2
+    Symbol 79:   2
+    Symbol  0:   1
+    Symbol  2:   1
+    Symbol  3:   1
+    Symbol  6:   1
+    Symbol  8:   1
+    Symbol 14:   1
+    Symbol 15:   1
+    Symbol 16:   1
+    Symbol 22:   1
+    Symbol 23:   1
+    Symbol 24:   1
+    Symbol 25:   1
+    Symbol 33:   1
+    Symbol 36:   1
+    Symbol 38:   1
+    Symbol 41:   1
+    Symbol 44:   1
+    Symbol 50:   1
+    Symbol 53:   1
+    Symbol 55:   1
+    Symbol 58:   1
+    Symbol 60:   1
+    Symbol 64:   1
+    Symbol 69:   1
+    Symbol 71:   1
+    Symbol 73:   1
+    Symbol 76:   1
+    Symbol 81:   1
+
+Message 6 (East 4):
+  Length: 119
+  Min count: 0
+  Max count: 5
+  Mean count: 1.4337
+  Std count: 1.2242
+
+  Per-Symbol Frequencies (sorted by symbol index):
+    Symbol  1:   1
+    Symbol  2:   2
+    Symbol  3:   2
+    Symbol  4:   3
+    Symbol  5:   3
+    Symbol  6:   1
+    Symbol  7:   1
+    Symbol  9:   1
+    Symbol 11:   2
+    Symbol 13:   1
+    Symbol 14:   1
+    Symbol 15:   1
+    Symbol 17:   1
+    Symbol 18:   3
+    Symbol 19:   2
+    Symbol 22:   1
+    Symbol 23:   1
+    Symbol 25:   2
+    Symbol 26:   4
+    Symbol 27:   1
+    Symbol 28:   1
+    Symbol 29:   1
+    Symbol 31:   1
+    Symbol 33:   1
+    Symbol 34:   2
+    Symbol 36:   1
+    Symbol 38:   3
+    Symbol 39:   1
+    Symbol 40:   3
+    Symbol 42:   2
+    Symbol 43:   1
+    Symbol 44:   1
+    Symbol 45:   3
+    Symbol 47:   4
+    Symbol 48:   1
+    Symbol 49:   2
+    Symbol 50:   1
+    Symbol 51:   1
+    Symbol 54:   3
+    Symbol 55:   2
+    Symbol 56:   1
+    Symbol 57:   2
+    Symbol 58:   2
+    Symbol 59:   3
+    Symbol 60:   5
+    Symbol 62:   2
+    Symbol 63:   2
+    Symbol 64:   1
+    Symbol 65:   2
+    Symbol 66:   2
+    Symbol 67:   2
+    Symbol 68:   4
+    Symbol 69:   2
+    Symbol 70:   1
+    Symbol 72:   1
+    Symbol 73:   1
+    Symbol 75:   4
+    Symbol 76:   1
+    Symbol 77:   3
+    Symbol 78:   3
+    Symbol 79:   4
+    Symbol 80:   2
+
+  Per-Symbol Frequencies (sorted by count, descending):
+    Symbol 60:   5
+    Symbol 26:   4
+    Symbol 47:   4
+    Symbol 68:   4
+    Symbol 75:   4
+    Symbol 79:   4
+    Symbol  4:   3
+    Symbol  5:   3
+    Symbol 18:   3
+    Symbol 38:   3
+    Symbol 40:   3
+    Symbol 45:   3
+    Symbol 54:   3
+    Symbol 59:   3
+    Symbol 77:   3
+    Symbol 78:   3
+    Symbol  2:   2
+    Symbol  3:   2
+    Symbol 11:   2
+    Symbol 19:   2
+    Symbol 25:   2
+    Symbol 34:   2
+    Symbol 42:   2
+    Symbol 49:   2
+    Symbol 55:   2
+    Symbol 57:   2
+    Symbol 58:   2
+    Symbol 62:   2
+    Symbol 63:   2
+    Symbol 65:   2
+    Symbol 66:   2
+    Symbol 67:   2
+    Symbol 69:   2
+    Symbol 80:   2
+    Symbol  1:   1
+    Symbol  6:   1
+    Symbol  7:   1
+    Symbol  9:   1
+    Symbol 13:   1
+    Symbol 14:   1
+    Symbol 15:   1
+    Symbol 17:   1
+    Symbol 22:   1
+    Symbol 23:   1
+    Symbol 27:   1
+    Symbol 28:   1
+    Symbol 29:   1
+    Symbol 31:   1
+    Symbol 33:   1
+    Symbol 36:   1
+    Symbol 39:   1
+    Symbol 43:   1
+    Symbol 44:   1
+    Symbol 48:   1
+    Symbol 50:   1
+    Symbol 51:   1
+    Symbol 56:   1
+    Symbol 64:   1
+    Symbol 70:   1
+    Symbol 72:   1
+    Symbol 73:   1
+    Symbol 76:   1
+
+Message 7 (West 4):
+  Length: 120
+  Min count: 0
+  Max count: 5
+  Mean count: 1.4458
+  Std count: 1.0783
+
+  Per-Symbol Frequencies (sorted by symbol index):
+    Symbol  0:   1
+    Symbol  1:   3
+    Symbol  2:   2
+    Symbol  3:   1
+    Symbol  4:   1
+    Symbol  5:   4
+    Symbol  6:   1
+    Symbol  8:   1
+    Symbol  9:   1
+    Symbol 11:   1
+    Symbol 14:   3
+    Symbol 15:   1
+    Symbol 16:   1
+    Symbol 17:   2
+    Symbol 18:   2
+    Symbol 19:   2
+    Symbol 20:   2
+    Symbol 21:   5
+    Symbol 22:   1
+    Symbol 23:   2
+    Symbol 24:   1
+    Symbol 25:   1
+    Symbol 26:   2
+    Symbol 27:   1
+    Symbol 29:   2
+    Symbol 30:   3
+    Symbol 31:   2
+    Symbol 32:   1
+    Symbol 34:   1
+    Symbol 35:   2
+    Symbol 36:   1
+    Symbol 37:   2
+    Symbol 38:   2
+    Symbol 39:   2
+    Symbol 40:   2
+    Symbol 42:   1
+    Symbol 43:   2
+    Symbol 44:   1
+    Symbol 46:   1
+    Symbol 47:   2
+    Symbol 49:   1
+    Symbol 50:   2
+    Symbol 51:   1
+    Symbol 53:   1
+    Symbol 54:   4
+    Symbol 55:   2
+    Symbol 56:   1
+    Symbol 57:   3
+    Symbol 59:   1
+    Symbol 60:   3
+    Symbol 63:   2
+    Symbol 64:   1
+    Symbol 65:   1
+    Symbol 66:   5
+    Symbol 67:   2
+    Symbol 68:   2
+    Symbol 69:   1
+    Symbol 71:   2
+    Symbol 72:   1
+    Symbol 73:   2
+    Symbol 74:   2
+    Symbol 75:   2
+    Symbol 77:   2
+    Symbol 78:   1
+    Symbol 79:   1
+    Symbol 80:   1
+    Symbol 81:   2
+    Symbol 82:   2
+
+  Per-Symbol Frequencies (sorted by count, descending):
+    Symbol 21:   5
+    Symbol 66:   5
+    Symbol  5:   4
+    Symbol 54:   4
+    Symbol  1:   3
+    Symbol 14:   3
+    Symbol 30:   3
+    Symbol 57:   3
+    Symbol 60:   3
+    Symbol  2:   2
+    Symbol 17:   2
+    Symbol 18:   2
+    Symbol 19:   2
+    Symbol 20:   2
+    Symbol 23:   2
+    Symbol 26:   2
+    Symbol 29:   2
+    Symbol 31:   2
+    Symbol 35:   2
+    Symbol 37:   2
+    Symbol 38:   2
+    Symbol 39:   2
+    Symbol 40:   2
+    Symbol 43:   2
+    Symbol 47:   2
+    Symbol 50:   2
+    Symbol 55:   2
+    Symbol 63:   2
+    Symbol 67:   2
+    Symbol 68:   2
+    Symbol 71:   2
+    Symbol 73:   2
+    Symbol 74:   2
+    Symbol 75:   2
+    Symbol 77:   2
+    Symbol 81:   2
+    Symbol 82:   2
+    Symbol  0:   1
+    Symbol  3:   1
+    Symbol  4:   1
+    Symbol  6:   1
+    Symbol  8:   1
+    Symbol  9:   1
+    Symbol 11:   1
+    Symbol 15:   1
+    Symbol 16:   1
+    Symbol 22:   1
+    Symbol 24:   1
+    Symbol 25:   1
+    Symbol 27:   1
+    Symbol 32:   1
+    Symbol 34:   1
+    Symbol 36:   1
+    Symbol 42:   1
+    Symbol 44:   1
+    Symbol 46:   1
+    Symbol 49:   1
+    Symbol 51:   1
+    Symbol 53:   1
+    Symbol 56:   1
+    Symbol 59:   1
+    Symbol 64:   1
+    Symbol 65:   1
+    Symbol 69:   1
+    Symbol 72:   1
+    Symbol 78:   1
+    Symbol 79:   1
+    Symbol 80:   1
+
+Message 8 (East 5):
+  Length: 114
+  Min count: 0
+  Max count: 5
+  Mean count: 1.3735
+  Std count: 1.1054
+
+  Per-Symbol Frequencies (sorted by symbol index):
+    Symbol  2:   2
+    Symbol  3:   1
+    Symbol  5:   5
+    Symbol  6:   2
+    Symbol  7:   2
+    Symbol  8:   2
+    Symbol  9:   3
+    Symbol 10:   2
+    Symbol 12:   2
+    Symbol 15:   1
+    Symbol 18:   2
+    Symbol 19:   1
+    Symbol 20:   1
+    Symbol 21:   3
+    Symbol 22:   2
+    Symbol 23:   1
+    Symbol 24:   1
+    Symbol 25:   3
+    Symbol 26:   1
+    Symbol 27:   1
+    Symbol 28:   1
+    Symbol 29:   1
+    Symbol 30:   2
+    Symbol 31:   2
+    Symbol 32:   1
+    Symbol 33:   3
+    Symbol 34:   4
+    Symbol 36:   1
+    Symbol 40:   3
+    Symbol 41:   2
+    Symbol 42:   3
+    Symbol 44:   2
+    Symbol 45:   1
+    Symbol 46:   1
+    Symbol 47:   1
+    Symbol 48:   2
+    Symbol 49:   2
+    Symbol 51:   2
+    Symbol 52:   1
+    Symbol 53:   1
+    Symbol 54:   4
+    Symbol 55:   3
+    Symbol 57:   1
+    Symbol 58:   1
+    Symbol 59:   3
+    Symbol 60:   3
+    Symbol 61:   2
+    Symbol 62:   2
+    Symbol 63:   2
+    Symbol 64:   1
+    Symbol 66:   2
+    Symbol 67:   1
+    Symbol 68:   1
+    Symbol 69:   1
+    Symbol 70:   1
+    Symbol 71:   1
+    Symbol 72:   2
+    Symbol 73:   2
+    Symbol 74:   1
+    Symbol 75:   2
+    Symbol 76:   2
+    Symbol 79:   1
+    Symbol 80:   1
+
+  Per-Symbol Frequencies (sorted by count, descending):
+    Symbol  5:   5
+    Symbol 34:   4
+    Symbol 54:   4
+    Symbol  9:   3
+    Symbol 21:   3
+    Symbol 25:   3
+    Symbol 33:   3
+    Symbol 40:   3
+    Symbol 42:   3
+    Symbol 55:   3
+    Symbol 59:   3
+    Symbol 60:   3
+    Symbol  2:   2
+    Symbol  6:   2
+    Symbol  7:   2
+    Symbol  8:   2
+    Symbol 10:   2
+    Symbol 12:   2
+    Symbol 18:   2
+    Symbol 22:   2
+    Symbol 30:   2
+    Symbol 31:   2
+    Symbol 41:   2
+    Symbol 44:   2
+    Symbol 48:   2
+    Symbol 49:   2
+    Symbol 51:   2
+    Symbol 61:   2
+    Symbol 62:   2
+    Symbol 63:   2
+    Symbol 66:   2
+    Symbol 72:   2
+    Symbol 73:   2
+    Symbol 75:   2
+    Symbol 76:   2
+    Symbol  3:   1
+    Symbol 15:   1
+    Symbol 19:   1
+    Symbol 20:   1
+    Symbol 23:   1
+    Symbol 24:   1
+    Symbol 26:   1
+    Symbol 27:   1
+    Symbol 28:   1
+    Symbol 29:   1
+    Symbol 32:   1
+    Symbol 36:   1
+    Symbol 45:   1
+    Symbol 46:   1
+    Symbol 47:   1
+    Symbol 52:   1
+    Symbol 53:   1
+    Symbol 57:   1
+    Symbol 58:   1
+    Symbol 64:   1
+    Symbol 67:   1
+    Symbol 68:   1
+    Symbol 69:   1
+    Symbol 70:   1
+    Symbol 71:   1
+    Symbol 74:   1
+    Symbol 79:   1
+    Symbol 80:   1
+
+--- Global Statistics ---
+Total symbols: 1036
+Min count: 3
+Max count: 26
+Mean count: 12.4819
+Std count: 4.7551
+Chi-squared: 150.3552 (dof=82, p=6.310017e-06)
+Expected count (uniform): 12.4819
+
+--- Global Per-Symbol Frequencies (sorted by symbol index) ---
+Symbol  0:   6
+Symbol  1:  14
+Symbol  2:  17
+Symbol  3:  10
+Symbol  4:  11
+Symbol  5:  26
+Symbol  6:  11
+Symbol  7:   6
+Symbol  8:  12
+Symbol  9:  13
+Symbol 10:   9
+Symbol 11:  16
+Symbol 12:   6
+Symbol 13:  23
+Symbol 14:  13
+Symbol 15:  12
+Symbol 16:   8
+Symbol 17:  12
+Symbol 18:  14
+Symbol 19:  17
+Symbol 20:  11
+Symbol 21:  19
+Symbol 22:  11
+Symbol 23:  10
+Symbol 24:  10
+Symbol 25:  17
+Symbol 26:  19
+Symbol 27:   3
+Symbol 28:   7
+Symbol 29:  14
+Symbol 30:  15
+Symbol 31:  11
+Symbol 32:  12
+Symbol 33:   8
+Symbol 34:  16
+Symbol 35:   7
+Symbol 36:   9
+Symbol 37:  11
+Symbol 38:   7
+Symbol 39:   7
+Symbol 40:  17
+Symbol 41:   9
+Symbol 42:  18
+Symbol 43:  15
+Symbol 44:  13
+Symbol 45:  10
+Symbol 46:   9
+Symbol 47:  21
+Symbol 48:  16
+Symbol 49:  21
+Symbol 50:   8
+Symbol 51:  10
+Symbol 52:   5
+Symbol 53:   6
+Symbol 54:  22
+Symbol 55:  11
+Symbol 56:   8
+Symbol 57:  14
+Symbol 58:   8
+Symbol 59:  12
+Symbol 60:  23
+Symbol 61:  10
+Symbol 62:  19
+Symbol 63:  16
+Symbol 64:  18
+Symbol 65:  10
+Symbol 66:  23
+Symbol 67:  13
+Symbol 68:  14
+Symbol 69:   9
+Symbol 70:  12
+Symbol 71:  10
+Symbol 72:  10
+Symbol 73:  10
+Symbol 74:   9
+Symbol 75:  18
+Symbol 76:   8
+Symbol 77:  10
+Symbol 78:  13
+Symbol 79:  12
+Symbol 80:  15
+Symbol 81:  14
+Symbol 82:   7
+
+--- Global Per-Symbol Frequencies (sorted by count, descending) ---
+Symbol  5:  26
+Symbol 13:  23
+Symbol 60:  23
+Symbol 66:  23
+Symbol 54:  22
+Symbol 47:  21
+Symbol 49:  21
+Symbol 21:  19
+Symbol 26:  19
+Symbol 62:  19
+Symbol 42:  18
+Symbol 64:  18
+Symbol 75:  18
+Symbol  2:  17
+Symbol 19:  17
+Symbol 25:  17
+Symbol 40:  17
+Symbol 11:  16
+Symbol 34:  16
+Symbol 48:  16
+Symbol 63:  16
+Symbol 30:  15
+Symbol 43:  15
+Symbol 80:  15
+Symbol  1:  14
+Symbol 18:  14
+Symbol 29:  14
+Symbol 57:  14
+Symbol 68:  14
+Symbol 81:  14
+Symbol  9:  13
+Symbol 14:  13
+Symbol 44:  13
+Symbol 67:  13
+Symbol 78:  13
+Symbol  8:  12
+Symbol 15:  12
+Symbol 17:  12
+Symbol 32:  12
+Symbol 59:  12
+Symbol 70:  12
+Symbol 79:  12
+Symbol  4:  11
+Symbol  6:  11
+Symbol 20:  11
+Symbol 22:  11
+Symbol 31:  11
+Symbol 37:  11
+Symbol 55:  11
+Symbol  3:  10
+Symbol 23:  10
+Symbol 24:  10
+Symbol 45:  10
+Symbol 51:  10
+Symbol 61:  10
+Symbol 65:  10
+Symbol 71:  10
+Symbol 72:  10
+Symbol 73:  10
+Symbol 77:  10
+Symbol 10:   9
+Symbol 36:   9
+Symbol 41:   9
+Symbol 46:   9
+Symbol 69:   9
+Symbol 74:   9
+Symbol 16:   8
+Symbol 33:   8
+Symbol 50:   8
+Symbol 56:   8
+Symbol 58:   8
+Symbol 76:   8
+Symbol 28:   7
+Symbol 35:   7
+Symbol 38:   7
+Symbol 39:   7
+Symbol 82:   7
+Symbol  0:   6
+Symbol  7:   6
+Symbol 12:   6
+Symbol 53:   6
+Symbol 52:   5
+Symbol 27:   3

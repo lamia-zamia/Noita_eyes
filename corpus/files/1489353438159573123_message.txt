@@ -1,0 +1,233 @@
+/*
+ * gpu_oversized_host.m — Metal host for oversized wand GPU scanner.
+ *
+ * Build:
+ *   xcrun metal -O2 -o gpu_oversized.ir gpu_oversized.metal
+ *   xcrun metallib -o gpu_oversized.metallib gpu_oversized.ir
+ *   clang -O3 -framework Metal -framework Foundation -o gpu_oversized gpu_oversized_host.m
+ *
+ * Usage:
+ *   ./gpu_oversized                          # all HMs, PW -3..+3
+ *   ./gpu_oversized [hm_index]               # single HM, PW -3..+3
+ *   ./gpu_oversized [hm_index] [pw_range]    # single HM, custom PW
+ *   ./gpu_oversized [hm_index] [pw_range] [max_seed]
+ *   hm_index: 1-7, or 0 for all (default: 0)
+ *   pw_range: parallel world range, e.g. 3 = PW -3..+3 (default: 3)
+ *   max_seed: upper bound (default: 4294967295)
+ */
+#import <Foundation/Foundation.h>
+#import <Metal/Metal.h>
+#include <stdio.h>
+#include <time.h>
+
+// Must match gpu_oversized.metal
+typedef struct {
+    uint32_t start_seed;
+    uint32_t seed_count;
+    int32_t hm_sx;
+    int32_t hm_sy;
+    int32_t hm_level;
+    int32_t shuf_cost;
+    int32_t unshuf_cost;
+    int32_t hm_index;
+    int32_t pw;
+} ScanParams;
+
+typedef struct {
+    uint32_t seed;
+    uint32_t pillar;
+    uint32_t deck;
+    int32_t pw;
+} WandHit;
+
+// Temple data: (tx, ty) for HM1-HM7 — must match find_oversized.c
+static const int temples[7][2] = {
+    {-32, 1410}, {-32, 2946}, {-32, 4994}, {-32, 6530},
+    {-32, 8578}, {-32, 10626}, {2560, 13181}
+};
+
+// Biome table (pixel / 512 → level)
+static const int biomes[] = {
+    0, 0, 0, 0, 1, 1, 1, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5,
+    6, 6, 6, 6, 6, 6, 6, 6, 6
+};
+
+// Shuffle/unshuffle costs per biome level
+static const int shuffle_costs[] = {0, 30, 40, 60, 80, 100, 120};
+static const int unshuffle_costs[] = {0, 25, 40, 60, 80, 100, 120};
+
+int getLevel(int y) {
+    int biopx = y / 512;
+    if (biopx < 0) return 0;
+    if (biopx > 35) return 7;
+    if (biopx >= (int)(sizeof(biomes)/sizeof(biomes[0]))) return 6;
+    return biomes[biopx];
+}
+
+int main(int argc, char **argv) {
+    int hm_arg = 0;    // 0 = all HMs
+    int pw_range = 3;   // default: 3 layers deep
+    uint32_t max_seed = 4294967295U;
+    if (argc > 1) hm_arg = atoi(argv[1]);
+    if (argc > 2) pw_range = atoi(argv[2]);
+    if (argc > 3) max_seed = (uint32_t)strtoul(argv[3], NULL, 10);
+
+    if (hm_arg < 0 || hm_arg > 7) {
+        fprintf(stderr, "HM index must be 0-7 (0 = all)\n");
+        return 1;
+    }
+    if (pw_range < 0) pw_range = -pw_range;
+
+    int hm_start = (hm_arg == 0) ? 1 : hm_arg;
+    int hm_end   = (hm_arg == 0) ? 7 : hm_arg;
+    int total_worlds = (hm_end - hm_start + 1) * (2 * pw_range + 1);
+
+    if (hm_arg == 0)
+        fprintf(stderr, "HM1-7, PW [%+d..%+d], %u seeds/world, %d worlds\n",
+                -pw_range, pw_range, max_seed, total_worlds);
+    else
+        fprintf(stderr, "HM%d, PW [%+d..%+d], %u seeds/world, %d worlds\n",
+                hm_arg, -pw_range, pw_range, max_seed, total_worlds);
+
+    @autoreleasepool {
+        id<MTLDevice> device = MTLCreateSystemDefaultDevice();
+        if (!device) {
+            fprintf(stderr, "No Metal device\n");
+            return 1;
+        }
+
+        // Runtime-compile the shader from source (no Xcode needed)
+        NSError *err = nil;
+        NSString *cwd = [[NSFileManager defaultManager] currentDirectoryPath];
+        NSString *srcPath = [cwd stringByAppendingPathComponent:@"gpu_oversized.metal"];
+        NSString *src = [NSString stringWithContentsOfFile:srcPath encoding:NSUTF8StringEncoding error:&err];
+        if (!src) {
+            fprintf(stderr, "Failed to read gpu_oversized.metal: %s\n", err.localizedDescription.UTF8String);
+            return 1;
+        }
+
+        MTLCompileOptions *opts = [[MTLCompileOptions alloc] init];
+        opts.mathMode = MTLMathModeFast;
+
+        id<MTLLibrary> library = [device newLibraryWithSource:src options:opts error:&err];
+        if (!library) {
+            fprintf(stderr, "Metal compile error: %s\n", err.localizedDescription.UTF8String);
+            return 1;
+        }
+        fprintf(stderr, "Shader compiled OK\n");
+
+        id<MTLFunction> func = [library newFunctionWithName:@"oversized_scan"];
+        if (!func) {
+            fprintf(stderr, "Kernel 'oversized_scan' not found\n");
+            return 1;
+        }
+
+        id<MTLComputePipelineState> pipeline = [device newComputePipelineStateWithFunction:func error:&err];
+        if (!pipeline) {
+            fprintf(stderr, "Pipeline error: %s\n", err.localizedDescription.UTF8String);
+            return 1;
+        }
+
+        id<MTLCommandQueue> queue = [device newCommandQueue];
+
+        // Buffers
+        uint32_t max_hits = 1000000;
+        id<MTLBuffer> paramsBuf = [device newBufferWithLength:sizeof(ScanParams) options:MTLResourceStorageModeShared];
+        id<MTLBuffer> hitsBuf = [device newBufferWithLength:max_hits * sizeof(WandHit) options:MTLResourceStorageModeShared];
+        id<MTLBuffer> hitCountBuf = [device newBufferWithLength:sizeof(uint32_t) options:MTLResourceStorageModeShared];
+        id<MTLBuffer> globalMaxBuf = [device newBufferWithLength:sizeof(uint32_t) options:MTLResourceStorageModeShared];
+
+        // CSV header
+        printf("seed,holymountain,pillar,slot_count,pw\n");
+
+        struct timespec t0, t1;
+        clock_gettime(CLOCK_MONOTONIC, &t0);
+
+        uint32_t batch_size = 1 << 24; // 16M seeds per batch
+        uint64_t total_seeds = 0;
+        uint32_t overall_max = 0;
+
+        for (int hm = hm_start; hm <= hm_end; hm++) {
+            int hi = hm - 1;
+            int base_sx = temples[hi][0] - 299;
+            int sy = temples[hi][1] - 15;
+            int bio = getLevel(sy);
+            if (bio < 1) bio = 1;
+            if (bio > 6) bio = 6;
+
+        for (int pw = -pw_range; pw <= pw_range; pw++) {
+            int sx = base_sx + pw * 35840;
+            fprintf(stderr, "\rHM%d PW%+d                              ", hm, pw);
+
+        for (uint64_t base = 0; base < (uint64_t)max_seed; base += batch_size) {
+            uint32_t count = batch_size;
+            if (base + count > max_seed) count = (uint32_t)(max_seed - base);
+
+            // Set params
+            ScanParams *p = (ScanParams *)paramsBuf.contents;
+            p->start_seed = (uint32_t)base;
+            p->seed_count = count;
+            p->hm_sx = sx;
+            p->hm_sy = sy;
+            p->hm_level = bio;
+            p->shuf_cost = shuffle_costs[bio];
+            p->unshuf_cost = unshuffle_costs[bio];
+            p->hm_index = hm;
+            p->pw = pw;
+
+            // Reset hit count
+            *(uint32_t *)hitCountBuf.contents = 0;
+            *(uint32_t *)globalMaxBuf.contents = overall_max;
+
+            id<MTLCommandBuffer> cmdBuf = [queue commandBuffer];
+            id<MTLComputeCommandEncoder> enc = [cmdBuf computeCommandEncoder];
+            [enc setComputePipelineState:pipeline];
+            [enc setBuffer:paramsBuf offset:0 atIndex:0];
+            [enc setBuffer:hitsBuf offset:0 atIndex:1];
+            [enc setBuffer:hitCountBuf offset:0 atIndex:2];
+            [enc setBuffer:globalMaxBuf offset:0 atIndex:3];
+
+            NSUInteger tpg = pipeline.maxTotalThreadsPerThreadgroup;
+            MTLSize grid = MTLSizeMake(count, 1, 1);
+            MTLSize group = MTLSizeMake(tpg, 1, 1);
+            [enc dispatchThreads:grid threadsPerThreadgroup:group];
+            [enc endEncoding];
+            [cmdBuf commit];
+            [cmdBuf waitUntilCompleted];
+
+            // Read results
+            uint32_t nhits = *(uint32_t *)hitCountBuf.contents;
+            uint32_t batch_max = *(uint32_t *)globalMaxBuf.contents;
+            if (batch_max > overall_max) overall_max = batch_max;
+
+            WandHit *results = (WandHit *)hitsBuf.contents;
+            for (uint32_t i = 0; i < nhits && i < max_hits; i++) {
+                printf("%u,%d,%u,%u,%d\n", results[i].seed, hm,
+                       results[i].pillar, results[i].deck, results[i].pw);
+            }
+            fflush(stdout);
+
+            total_seeds += count;
+
+            // Progress: overwrite in-place, every ~256M seeds
+            if ((base / batch_size) % 64 == 0 && base > 0) {
+                clock_gettime(CLOCK_MONOTONIC, &t1);
+                double elapsed = (t1.tv_sec - t0.tv_sec) + (t1.tv_nsec - t0.tv_nsec) / 1e9;
+                double rate = total_seeds / elapsed / 1e6;
+                uint64_t remaining = (uint64_t)total_worlds * max_seed - total_seeds;
+                double eta = remaining / (rate * 1e6);
+                fprintf(stderr, "\r  %.0fM seeds/s | best=%u | ETA %.0fm%02.0fs   ",
+                        rate, overall_max, eta/60, fmod(eta,60));
+            }
+        }
+
+        } // end PW loop
+        } // end HM loop
+
+        clock_gettime(CLOCK_MONOTONIC, &t1);
+        double elapsed = (t1.tv_sec - t0.tv_sec) + (t1.tv_nsec - t0.tv_nsec) / 1e9;
+        fprintf(stderr, "\rDone. %llu seeds in %.0fs (%.0fM/s) best=%u\n",
+                total_seeds, elapsed, total_seeds / elapsed / 1e6, overall_max);
+    }
+    return 0;
+}

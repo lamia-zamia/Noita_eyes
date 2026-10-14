@@ -1,0 +1,624 @@
+============================================================
+EYE PUZZLE ENGINE — COMPLETE MASTER CHECKLIST (NG ONLY)
+============================================================
+
+------------------------------------------------------------
+SECTION 1 — CORE SYSTEM ARCHITECTURE
+------------------------------------------------------------
+
+[ ] Folder Structure
+    [ ] Eye Puzzle Gen/
+        [ ] /scripts
+            [ ] lymmsbinoculars.py
+            [ ] runner.py
+            [ ] metrics.py
+            [ ] gui.py
+            [ ] db_init.py
+        [ ] /logs
+            [ ] used_seeds.txt
+            [ ] runner.log
+        [ ] /data
+            [ ] eyes.db
+            [ ] /exports
+                [ ] .csv
+                [ ] .parquet
+                [ ] .json
+
+[ ] Language: Python 3.x
+[ ] Database: SQLite (eyes.db)
+[ ] Output Formats: CSV, Parquet, JSON, Text
+[ ] Never-Repeat Seed System
+    [ ] used_seeds.txt stores all seeds ever generated
+    [ ] runner.py checks before generating new seeds
+
+------------------------------------------------------------
+SECTION 2 — RAW SEED COLLECTION (LAYER 1)
+------------------------------------------------------------
+
+[ ] For every seed, store:
+    [ ] Seed number
+    [ ] Timestamp
+    [ ] Worldgen version (NG)
+    [ ] Generator version
+    [ ] Python version
+    [ ] Operating system
+    [ ] Total eye count
+    [ ] Raw binoculars output
+    [ ] Eye label (A–H)
+    [ ] x_world
+    [ ] y_world
+    [ ] x_chunk
+    [ ] y_chunk
+    [ ] PW index
+
+[ ] Database Tables:
+    [ ] seed_run
+    [ ] eye
+
+------------------------------------------------------------
+SECTION 3 — DERIVED METRICS (LAYER 2)
+(All required on day 1)
+------------------------------------------------------------
+
+============================================================
+3A — PER-EYE METRICS
+============================================================
+
+[ ] Coordinate Metrics
+    [ ] x_world
+    [ ] y_world
+    [ ] x_chunk
+    [ ] y_chunk
+
+[ ] Distance Metrics
+    [ ] Distance from origin
+    [ ] Distance from spawn
+    [ ] Distance from mountain altar
+    [ ] Distance from nearest PW boundary
+    [ ] Distance from nearest eye
+
+[ ] Trigram Metrics
+    [ ] Trigram sequence
+    [ ] Base-5 value
+    [ ] Base-10 value
+    [ ] Digit sum
+    [ ] Modulo values (%2, %3, %5, %7, %11, %13, %17, %23, ... %257)
+
+[ ] Coordinate Pattern Features
+    [ ] Binary representation
+    [ ] Ternary representation
+    [ ] Quinary representation
+    [ ] Decimal representation
+    [ ] Hex representation
+    [ ] Digit frequency
+    [ ] Repeating digits
+    [ ] Prime factorization
+    [ ] Hamming weight
+
+[ ] Entropy Metrics
+    [ ] Shannon entropy
+    [ ] Digit entropy
+    [ ] Base-5 entropy
+    [ ] Binary entropy
+
+[ ] Bit-Level Metrics
+    [ ] Bit frequency
+    [ ] Bit transitions
+    [ ] Bit runs
+    [ ] Bit correlations
+
+============================================================
+3B — EYE PAIR METRICS
+============================================================
+
+[ ] For every ordered pair (A→B, A→C, …):
+    [ ] dx
+    [ ] dy
+    [ ] slope
+    [ ] angle
+    [ ] Euclidean distance
+    [ ] Manhattan distance
+    [ ] Chebyshev distance
+
+============================================================
+3C — GEOMETRY METRICS
+============================================================
+
+[ ] Convex hull
+[ ] Convex hull area
+[ ] Convex hull perimeter
+[ ] Bounding box
+[ ] Bounding box area
+[ ] Aspect ratio
+[ ] Centroid
+[ ] Minimum spanning tree length
+[ ] Shape fingerprint (sorted pairwise distances)
+[ ] Shape fingerprint hash
+
+============================================================
+3D — SEED-LEVEL METRICS
+============================================================
+
+[ ] Seed mod 2
+[ ] Seed mod 3
+[ ] Seed mod 5
+[ ] Seed mod 7
+[ ] Seed mod 11
+[ ] Seed mod 17
+[ ] Seed mod 23
+[ ] Seed mod 29
+[ ] Seed mod 31
+[ ] Seed mod 37
+[ ] Seed mod 41
+[ ] Seed mod 43
+[ ] Seed mod 47
+[ ] Seed mod 53
+[ ] Seed mod 59
+[ ] Seed mod 61
+[ ] Seed mod 67
+[ ] Seed mod 71
+[ ] Seed mod 73
+[ ] Seed mod 79
+[ ] Seed mod 83
+[ ] Seed mod 89
+[ ] Seed mod 97
+
+============================================================
+3E — RNG RECONSTRUCTION FEATURES
+============================================================
+
+[ ] EyeX XOR EyeY
+[ ] EyeX + EyeY
+[ ] EyeX - EyeY
+[ ] EyeX * EyeY
+[ ] EyeX % n (n = 2–100)
+[ ] EyeY % n (n = 2–100)
+
+============================================================
+3F — STATISTICAL & INFORMATION-THEORETIC METRICS
+============================================================
+
+[ ] Mean eye distance
+[ ] Median eye distance
+[ ] Standard deviation
+[ ] Mutual information
+[ ] Pearson correlation
+[ ] Spearman correlation
+[ ] Autocorrelation
+[ ] FFT / spectral analysis
+[ ] Power spectrum
+
+============================================================
+3G — COMPRESSION METRICS
+============================================================
+
+[ ] gzip compressed size
+[ ] zlib compressed size
+[ ] lzma compressed size
+
+============================================================
+3H — GRAPH THEORY METRICS
+============================================================
+
+[ ] Graph diameter
+[ ] Graph density
+[ ] Clustering coefficient
+[ ] MST length
+[ ] Nearest-neighbor graph
+[ ] Second-nearest graph
+[ ] Third-nearest graph
+
+============================================================
+3I — VORONOI METRICS
+============================================================
+
+[ ] Voronoi cell area
+[ ] Voronoi cell perimeter
+[ ] Voronoi neighbors
+[ ] Voronoi adjacency graph
+
+============================================================
+3J — SYMMETRY METRICS
+============================================================
+
+[ ] X symmetry score
+[ ] Y symmetry score
+[ ] Rotational symmetry score
+[ ] Mirror symmetry score
+
+============================================================
+3K — PRIME NUMBER METRICS
+============================================================
+
+[ ] X is prime
+[ ] Y is prime
+[ ] X+Y prime
+[ ] X-Y prime
+
+============================================================
+3L — CONTINUED FRACTION METRICS
+============================================================
+
+[ ] Continued fraction of X/Y
+[ ] Coefficients
+[ ] Period length
+
+============================================================
+3M — MODULAR FINGERPRINTS
+============================================================
+
+[ ] mod 2
+[ ] mod 3
+[ ] mod 5
+[ ] mod 7
+...
+[ ] mod 257
+
+============================================================
+3N — CONSTELLATION LIBRARY
+============================================================
+
+[ ] Sorted pairwise distances
+[ ] Fingerprint hash
+[ ] Collision detection
+[ ] Shape family classification
+
+============================================================
+3O — FRACTAL METRICS
+============================================================
+
+[ ] Box-counting dimension
+[ ] Fractal dimension
+
+============================================================
+3P — SEED NEIGHBORHOOD METRICS
+============================================================
+
+[ ] Compare seed N to N+1..N+100
+[ ] Changed eyes
+[ ] Unchanged eyes
+[ ] Drift magnitude
+[ ] Drift direction
+
+============================================================
+3Q — RNG SENSITIVITY METRICS
+============================================================
+
+[ ] Flip seed bits (seed XOR (1 << k))
+[ ] Avalanche effect
+[ ] Coordinate drift
+[ ] Stability map
+
+============================================================
+3R — COORDINATE LANGUAGE MODEL
+============================================================
+
+[ ] n-gram models
+[ ] Markov chains
+[ ] Prediction accuracy
+
+============================================================
+3S — HIDDEN CONSTRAINT DETECTION
+============================================================
+
+[ ] Check if coordinates lie on:
+    [ ] lines
+    [ ] circles
+    [ ] lattice points
+    [ ] powers of 2
+    [ ] powers of 5
+
+============================================================
+3T — THEORY METADATA
+============================================================
+
+[ ] Store:
+    [ ] theory name
+    [ ] date tested
+    [ ] sample size
+    [ ] result
+    [ ] correlation
+    [ ] notes
+
+============================================================
+3U — CROSS-MYSTERY CORRELATION
+============================================================
+
+[ ] orb data
+[ ] cauldron data
+[ ] tablet data
+[ ] biome modifiers
+[ ] wand seeds
+[ ] shop contents
+
+------------------------------------------------------------
+SECTION 4 — GUI REQUIREMENTS
+------------------------------------------------------------
+
+[ ] Generate N seeds
+[ ] Search seeds by:
+    [ ] coordinate
+    [ ] trigram
+    [ ] metric
+    [ ] rarity
+    [ ] shape fingerprint
+[ ] Filter seeds
+[ ] Sort seeds
+[ ] Export results
+[ ] View raw data
+[ ] View derived metrics
+[ ] View graphs
+[ ] View Voronoi diagrams
+[ ] View constellation overlays
+[ ] View heatmaps
+[ ] View FFT plots
+[ ] View drift maps
+[ ] View theory results
+[ ] Add/remove filter parameters dynamically
+[ ] Save GUI presets
+[ ] Load GUI presets
+[ ] Public sync panel
+
+------------------------------------------------------------
+SECTION 5 — PUBLIC DATA SYNC
+------------------------------------------------------------
+
+[ ] GitHub integration
+    [ ] Push updated database
+    [ ] Push CSV exports
+    [ ] Push Parquet exports
+    [ ] Push logs
+    [ ] Push theory metadata
+    [ ] Versioning system
+
+------------------------------------------------------------
+SECTION 6 — EXPANSION SUGGESTIONS
+------------------------------------------------------------
+
+[ ] PCA
+[ ] t-SNE
+[ ] UMAP
+[ ] DBSCAN
+[ ] Spectral clustering
+[ ] Random forest feature importance
+[ ] Neural embeddings
+[ ] 3D scatter
+[ ] Animated drift maps
+[ ] Seed evolution timelines
+[ ] NG+ support
+[ ] Modded worldgen support
+[ ] Wand seed correlation
+[ ] Biome seed correlation
+
+------------------------------------------------------------
+SECTION 7 — WORLDGEN DATA CAPTURE (ADDITIONAL RAW DATA)
+------------------------------------------------------------
+
+[ ] For every seed, also store ALL world-level RNG outputs:
+
+7A — SPAWN BIOME DATA
+    [ ] Spawn biome name
+    [ ] Spawn biome ID
+    [ ] Spawn biome coordinates
+    [ ] Spawn biome temperature
+    [ ] Spawn biome humidity
+    [ ] Spawn biome tags
+    [ ] Spawn biome modifier flags
+    [ ] Spawn biome RNG index
+
+7B — STARTING GEAR DATA
+    Starting Wand:
+        [ ] Wand seed
+        [ ] Shuffle flag
+        [ ] Spells per cast
+        [ ] Mana max
+        [ ] Mana charge speed
+        [ ] Cast delay
+        [ ] Recharge time
+        [ ] Spread
+        [ ] Capacity
+        [ ] Spells in wand
+        [ ] Wand rarity tier
+
+    Starting Flask:
+        [ ] Flask type
+        [ ] Flask material
+        [ ] Flask volume
+        [ ] Flask rarity tier
+
+    Starting Perks:
+        [ ] Perk list
+        [ ] Perk RNG order
+        [ ] Perk rarity
+
+7C — WORLD LAYOUT DATA
+    [ ] Mountain altar coordinates
+    [ ] Spawn point coordinates
+    [ ] Parallel world boundary coordinates
+    [ ] World origin
+    [ ] World size constants
+    [ ] World seed (explicit)
+
+7D — ORB DATA
+    [ ] Orb index
+    [ ] Orb world coordinates
+    [ ] Orb chunk coordinates
+    [ ] Orb biome
+    [ ] Orb material
+    [ ] Orb RNG index
+    [ ] Orb message (if applicable)
+
+7E — SHOP DATA
+    [ ] Shop seed
+    [ ] Shop item list (via reference table)
+    [ ] Shop wand list (via reference table)
+    [ ] Shop spell list (via reference table)
+    [ ] Shop prices
+    [ ] Shop RNG index
+
+7F — BIOME MODIFIER DATA
+    [ ] Biome modifier seed
+    [ ] Biome modifier list
+    [ ] Biome modifier weights
+    [ ] Biome modifier RNG index
+
+7G — WORLD FEATURE DATA
+    [ ] Holy Mountain layout seed
+    [ ] Temple collapse seed
+    [ ] Lava lake seed
+    [ ] Snowy depths layout seed
+    [ ] Coal pits layout seed
+    [ ] Hiisi base layout seed
+    [ ] Jungle layout seed
+    [ ] Vault layout seed
+    [ ] Temple of the Art layout seed
+    [ ] The Work layout seed
+
+7H — WAND SEED CORRELATION DATA
+    [ ] Wand seed
+    [ ] Wand RNG index
+    [ ] Wand spell pool
+    [ ] Wand stats
+    [ ] Wand rarity
+    [ ] Wand tier
+
+7I — MATERIAL RNG DATA
+    [ ] Material RNG seed
+    [ ] Material distribution
+    [ ] Material rarity
+    [ ] Material spawn table
+    [ ] Material RNG index
+
+7J — WORLDGEN RNG STREAM METADATA
+    [ ] RNG state before worldgen
+    [ ] RNG state after worldgen
+    [ ] RNG state before eye generation
+    [ ] RNG state after eye generation
+
+
+------------------------------------------------------------
+SECTION 8 — REFERENCE TABLES (STATIC DATA)
+------------------------------------------------------------
+
+[ ] Use reference tables to avoid storing repeated data.
+[ ] All seeds reference these tables via IDs.
+
+8A — BIOME REFERENCE TABLE
+    [ ] biome_id
+    [ ] biome_name
+    [ ] biome_type
+    [ ] temperature
+    [ ] humidity
+    [ ] tags
+    [ ] worldgen_flags
+
+8B — SPELL REFERENCE TABLE
+    [ ] spell_id
+    [ ] spell_name
+    [ ] spell_type
+    [ ] mana_cost
+    [ ] damage
+    [ ] rarity
+    [ ] tags
+
+8C — WAND REFERENCE TABLE
+    [ ] wand_id
+    [ ] shuffle
+    [ ] spells_per_cast
+    [ ] mana_max
+    [ ] mana_charge_speed
+    [ ] cast_delay
+    [ ] recharge_time
+    [ ] spread
+    [ ] capacity
+    [ ] rarity
+
+8D — MATERIAL REFERENCE TABLE
+    [ ] material_id
+    [ ] material_name
+    [ ] tags
+    [ ] density
+    [ ] flammability
+    [ ] toxicity
+    [ ] color
+
+8E — PERK REFERENCE TABLE
+    [ ] perk_id
+    [ ] perk_name
+    [ ] perk_description
+    [ ] rarity
+    [ ] tags
+
+8F — ORB REFERENCE TABLE
+    [ ] orb_id
+    [ ] orb_name
+    [ ] orb_message
+    [ ] orb_index
+    [ ] orb_tags
+
+8G — SHOP ITEM REFERENCE TABLE
+    [ ] item_id
+    [ ] item_name
+    [ ] item_type
+    [ ] price
+    [ ] rarity
+    [ ] tags
+
+8H — WORLD FEATURE REFERENCE TABLE
+    [ ] feature_id
+    [ ] feature_name
+    [ ] feature_type
+    [ ] description
+    [ ] tags
+
+8I — RNG STREAM REFERENCE TABLE
+    [ ] rng_id
+    [ ] rng_name
+    [ ] description
+    [ ] subsystem
+
+
+------------------------------------------------------------
+SECTION 9 — GUI EXPANSIONS (ADDITIONAL REQUIREMENTS)
+------------------------------------------------------------
+
+[ ] GUI must use reference tables for dropdowns
+[ ] GUI must allow multi-parameter queries
+[ ] GUI must support:
+    [ ] "Generate N seeds"
+    [ ] "Search for seeds where Eye A = (x,y)"
+    [ ] "Search for seeds where trigram value = X"
+    [ ] "Search for seeds with wand containing spell Y"
+    [ ] "Search for seeds with spawn biome = Z"
+    [ ] "Search for seeds matching shape fingerprint"
+    [ ] "Search for seeds with rarity score > threshold"
+    [ ] "Search for seeds with metric conditions"
+    [ ] "Generate until criteria are met"
+    [ ] "Stop when N matching seeds found"
+    [ ] "Add/remove filter parameters dynamically"
+    [ ] "Save/load GUI presets"
+    [ ] "Graphical visualizations (heatmaps, Voronoi, FFT, etc.)"
+    [ ] "Public sync panel for GitHub uploads"
+
+------------------------------------------------------------
+SECTION 10 — PUBLIC DATASET SYNC (EXPANDED)
+------------------------------------------------------------
+
+[ ] Push SQLite DB to GitHub
+[ ] Push CSV exports to GitHub
+[ ] Push Parquet exports to GitHub
+[ ] Push logs to GitHub
+[ ] Push reference tables to GitHub
+[ ] Push theory metadata to GitHub
+[ ] Maintain version history for:
+    [ ] generator
+    [ ] metrics
+    [ ] schema
+    [ ] reference tables
+[ ] Ensure public dataset is always up-to-date
+[ ] Ensure GUI can read from public dataset
+
+
+============================================================
+END OF MASTER CHECKLIST
+============================================================

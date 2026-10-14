@@ -1,0 +1,1090 @@
+{
+  "seed": 20260711,
+  "real": {
+    "lags": [
+      0,
+      5,
+      9,
+      26,
+      11,
+      12,
+      12,
+      11,
+      18,
+      11,
+      10,
+      7,
+      19,
+      12,
+      4,
+      10,
+      18,
+      13,
+      3,
+      5,
+      11,
+      3,
+      7,
+      14,
+      9,
+      13,
+      8,
+      14,
+      8,
+      17,
+      14,
+      9,
+      10,
+      11,
+      11,
+      8,
+      2,
+      9,
+      8,
+      6,
+      14,
+      12,
+      8,
+      6,
+      6,
+      5,
+      5,
+      5,
+      9,
+      4
+    ],
+    "doubles": 0,
+    "used": 83,
+    "ioc_x83": 1.0660436834349878,
+    "aligned_equal": 338,
+    "shared_run_count": 41,
+    "shared_run_chars": 266,
+    "max_shared_run": 24
+  },
+  "models": {
+    "ciphertext_shuffle": {
+      "observed_messages": {
+        "trials": 500,
+        "lag4": {
+          "real": 26,
+          "mean": 11.682,
+          "sd": 3.3952808225134263,
+          "real_z": 4.217029679860414,
+          "p_ge_real": 0.0
+        },
+        "largest_real_z": [
+          {
+            "lag": 4,
+            "z": 4.217029679860414,
+            "real": 26,
+            "model_mean": 11.682
+          },
+          {
+            "lag": 13,
+            "z": 2.577970307507247,
+            "real": 19,
+            "model_mean": 10.854
+          },
+          {
+            "lag": 30,
+            "z": 2.5455627433703953,
+            "real": 17,
+            "model_mean": 9.258
+          },
+          {
+            "lag": 17,
+            "z": 2.406134478890295,
+            "real": 18,
+            "model_mean": 10.206
+          },
+          {
+            "lag": 41,
+            "z": 2.1603810970837145,
+            "real": 14,
+            "model_mean": 7.794
+          }
+        ],
+        "doubles": {
+          "real": 0,
+          "mean": 11.912,
+          "p_zero": 0.0
+        },
+        "real_like_filter": {
+          "definition": "doubles=0, used=83, abs(IoC*83-real)<=0.15",
+          "accepted": 0,
+          "fraction": 0.0,
+          "lag4_mean": null,
+          "lag4_p_ge_real": null
+        },
+        "used_mean": 83.0,
+        "ioc_x83_mean": 1.0660436834349876,
+        "aligned_structure": {
+          "aligned_equal": {
+            "real": 338,
+            "mean": 51.394,
+            "p_ge_real": 0.0
+          },
+          "shared_run_count": {
+            "real": 41,
+            "mean": 0.652,
+            "p_ge_real": 0.0
+          },
+          "shared_run_chars": {
+            "real": 266,
+            "mean": 1.316,
+            "p_ge_real": 0.0
+          },
+          "max_shared_run": {
+            "real": 24,
+            "mean": 0.988,
+            "p_ge_real": 0.0
+          }
+        }
+      }
+    },
+    "move_top_to_k": {
+      "structured_english": {
+        "trials": 500,
+        "lag4": {
+          "real": 26,
+          "mean": 11.45,
+          "sd": 5.964112782515533,
+          "real_z": 2.4395916929429906,
+          "p_ge_real": 0.024
+        },
+        "largest_real_z": [
+          {
+            "lag": 30,
+            "z": 2.592397930631587,
+            "real": 17,
+            "model_mean": 9.138
+          },
+          {
+            "lag": 4,
+            "z": 2.4395916929429906,
+            "real": 26,
+            "model_mean": 11.45
+          },
+          {
+            "lag": 41,
+            "z": 2.0578969343652482,
+            "real": 14,
+            "model_mean": 8.052
+          },
+          {
+            "lag": 13,
+            "z": 1.8628168895788602,
+            "real": 19,
+            "model_mean": 10.862
+          },
+          {
+            "lag": 17,
+            "z": 1.7768408260827426,
+            "real": 18,
+            "model_mean": 10.654
+          }
+        ],
+        "doubles": {
+          "real": 0,
+          "mean": 11.742,
+          "p_zero": 0.038
+        },
+        "real_like_filter": {
+          "definition": "doubles=0, used=83, abs(IoC*83-real)<=0.15",
+          "accepted": 4,
+          "fraction": 0.008,
+          "lag4_mean": 10.0,
+          "lag4_p_ge_real": 0.0
+        },
+        "used_mean": 79.842,
+        "ioc_x83_mean": 1.0951451588234198,
+        "aligned_structure": {
+          "aligned_equal": {
+            "real": 338,
+            "mean": 218.842,
+            "p_ge_real": 0.0
+          },
+          "shared_run_count": {
+            "real": 41,
+            "mean": 36.208,
+            "p_ge_real": 0.248
+          },
+          "shared_run_chars": {
+            "real": 266,
+            "mean": 132.496,
+            "p_ge_real": 0.0
+          },
+          "max_shared_run": {
+            "real": 24,
+            "mean": 15.9,
+            "p_ge_real": 0.134
+          }
+        }
+      },
+      "shuffled_unigrams": {
+        "trials": 500,
+        "lag4": {
+          "real": 26,
+          "mean": 11.616,
+          "sd": 5.334553300683744,
+          "real_z": 2.6963832188454027,
+          "p_ge_real": 0.006
+        },
+        "largest_real_z": [
+          {
+            "lag": 4,
+            "z": 2.6963832188454027,
+            "real": 26,
+            "model_mean": 11.616
+          },
+          {
+            "lag": 30,
+            "z": 2.4065556312643923,
+            "real": 17,
+            "model_mean": 9.232
+          },
+          {
+            "lag": 13,
+            "z": 2.1503268815085783,
+            "real": 19,
+            "model_mean": 10.772
+          },
+          {
+            "lag": 17,
+            "z": 1.9560442332813408,
+            "real": 18,
+            "model_mean": 10.56
+          },
+          {
+            "lag": 41,
+            "z": 1.8704052290659343,
+            "real": 14,
+            "model_mean": 8.136
+          }
+        ],
+        "doubles": {
+          "real": 0,
+          "mean": 11.342,
+          "p_zero": 0.012
+        },
+        "real_like_filter": {
+          "definition": "doubles=0, used=83, abs(IoC*83-real)<=0.15",
+          "accepted": 0,
+          "fraction": 0.0,
+          "lag4_mean": null,
+          "lag4_p_ge_real": null
+        },
+        "used_mean": 79.726,
+        "ioc_x83_mean": 1.0795684740641263,
+        "aligned_structure": {
+          "aligned_equal": {
+            "real": 338,
+            "mean": 66.56,
+            "p_ge_real": 0.0
+          },
+          "shared_run_count": {
+            "real": 41,
+            "mean": 1.322,
+            "p_ge_real": 0.0
+          },
+          "shared_run_chars": {
+            "real": 266,
+            "mean": 2.684,
+            "p_ge_real": 0.0
+          },
+          "max_shared_run": {
+            "real": 24,
+            "mean": 1.528,
+            "p_ge_real": 0.0
+          }
+        }
+      },
+      "iid_26": {
+        "trials": 500,
+        "lag4": {
+          "real": 26,
+          "mean": 11.814,
+          "sd": 3.9322167612321035,
+          "real_z": 3.607634284015162,
+          "p_ge_real": 0.002
+        },
+        "largest_real_z": [
+          {
+            "lag": 4,
+            "z": 3.607634284015162,
+            "real": 26,
+            "model_mean": 11.814
+          },
+          {
+            "lag": 30,
+            "z": 2.40698488917528,
+            "real": 17,
+            "model_mean": 9.356
+          },
+          {
+            "lag": 17,
+            "z": 2.233390374795498,
+            "real": 18,
+            "model_mean": 10.274
+          },
+          {
+            "lag": 13,
+            "z": 2.165951475700279,
+            "real": 19,
+            "model_mean": 11.214
+          },
+          {
+            "lag": 41,
+            "z": 1.8980767527386169,
+            "real": 14,
+            "model_mean": 8.304
+          }
+        ],
+        "doubles": {
+          "real": 0,
+          "mean": 12.148,
+          "p_zero": 0.0
+        },
+        "real_like_filter": {
+          "definition": "doubles=0, used=83, abs(IoC*83-real)<=0.15",
+          "accepted": 0,
+          "fraction": 0.0,
+          "lag4_mean": null,
+          "lag4_p_ge_real": null
+        },
+        "used_mean": 80.644,
+        "ioc_x83_mean": 1.048592830097178,
+        "aligned_structure": {
+          "aligned_equal": {
+            "real": 338,
+            "mean": 56.69,
+            "p_ge_real": 0.0
+          },
+          "shared_run_count": {
+            "real": 41,
+            "mean": 0.878,
+            "p_ge_real": 0.0
+          },
+          "shared_run_chars": {
+            "real": 266,
+            "mean": 1.774,
+            "p_ge_real": 0.0
+          },
+          "max_shared_run": {
+            "real": 24,
+            "mean": 1.198,
+            "p_ge_real": 0.0
+          }
+        }
+      }
+    },
+    "minimal_gak_1_swap": {
+      "structured_english": {
+        "trials": 500,
+        "lag4": {
+          "real": 26,
+          "mean": 11.258,
+          "sd": 24.30573952686679,
+          "real_z": 0.6065234091604027,
+          "p_ge_real": 0.124
+        },
+        "largest_real_z": [
+          {
+            "lag": 4,
+            "z": 0.6065234091604027,
+            "real": 26,
+            "model_mean": 11.258
+          },
+          {
+            "lag": 41,
+            "z": 0.5204292078516924,
+            "real": 14,
+            "model_mean": 8.946
+          },
+          {
+            "lag": 30,
+            "z": 0.4181091036726778,
+            "real": 17,
+            "model_mean": 10.838
+          },
+          {
+            "lag": 42,
+            "z": 0.35188040222704403,
+            "real": 12,
+            "model_mean": 8.614
+          },
+          {
+            "lag": 28,
+            "z": 0.3471835611355634,
+            "real": 14,
+            "model_mean": 9.592
+          }
+        ],
+        "doubles": {
+          "real": 0,
+          "mean": 0.0,
+          "p_zero": 1.0
+        },
+        "real_like_filter": {
+          "definition": "doubles=0, used=83, abs(IoC*83-real)<=0.15",
+          "accepted": 126,
+          "fraction": 0.252,
+          "lag4_mean": 10.88888888888889,
+          "lag4_p_ge_real": 0.09523809523809523
+        },
+        "used_mean": 80.202,
+        "ioc_x83_mean": 1.1061508290899593,
+        "aligned_structure": {
+          "aligned_equal": {
+            "real": 338,
+            "mean": 372.258,
+            "p_ge_real": 0.956
+          },
+          "shared_run_count": {
+            "real": 41,
+            "mean": 49.97,
+            "p_ge_real": 0.972
+          },
+          "shared_run_chars": {
+            "real": 266,
+            "mean": 259.454,
+            "p_ge_real": 0.354
+          },
+          "max_shared_run": {
+            "real": 24,
+            "mean": 22.204,
+            "p_ge_real": 0.62
+          }
+        }
+      },
+      "shuffled_unigrams": {
+        "trials": 500,
+        "lag4": {
+          "real": 26,
+          "mean": 14.684,
+          "sd": 27.55479409022523,
+          "real_z": 0.41067263877737453,
+          "p_ge_real": 0.186
+        },
+        "largest_real_z": [
+          {
+            "lag": 30,
+            "z": 0.667803552292134,
+            "real": 17,
+            "model_mean": 9.496
+          },
+          {
+            "lag": 41,
+            "z": 0.5589292888200417,
+            "real": 14,
+            "model_mean": 8.556
+          },
+          {
+            "lag": 17,
+            "z": 0.512732926469451,
+            "real": 18,
+            "model_mean": 9.61
+          },
+          {
+            "lag": 13,
+            "z": 0.4750430284898956,
+            "real": 19,
+            "model_mean": 10.318
+          },
+          {
+            "lag": 4,
+            "z": 0.41067263877737453,
+            "real": 26,
+            "model_mean": 14.684
+          }
+        ],
+        "doubles": {
+          "real": 0,
+          "mean": 0.0,
+          "p_zero": 1.0
+        },
+        "real_like_filter": {
+          "definition": "doubles=0, used=83, abs(IoC*83-real)<=0.15",
+          "accepted": 142,
+          "fraction": 0.284,
+          "lag4_mean": 14.23943661971831,
+          "lag4_p_ge_real": 0.18309859154929578
+        },
+        "used_mean": 80.436,
+        "ioc_x83_mean": 1.061162423292858,
+        "aligned_structure": {
+          "aligned_equal": {
+            "real": 338,
+            "mean": 107.096,
+            "p_ge_real": 0.0
+          },
+          "shared_run_count": {
+            "real": 41,
+            "mean": 3.696,
+            "p_ge_real": 0.0
+          },
+          "shared_run_chars": {
+            "real": 266,
+            "mean": 7.572,
+            "p_ge_real": 0.0
+          },
+          "max_shared_run": {
+            "real": 24,
+            "mean": 2.112,
+            "p_ge_real": 0.0
+          }
+        }
+      },
+      "iid_26": {
+        "trials": 500,
+        "lag4": {
+          "real": 26,
+          "mean": 12.984,
+          "sd": 17.535527749883506,
+          "real_z": 0.7422645149694151,
+          "p_ge_real": 0.324
+        },
+        "largest_real_z": [
+          {
+            "lag": 30,
+            "z": 0.9166075382148151,
+            "real": 17,
+            "model_mean": 9.438
+          },
+          {
+            "lag": 41,
+            "z": 0.836557696934358,
+            "real": 14,
+            "model_mean": 8.6
+          },
+          {
+            "lag": 4,
+            "z": 0.7422645149694151,
+            "real": 26,
+            "model_mean": 12.984
+          },
+          {
+            "lag": 42,
+            "z": 0.6578976551047284,
+            "real": 12,
+            "model_mean": 8.106
+          },
+          {
+            "lag": 17,
+            "z": 0.5588894653364217,
+            "real": 18,
+            "model_mean": 11.118
+          }
+        ],
+        "doubles": {
+          "real": 0,
+          "mean": 0.0,
+          "p_zero": 1.0
+        },
+        "real_like_filter": {
+          "definition": "doubles=0, used=83, abs(IoC*83-real)<=0.15",
+          "accepted": 159,
+          "fraction": 0.318,
+          "lag4_mean": 11.213836477987421,
+          "lag4_p_ge_real": 0.27672955974842767
+        },
+        "used_mean": 80.908,
+        "ioc_x83_mean": 1.0349612183612185,
+        "aligned_structure": {
+          "aligned_equal": {
+            "real": 338,
+            "mean": 74.47,
+            "p_ge_real": 0.0
+          },
+          "shared_run_count": {
+            "real": 41,
+            "mean": 1.61,
+            "p_ge_real": 0.0
+          },
+          "shared_run_chars": {
+            "real": 266,
+            "mean": 3.254,
+            "p_ge_real": 0.0
+          },
+          "max_shared_run": {
+            "real": 24,
+            "mean": 1.618,
+            "p_ge_real": 0.0
+          }
+        }
+      }
+    },
+    "shared_base_3_swaps": {
+      "structured_english": {
+        "trials": 500,
+        "lag4": {
+          "real": 26,
+          "mean": 14.892,
+          "sd": 27.831232293629455,
+          "real_z": 0.3991199485098837,
+          "p_ge_real": 0.178
+        },
+        "largest_real_z": [
+          {
+            "lag": 41,
+            "z": 1.2590153479048674,
+            "real": 14,
+            "model_mean": 8.14
+          },
+          {
+            "lag": 30,
+            "z": 0.9800878390604681,
+            "real": 17,
+            "model_mean": 9.882
+          },
+          {
+            "lag": 42,
+            "z": 0.7970618255311402,
+            "real": 12,
+            "model_mean": 8.424
+          },
+          {
+            "lag": 17,
+            "z": 0.6430129725683055,
+            "real": 18,
+            "model_mean": 10.224
+          },
+          {
+            "lag": 28,
+            "z": 0.5279742946118862,
+            "real": 14,
+            "model_mean": 9.966
+          }
+        ],
+        "doubles": {
+          "real": 0,
+          "mean": 0.0,
+          "p_zero": 1.0
+        },
+        "real_like_filter": {
+          "definition": "doubles=0, used=83, abs(IoC*83-real)<=0.15",
+          "accepted": 280,
+          "fraction": 0.56,
+          "lag4_mean": 14.960714285714285,
+          "lag4_p_ge_real": 0.18214285714285713
+        },
+        "used_mean": 82.296,
+        "ioc_x83_mean": 1.0575986234681887,
+        "aligned_structure": {
+          "aligned_equal": {
+            "real": 338,
+            "mean": 313.23,
+            "p_ge_real": 0.066
+          },
+          "shared_run_count": {
+            "real": 41,
+            "mean": 48.87,
+            "p_ge_real": 0.94
+          },
+          "shared_run_chars": {
+            "real": 266,
+            "mean": 230.804,
+            "p_ge_real": 0.0
+          },
+          "max_shared_run": {
+            "real": 24,
+            "mean": 19.662,
+            "p_ge_real": 0.254
+          }
+        }
+      },
+      "shuffled_unigrams": {
+        "trials": 500,
+        "lag4": {
+          "real": 26,
+          "mean": 13.688,
+          "sd": 26.037098859782077,
+          "real_z": 0.47286374208985305,
+          "p_ge_real": 0.156
+        },
+        "largest_real_z": [
+          {
+            "lag": 41,
+            "z": 1.253449569698617,
+            "real": 14,
+            "model_mean": 8.238
+          },
+          {
+            "lag": 30,
+            "z": 1.0562988308096615,
+            "real": 17,
+            "model_mean": 9.656
+          },
+          {
+            "lag": 42,
+            "z": 1.0311931811595962,
+            "real": 12,
+            "model_mean": 7.922
+          },
+          {
+            "lag": 31,
+            "z": 0.7928095769553769,
+            "real": 14,
+            "model_mean": 8.944
+          },
+          {
+            "lag": 17,
+            "z": 0.6641425128425705,
+            "real": 18,
+            "model_mean": 9.704
+          }
+        ],
+        "doubles": {
+          "real": 0,
+          "mean": 0.0,
+          "p_zero": 1.0
+        },
+        "real_like_filter": {
+          "definition": "doubles=0, used=83, abs(IoC*83-real)<=0.15",
+          "accepted": 296,
+          "fraction": 0.592,
+          "lag4_mean": 14.212837837837839,
+          "lag4_p_ge_real": 0.16554054054054054
+        },
+        "used_mean": 82.324,
+        "ioc_x83_mean": 1.02000657303266,
+        "aligned_structure": {
+          "aligned_equal": {
+            "real": 338,
+            "mean": 74.146,
+            "p_ge_real": 0.0
+          },
+          "shared_run_count": {
+            "real": 41,
+            "mean": 1.882,
+            "p_ge_real": 0.0
+          },
+          "shared_run_chars": {
+            "real": 266,
+            "mean": 3.84,
+            "p_ge_real": 0.0
+          },
+          "max_shared_run": {
+            "real": 24,
+            "mean": 1.764,
+            "p_ge_real": 0.0
+          }
+        }
+      },
+      "iid_26": {
+        "trials": 500,
+        "lag4": {
+          "real": 26,
+          "mean": 12.424,
+          "sd": 16.3536879700097,
+          "real_z": 0.8301491397473414,
+          "p_ge_real": 0.298
+        },
+        "largest_real_z": [
+          {
+            "lag": 41,
+            "z": 1.6552482731599292,
+            "real": 14,
+            "model_mean": 8.05
+          },
+          {
+            "lag": 30,
+            "z": 1.5251267729909292,
+            "real": 17,
+            "model_mean": 9.484
+          },
+          {
+            "lag": 42,
+            "z": 1.122047539889677,
+            "real": 12,
+            "model_mean": 8.12
+          },
+          {
+            "lag": 31,
+            "z": 0.9274377512471509,
+            "real": 14,
+            "model_mean": 9.58
+          },
+          {
+            "lag": 17,
+            "z": 0.8936963530725804,
+            "real": 18,
+            "model_mean": 10.426
+          }
+        ],
+        "doubles": {
+          "real": 0,
+          "mean": 0.0,
+          "p_zero": 1.0
+        },
+        "real_like_filter": {
+          "definition": "doubles=0, used=83, abs(IoC*83-real)<=0.15",
+          "accepted": 323,
+          "fraction": 0.646,
+          "lag4_mean": 11.959752321981425,
+          "lag4_p_ge_real": 0.2848297213622291
+        },
+        "used_mean": 82.452,
+        "ioc_x83_mean": 1.0107357394661742,
+        "aligned_structure": {
+          "aligned_equal": {
+            "real": 338,
+            "mean": 59.298,
+            "p_ge_real": 0.0
+          },
+          "shared_run_count": {
+            "real": 41,
+            "mean": 1.062,
+            "p_ge_real": 0.0
+          },
+          "shared_run_chars": {
+            "real": 266,
+            "mean": 2.14,
+            "p_ge_real": 0.0
+          },
+          "max_shared_run": {
+            "real": 24,
+            "mean": 1.318,
+            "p_ge_real": 0.0
+          }
+        }
+      }
+    },
+    "shared_base_5_swaps": {
+      "structured_english": {
+        "trials": 500,
+        "lag4": {
+          "real": 26,
+          "mean": 11.608,
+          "sd": 22.021904198525995,
+          "real_z": 0.6535311329237055,
+          "p_ge_real": 0.134
+        },
+        "largest_real_z": [
+          {
+            "lag": 41,
+            "z": 1.77791437660894,
+            "real": 14,
+            "model_mean": 8.086
+          },
+          {
+            "lag": 30,
+            "z": 1.7587414120677964,
+            "real": 17,
+            "model_mean": 9.372
+          },
+          {
+            "lag": 31,
+            "z": 1.2464244864918892,
+            "real": 14,
+            "model_mean": 8.986
+          },
+          {
+            "lag": 42,
+            "z": 1.2461868705040458,
+            "real": 12,
+            "model_mean": 8.066
+          },
+          {
+            "lag": 28,
+            "z": 0.8181584276056673,
+            "real": 14,
+            "model_mean": 9.828
+          }
+        ],
+        "doubles": {
+          "real": 0,
+          "mean": 0.0,
+          "p_zero": 1.0
+        },
+        "real_like_filter": {
+          "definition": "doubles=0, used=83, abs(IoC*83-real)<=0.15",
+          "accepted": 388,
+          "fraction": 0.776,
+          "lag4_mean": 11.853092783505154,
+          "lag4_p_ge_real": 0.13917525773195877
+        },
+        "used_mean": 82.716,
+        "ioc_x83_mean": 1.0431130621304534,
+        "aligned_structure": {
+          "aligned_equal": {
+            "real": 338,
+            "mean": 283.326,
+            "p_ge_real": 0.0
+          },
+          "shared_run_count": {
+            "real": 41,
+            "mean": 48.448,
+            "p_ge_real": 0.882
+          },
+          "shared_run_chars": {
+            "real": 266,
+            "mean": 209.782,
+            "p_ge_real": 0.0
+          },
+          "max_shared_run": {
+            "real": 24,
+            "mean": 17.116,
+            "p_ge_real": 0.094
+          }
+        }
+      },
+      "shuffled_unigrams": {
+        "trials": 500,
+        "lag4": {
+          "real": 26,
+          "mean": 12.884,
+          "sd": 23.03770856730472,
+          "real_z": 0.5693274555358478,
+          "p_ge_real": 0.154
+        },
+        "largest_real_z": [
+          {
+            "lag": 41,
+            "z": 1.9308889458431306,
+            "real": 14,
+            "model_mean": 8.066
+          },
+          {
+            "lag": 30,
+            "z": 1.4365980504300562,
+            "real": 17,
+            "model_mean": 9.622
+          },
+          {
+            "lag": 31,
+            "z": 1.324330510237183,
+            "real": 14,
+            "model_mean": 8.79
+          },
+          {
+            "lag": 42,
+            "z": 1.2446717926540452,
+            "real": 12,
+            "model_mean": 8.062
+          },
+          {
+            "lag": 28,
+            "z": 0.8619829255564985,
+            "real": 14,
+            "model_mean": 9.642
+          }
+        ],
+        "doubles": {
+          "real": 0,
+          "mean": 0.0,
+          "p_zero": 1.0
+        },
+        "real_like_filter": {
+          "definition": "doubles=0, used=83, abs(IoC*83-real)<=0.15",
+          "accepted": 372,
+          "fraction": 0.744,
+          "lag4_mean": 11.352150537634408,
+          "lag4_p_ge_real": 0.12903225806451613
+        },
+        "used_mean": 82.68,
+        "ioc_x83_mean": 1.0085367727976424,
+        "aligned_structure": {
+          "aligned_equal": {
+            "real": 338,
+            "mean": 64.586,
+            "p_ge_real": 0.0
+          },
+          "shared_run_count": {
+            "real": 41,
+            "mean": 1.478,
+            "p_ge_real": 0.0
+          },
+          "shared_run_chars": {
+            "real": 266,
+            "mean": 2.994,
+            "p_ge_real": 0.0
+          },
+          "max_shared_run": {
+            "real": 24,
+            "mean": 1.598,
+            "p_ge_real": 0.0
+          }
+        }
+      },
+      "iid_26": {
+        "trials": 500,
+        "lag4": {
+          "real": 26,
+          "mean": 11.544,
+          "sd": 15.100998122262556,
+          "real_z": 0.95728771588206,
+          "p_ge_real": 0.268
+        },
+        "largest_real_z": [
+          {
+            "lag": 30,
+            "z": 2.2509109785310706,
+            "real": 17,
+            "model_mean": 9.136
+          },
+          {
+            "lag": 41,
+            "z": 1.961998665110205,
+            "real": 14,
+            "model_mean": 8.014
+          },
+          {
+            "lag": 31,
+            "z": 1.5301151830402615,
+            "real": 14,
+            "model_mean": 8.888
+          },
+          {
+            "lag": 42,
+            "z": 1.4307402706550318,
+            "real": 12,
+            "model_mean": 7.842
+          },
+          {
+            "lag": 28,
+            "z": 1.2447177367362976,
+            "real": 14,
+            "model_mean": 9.448
+          }
+        ],
+        "doubles": {
+          "real": 0,
+          "mean": 0.0,
+          "p_zero": 1.0
+        },
+        "real_like_filter": {
+          "definition": "doubles=0, used=83, abs(IoC*83-real)<=0.15",
+          "accepted": 412,
+          "fraction": 0.824,
+          "lag4_mean": 11.694174757281553,
+          "lag4_p_ge_real": 0.27184466019417475
+        },
+        "used_mean": 82.782,
+        "ioc_x83_mean": 1.0042992259340084,
+        "aligned_structure": {
+          "aligned_equal": {
+            "real": 338,
+            "mean": 54.718,
+            "p_ge_real": 0.0
+          },
+          "shared_run_count": {
+            "real": 41,
+            "mean": 0.842,
+            "p_ge_real": 0.0
+          },
+          "shared_run_chars": {
+            "real": 266,
+            "mean": 1.702,
+            "p_ge_real": 0.0
+          },
+          "max_shared_run": {
+            "real": 24,
+            "mean": 1.178,
+            "p_ge_real": 0.0
+          }
+        }
+      }
+    }
+  }
+}

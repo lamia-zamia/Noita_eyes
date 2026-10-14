@@ -1,0 +1,170 @@
+[
+  {
+    "name": "Mountain Text",
+    "aliases": [
+      "Secret Message 9"
+    ],
+    "x": 783,
+    "y": -430,
+    "maps": [
+      "regular-main-branch"
+    ],
+    "url": "https://noitamap.com/?map=regular&x=783&y=-430&zoom=812",
+    "icon": "assets/icons/secrets/secret-message.png",
+    "wiki": "https://noita.wiki.gg/wiki/Game_Lore#Secret_Messages"
+  },
+  {
+    "name": "Holy Mountain 1",
+    "aliases": [
+      "Secret Message 7"
+    ],
+    "x": 1883,
+    "y": 1336,
+    "maps": [
+      "regular-main-branch"
+    ],
+    "url": "https://noitamap.com/?map=regular&x=1883&y=1336&zoom=812",
+    "icon": "assets/icons/secrets/secret-message.png",
+    "wiki": "https://noita.wiki.gg/wiki/Game_Lore#Secret_Messages"
+  },
+  {
+    "name": "Fungal Caverns 1",
+    "aliases": [
+      "Secret Message 6"
+    ],
+    "x": 3502,
+    "y": 2663,
+    "maps": [
+      "regular-main-branch"
+    ],
+    "url": "https://noitamap.com/?map=regular&x=3502&y=2663&zoom=812",
+    "icon": "assets/icons/secrets/secret-message.png",
+    "wiki": "https://noita.wiki.gg/wiki/Game_Lore#Secret_Messages"
+  },
+  {
+    "name": "Under The Wand Cave",
+    "aliases": [
+      "Secret Message 10"
+    ],
+    "x": -4326,
+    "y": 4501,
+    "maps": [
+      "regular-main-branch"
+    ],
+    "url": "https://noitamap.com/?map=regular&x=-4326&y=4501&zoom=812",
+    "icon": "assets/icons/secrets/secret-message.png",
+    "wiki": "https://noita.wiki.gg/wiki/Game_Lore#Secret_Messages"
+  },
+  {
+    "name": "Jungle Right",
+    "aliases": [
+      "Secret Message 8"
+    ],
+    "x": 2929,
+    "y": 6628,
+    "maps": [
+      "regular-main-branch"
+    ],
+    "url": "https://noitamap.com/?map=regular&x=2929&y=6628&zoom=812",
+    "icon": "assets/icons/secrets/secret-message.png",
+    "wiki": "https://noita.wiki.gg/wiki/Game_Lore#Secret_Messages"
+  },
+  {
+    "name": "Vault Inside",
+    "aliases": [
+      "Secret Message 11"
+    ],
+    "x": -1998,
+    "y": 8464,
+    "maps": [
+      "regular-main-branch"
+    ],
+    "url": "https://noitamap.com/?map=regular&x=-1998&y=8464&zoom=812",
+    "icon": "assets/icons/secrets/secret-message.png",
+    "wiki": "https://noita.wiki.gg/wiki/Game_Lore#Secret_Messages"
+  },
+  {
+    "name": "Crypt Left",
+    "aliases": [
+      "Secret Message 12"
+    ],
+    "x": -3967,
+    "y": 10551,
+    "maps": [
+      "regular-main-branch"
+    ],
+    "url": "https://noitamap.com/?map=regular&x=-3967&y=10551&zoom=812",
+    "icon": "assets/icons/secrets/secret-message.png",
+    "wiki": "https://noita.wiki.gg/wiki/Game_Lore#Secret_Messages"
+  },
+  {
+    "name": "Boss Arena",
+    "aliases": [
+      "Secret Message 1"
+    ],
+    "x": 3588,
+    "y": 12703,
+    "maps": [
+      "regular-main-branch"
+    ],
+    "url": "https://noitamap.com/?map=regular&x=3588&y=12703&zoom=812",
+    "icon": "assets/icons/secrets/secret-message.png",
+    "wiki": "https://noita.wiki.gg/wiki/Game_Lore#Secret_Messages"
+  },
+  {
+    "name": "Boss Arena Under",
+    "aliases": [
+      "Secret Message 2"
+    ],
+    "x": 3089,
+    "y": 13720,
+    "maps": [
+      "regular-main-branch"
+    ],
+    "url": "https://noitamap.com/?map=regular&x=3089&y=13720&zoom=812",
+    "icon": "assets/icons/secrets/secret-message.png",
+    "wiki": "https://noita.wiki.gg/wiki/Game_Lore#Secret_Messages"
+  },
+  {
+    "name": "Boss Arena Under Right",
+    "aliases": [
+      "Secret Message 3"
+    ],
+    "x": 4328,
+    "y": 15097,
+    "maps": [
+      "regular-main-branch"
+    ],
+    "url": "https://noitamap.com/?map=regular&x=4328&y=15097&zoom=812",
+    "icon": "assets/icons/secrets/secret-message.png",
+    "wiki": "https://noita.wiki.gg/wiki/Game_Lore#Secret_Messages"
+  },
+  {
+    "name": "Completely Random",
+    "aliases": [
+      "Secret Message 4"
+    ],
+    "x": -5300,
+    "y": 21898,
+    "maps": [
+      "regular-main-branch"
+    ],
+    "url": "https://noitamap.com/?map=regular&x=-5300&y=21898&zoom=812",
+    "icon": "assets/icons/secrets/secret-message.png",
+    "wiki": "https://noita.wiki.gg/wiki/Game_Lore#Secret_Messages"
+  },
+  {
+    "name": "Completely Random 2",
+    "aliases": [
+      "Secret Message 5"
+    ],
+    "x": 4376,
+    "y": 26975,
+    "maps": [
+      "regular-main-branch"
+    ],
+    "url": "https://noitamap.com/?map=regular&x=4376&y=26975&zoom=812",
+    "icon": "assets/icons/secrets/secret-message.png",
+    "wiki": "https://noita.wiki.gg/wiki/Game_Lore#Secret_Messages"
+  }
+]

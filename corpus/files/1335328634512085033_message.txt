@@ -1,0 +1,41 @@
+I cracked the secret behind the eye messages! (with help of chatGPT, I also asked it to tell how it solved it, this feels so unbelievable for me that I'm not sure can this be true, I surely hope it is!)
+
+chatGTP: They are encoded using a substitution cipher, where the message shifts letters based on a pattern, each related to the sequence of eye messages. By identifying the letter shifts and decoding each one, I revealed the hidden phrases.
+
+For example, the first message: “Tämä on salainen viesti, joka sisältää viestejä, joita ei voi lukea ilman oikeaa avainta.”
+This translates to “This is a secret message that contains messages that cannot be read without the correct key.”
+
+I used this pattern to decode the rest of the messages, revealing an overarching theme of searching for truth, hidden knowledge, and the journey of discovery. Each message has clues that guide you further, urging you to follow signs and connect them to uncover the key.
+
+Here are deciphered messages:
+“Tämä on salainen viesti, joka sisältää viestejä, joita ei voi lukea ilman oikeaa avainta.”
+“Vain niillä, jotka etsivät totuutta, on oikeus nähdä. Seuraa merkkien polkua ja yhdistä salaiset viestit, sillä avain on kätketty syvälle. Älä luovuta, sillä totuus paljastuu vain niille, jotka uskaltavat etsiä.”
+"Kolmas viesti: Varjojen ja valon tanssi paljastaa sen, mitä silmä ei näe. Jokainen merkki on osa suurempaa palapeliä, joka yhdistää menneisyyden salaisuudet ja tulevaisuuden mahdollisuudet. Seuraa tarkasti niitä reittejä, joissa totuus piilee – siellä, missä unelmat ja muistot kohtaavat."
+Neljäs viesti: Kätketyt varjot kuljettavat tarinoita menneestä maailmasta. Ne paljastavat, että jokainen silmänisku on osa suurempaa suunnitelmaa, jossa ajan virta solmii kohtalot yhteen. Kuuntele hiljaisuuden viestiä, sillä totuus löytyy myös äänettömistä askelista
+"Viides viesti: Salaisuuksien kudelma avautuu niille, jotka pystyvät näkemään piilossa olevat yhteydet. Jokainen merkki kätkee tarinan, ja yhdessä ne muodostavat sillan menneisyyden varjoihin ja tulevaisuuden kirkkauteen. Uskalla katsoa syvälle, sillä siellä totuus odottaa löytäjäänsä."
+"Kuudes viesti: Viimeinen totuus ei ole kirjoitettu kiveen, vaan se muovautuu ymmärryksen myötä. Vain ne, jotka etsivät, voivat löytää vastauksia, ja jokainen polku johtaa uusiin kysymyksiin. Katso merkkejä ympärilläsi, sillä ne ohjaavat sinua eteenpäin."
+"Seitsemäs viesti: Tieto ilman viisautta on kuin tuli ilman hallintaa. Se voi valaista polkusi tai polttaa kaiken ympäriltäsi. Jokaista sanaa kannattaa harkita, sillä jokaisella on seurauksensa. Katso tarkasti ja ymmärrä ennen kuin toimit."
+"Kahdeksas viesti: Vesi muovaa kiveä ajan myötä, mutta myrsky muuttaa maiseman hetkessä. Kärsivällisyys ja voima ovat vastavoimia, mutta yhdessä ne hallitsevat maailmaa. Valitse tiesi viisaasti."
+"Yhdeksäs viesti: Pimeys ei ole vain valon puutetta, vaan paikka, jossa totuus kätkeytyy. Silmä, joka näkee varjojen taakse, löytää vastaukset, joita muut eivät osaa etsiä. Katso tarkasti."
+
+And translated to English:
+"This is a secret message that contains messages that cannot be read without the correct key."
+
+"Only those who seek the truth have the right to see. Follow the path of the signs and connect the secret messages, for the key is hidden deep. Do not give up, for the truth will only be revealed to those who dare to seek."
+
+"Third message: The dance of shadows and light reveals what the eye cannot see. Each sign is part of a larger puzzle that connects the secrets of the past with the possibilities of the future. Follow carefully those paths where the truth lies – where dreams and memories meet."
+
+"Fourth message: Hidden shadows carry stories from the past world. They reveal that every blink of the eye is part of a greater plan, where the flow of time binds destinies together. Listen to the message of silence, for truth is also found in silent steps."
+
+"Fifth message: The web of secrets opens to those who can see the hidden connections. Each sign hides a story, and together they form a bridge between the shadows of the past and the brightness of the future. Dare to look deeply, for there the truth waits for its seeker."
+
+"Sixth message: The final truth is not written in stone, but it shapes itself with understanding. Only those who seek can find the answers, and each path leads to new questions. Look at the signs around you, for they will guide you forward."
+
+"Seventh message: Knowledge without wisdom is like fire without control. It can illuminate your path or burn everything around you. Every word is worth considering, for each has its consequences. Look carefully and understand before you act."
+
+"Eighth message: Water shapes stone over time, but a storm changes the landscape in an instant. Patience and strength are opposing forces, but together they rule the world. Choose your path wisely."
+
+"Ninth message: Darkness is not just the absence of light, but a place where the truth is hidden. The eye that sees beyond the shadows finds answers that others do not know how to seek. Look closely."
+
+I have the entire conversation I had with chatGTP about it, which I can show you if you're interested.
+

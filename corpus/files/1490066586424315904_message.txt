@@ -1,0 +1,317 @@
+#include <metal_stdlib>
+using namespace metal;
+
+// ─── Structures ────────────────────────────────────────────────────
+struct WandParams {
+    uint start_seed;
+    uint seed_count;
+    uint pad1;
+    uint pad2;
+};
+
+// Top hits: pack capacity (8 bits) + seed (24 bits) into uint32
+// and store x,y,config in a parallel buffer
+struct WandResult {
+    uint capacity;
+    uint seed;
+    float x;
+    int y;
+    uint config;  // 0=L1, 1=L2, 2=L3, 3=L6, 4=L10
+    uint rare;    // 0 or 1
+    uint pad1;
+    uint pad2;
+};
+
+// ─── Double-precision emulation (from gpu_sampo.metal) ─────────────
+static ulong d_from_int(int v) {
+    if (v == 0) return 0UL;
+    ulong sign = 0UL; ulong abs_v;
+    if (v < 0) { sign = 1UL << 63; abs_v = (ulong)(uint)(-v); } else { abs_v = (ulong)(uint)v; }
+    int shift = 0; ulong tmp = abs_v;
+    while (tmp > 1UL) { tmp >>= 1; shift++; }
+    ulong exp = (ulong)(shift + 1023);
+    ulong mant = (shift >= 52) ? ((abs_v >> (shift - 52)) & 0xFFFFFFFFFFFFFUL) : ((abs_v << (52 - shift)) & 0xFFFFFFFFFFFFFUL);
+    return sign | (exp << 52) | mant;
+}
+static ulong d_from_uint(uint v) {
+    if (v == 0) return 0UL;
+    ulong abs_v = (ulong)v; int shift = 0; ulong tmp = abs_v;
+    while (tmp > 1UL) { tmp >>= 1; shift++; }
+    ulong exp = (ulong)(shift + 1023);
+    ulong mant = (shift >= 52) ? ((abs_v >> (shift - 52)) & 0xFFFFFFFFFFFFFUL) : ((abs_v << (52 - shift)) & 0xFFFFFFFFFFFFFUL);
+    return (exp << 52) | mant;
+}
+static ulong d_mul(ulong a, ulong b) {
+    ulong sign = ((a >> 63) ^ (b >> 63)) << 63;
+    int ea = (int)((a >> 52) & 0x7FFUL), eb = (int)((b >> 52) & 0x7FFUL);
+    if (ea == 0 || eb == 0) return sign;
+    ulong ma = (a & 0xFFFFFFFFFFFFFUL) | 0x10000000000000UL, mb = (b & 0xFFFFFFFFFFFFFUL) | 0x10000000000000UL;
+    ulong ah = ma >> 26, al = ma & 0x3FFFFFFUL, bh = mb >> 26, bl = mb & 0x3FFFFFFUL;
+    ulong hh = ah*bh, hl = ah*bl, lh = al*bh, ll = al*bl;
+    ulong mid = hl+lh, res = hh+(mid>>26), low = ((mid&0x3FFFFFFUL)<<26)+ll;
+    res += (low>>52); ulong rb = low & 0xFFFFFFFFFFFFFUL;
+    int er = ea+eb-1023;
+    while (res >= (1UL<<53)) { rb = ((res&1UL)<<51)|(rb>>1); res >>= 1; er++; }
+    if (rb > (1UL<<51)) res++; else if (rb == (1UL<<51)) res += (res&1);
+    if (res >= (1UL<<53)) { res >>= 1; er++; }
+    if (er >= 2047) return sign | 0x7FF0000000000000UL;
+    if (er <= 0) return sign;
+    return sign | ((ulong)er << 52) | (res & 0xFFFFFFFFFFFFFUL);
+}
+
+static ulong d_from_float(float f) {
+    if (f == 0.0f) return 0;
+    uint ui = as_type<uint>(f);
+    ulong sign = (ulong)(ui >> 31) << 63;
+    int exp = ((ui >> 23) & 0xFF) - 127;
+    ulong mantissa = (ulong)(ui & 0x7FFFFF) << 29;
+    return sign | ((ulong)(exp + 1023) << 52) | mantissa;
+}
+
+static ulong d_add(ulong a, ulong b) {
+    int ea = (int)((a>>52)&0x7FFUL), eb = (int)((b>>52)&0x7FFUL);
+    if (ea==0) return b; if (eb==0) return a;
+    long ma = (long)((a&0xFFFFFFFFFFFFFUL)|0x10000000000000UL)<<3;
+    long mb = (long)((b&0xFFFFFFFFFFFFFUL)|0x10000000000000UL)<<3;
+    if (a>>63) ma=-ma; if (b>>63) mb=-mb;
+    int er = max(ea,eb);
+    if (ea<er){int s=er-ea; if(s<56){long l=ma&((1L<<s)-1);ma>>=s;if(l)ma|=1;}else ma=ma?1:0;}
+    if (eb<er){int s=er-eb; if(s<56){long l=mb&((1L<<s)-1);mb>>=s;if(l)mb|=1;}else mb=mb?1:0;}
+    long mr=ma+mb; if(mr==0) return 0UL;
+    ulong sr=0,umr; if(mr<0){sr=1UL<<63;umr=(ulong)(-mr);}else umr=(ulong)mr;
+    while(umr>=(1UL<<56)){umr=(umr>>1)|(umr&1);er++;}
+    while(umr>0&&umr<(1UL<<55)){umr<<=1;er--;}
+    ulong g=umr&7;umr>>=3;
+    if(g>4)umr++;else if(g==4)umr+=(umr&1);
+    if(umr>=(1UL<<53)){umr>>=1;er++;}
+    if(er>=2047) return sr|0x7FF0000000000000UL;
+    if(er<=0) return 0UL;
+    return sr|((ulong)er<<52)|(umr&0xFFFFFFFFFFFFFUL);
+}
+
+// ─── SetRandomSeed helpers ─────────────────────────────────────────
+static uint srs_helper(ulong e) {
+    if (((e>>0x20)&0x7FFFFFFF)>=0x7FF00000) return 0;
+    int exp=(int)((e>>52)&0x7FF)-1023; if(exp>=63) return 0;
+    ulong ab=e&0x7FFFFFFFFFFFFFFF, sb=e>>63, i=0;
+    if (ab!=0&&((ab>>52)&0x7FF)!=0) {
+        ulong f=(ab&0xFFFFFFFFFFFFF)|0x0010000000000000;
+        ulong g2=0x433-(ab>>0x34), h=(g2<64)?(f>>g2):0;
+        uint j=(uint)(-(int)(0x433<(((uint)(ab>>0x20))>>0x14)));
+        ulong im=((ulong)j<<0x20)|j;
+        ulong sv=((ab>>0x34)-0x433)&0x3F;
+        ulong ls=(sv<64)?(f<<sv):0;
+        i=(~im&h)|(ls&im);
+        if(sb) i=-i;
+    }
+    return (uint)(i&0xFFFFFFFF);
+}
+static uint srs_helper2(uint a, uint b, uint ws) {
+    uint v2=((a-b)-ws)^(ws>>0xD), v1=((b-v2)-ws)^(v2<<8), v3=((ws-v2)-v1)^(v1>>0xD);
+    v2=((v2-v1)-v3)^(v3>>0xC); v1=((v1-v2)-v3)^(v2<<0x10); v3=((v3-v2)-v1)^(v1>>5);
+    v2=((v2-v1)-v3)^(v3>>3); v1=((v1-v2)-v3)^(v2<<10);
+    return ((v3-v2)-v1)^(v1>>0xF);
+}
+constant uint diddle[17]={0,4,6,25,12,39,52,9,21,64,78,92,104,118,18,32,44};
+constant ulong D_134M=0x419FFFFFFC000000UL;
+constant ulong D_3483=0x40AB36A7EF9DB22DUL;
+
+// ─── Park-Miller LCG ───────────────────────────────────────────────
+static int pm_next(int state) {
+    ulong prod = (ulong)((uint)state) * 16807UL;
+    int v = (int)((prod & 0x7FFFFFFFUL) + (prod >> 31));
+    return (v >= 0x7FFFFFFF) ? (v - 0x7FFFFFFF) : v;
+}
+static int pm_random(thread int &state, int a, int b) {
+    state = pm_next(state);
+    // a + floor((b+1-a) * state / M)
+    int range = b + 1 - a;
+    ulong scaled = (ulong)((uint)state) * (ulong)((uint)range);
+    return a + (int)(scaled / 2147483647UL);
+}
+static float pm_nextf(thread int &state) {
+    state = pm_next(state);
+    return (float)state / 2147483647.0f;
+}
+
+// ─── Probability table selection (1 PRNG call) ────────────────────
+// Returns the sharpness of the selected entry (we don't care about the value)
+// Just need to consume 1 Next() call for state tracking
+static void gun_probs_consume(thread int &state) {
+    pm_nextf(state);  // consume 1 PRNG call
+}
+static void rand_dist_consume(thread int &state) {
+    pm_nextf(state);  // RandomDistribution: 1 PRNG call
+}
+
+// ─── Full wand generation chain ────────────────────────────────────
+// Returns (bypassed, approx_capacity, is_rare)
+static void get_gun_data(thread int &state, int cost, int level, bool force_unshuffle,
+                         thread bool &bypassed, thread int &capacity, thread bool &is_rare)
+{
+    // Level 1 cost bonus
+    if (level == 1) {
+        if (pm_random(state, 0, 100) < 50) cost += 5;
+    }
+    cost += pm_random(state, -3, 3);
+    int orig_cost = cost;
+
+    // Mana (consume 2 calls)
+    pm_random(state, -5, 5 * level);
+    pm_random(state, -5, 5);
+
+    // Slow mana gate
+    int p = pm_random(state, 0, 100);
+    if (p < 20) { pm_random(state, -5, 5*level); pm_random(state, -5, 5); }
+
+    // Fast mana gate
+    p = pm_random(state, 0, 100);
+    if (p < 15) { pm_random(state, -5, 5*level); pm_random(state, -5, 5); }
+
+    // Force unshuffle
+    int fu = 0;
+    p = pm_random(state, 0, 100);
+    if (p < 15 + level * 6) fu = 1;
+    if (force_unshuffle) fu = 1;
+
+    // Rare check
+    is_rare = false;
+    p = pm_random(state, 0, 100);
+    if (p < 5) { is_rare = true; cost += 65; }
+
+    // shuffleTable(4): 3 Random calls
+    // We don't need the actual shuffle order for capacity estimation
+    pm_random(state, 0, 3);
+    pm_random(state, 0, 2);
+    pm_random(state, 0, 1);
+
+    // shuffleTable(2): 1 Random call (if not force_unshuffle)
+    if (fu != 1) pm_random(state, 0, 1);
+
+    // 4x apply_random_variable for variables_01
+    // Each: get_gun_probs (1 call) + RandomDistribution (1 call) = 2
+    for (int i = 0; i < 4; i++) {
+        gun_probs_consume(state);
+        rand_dist_consume(state);
+    }
+
+    // deck_capacity: get_gun_probs + RandomDistribution
+    gun_probs_consume(state);
+    rand_dist_consume(state);
+    int deck_cap = 5;  // approximate base
+
+    // shuffle_deck_when_empty: no gun_probs (returns nil) + Random(0,1)
+    int shuffle_val = pm_random(state, 0, 1);
+    bool is_shuffle = true;  // default
+    if (fu == 1 || shuffle_val == 1) {
+        // Might unshuffle — cost deduction, but we're approximating
+        if (fu == 1 && cost >= 15 + deck_cap * 5) {
+            is_shuffle = false;
+            cost -= (15 + deck_cap * 5);
+        }
+    }
+
+    // actions_per_round: get_gun_probs + RandomDistribution
+    gun_probs_consume(state);
+    rand_dist_consume(state);
+
+    // Line 699: dump remaining cost into deck_capacity
+    if (cost > 5 && pm_random(state, 0, 1000) < 995) {
+        if (is_shuffle) {
+            deck_cap += cost / 5;
+        } else {
+            deck_cap += cost / 10;
+        }
+    }
+
+    // LINE 730: THE BYPASS CHECK
+    int roll = pm_random(state, 0, 10000);
+    bypassed = (roll == 10000);
+
+    capacity = deck_cap;
+}
+
+// ─── Test positions ────────────────────────────────────────────────
+constant int NUM_POSITIONS = 1;
+constant float TEST_X[1] = { 434.0f + 509.7f };  // Placeholder for exact X
+constant float TEST_Y[1] = { 1024.0f + 347.0f + 683.1f }; // Placeholder for exact Y
+constant int NUM_CONFIGS = 1;
+constant int CONFIGS[1][2] = { {60, 3} }; // Level 3
+
+// ─── Main kernel ───────────────────────────────────────────────────
+kernel void wand_full_scan(
+    device const WandParams &params [[buffer(0)]],
+    device WandResult *top_hits [[buffer(1)]],
+    device atomic_uint *hit_count [[buffer(2)]],
+    device atomic_uint *global_max_cap [[buffer(3)]],
+    device const uint *table_e [[buffer(4)]],
+    uint tid [[thread_position_in_grid]]
+) {
+    if (tid >= params.seed_count) return;
+    uint ws = params.start_seed + tid;
+    uint a = ws ^ 0x93262e6f;
+    int x_off = (int)(a & 0xFFF);
+    int y_off = (int)((a >> 0xC) & 0xFFF);
+    uint ws_extra = ws & 3u;
+
+    for (int ci = 0; ci < NUM_CONFIGS; ci++) { 
+        int cost = CONFIGS[ci][0];
+        int level = CONFIGS[ci][1];
+
+        for (int yi = 0; yi < 1; yi++) {
+            float py = TEST_Y[yi];
+            ulong y_ = d_from_float(py + (float)y_off);
+            long abs_y = abs((long)(py + (float)y_off));
+            ulong t1 = 0; ulong r_fb = 0; bool fb = false;
+            if (abs_y >= 102400) { r_fb = d_mul(y_, D_134M); fb = true; }
+            else { t1 = d_mul(y_, D_3483); }
+
+            for (int xi = 0; xi < NUM_POSITIONS; xi++) {
+                float px = TEST_X[xi];
+                int X_idx = ((int)px + x_off) + 500;
+
+                // ── SetRandomSeed ──
+                ulong r;
+                if (fb || abs((int)px + x_off) <= 1) { r = fb ? r_fb : d_mul(y_, D_134M); }
+                else { uint e = table_e[X_idx]; r = d_mul(y_, d_add(t1, d_from_uint(e))); }
+                uint f = srs_helper(r);
+                uint e_val = table_e[X_idx];
+                uint g = srs_helper2(e_val, f, ws);
+
+                // Diddle correction
+                uint t = g + (uint)(g < 2147483648u) + (uint)(g == 0u);
+                t -= g / 252645135u;
+                uint gd = g / 252645135u;
+                if (gd < 17u && (g % 252645135u) < diddle[gd]) {
+                    if (g < (0xC3C3C3C3u + 4u) || g >= (0xC3C3C3C3u + 62u)) t++;
+                }
+                t = (t + (uint)(g > 0x80000000u)) >> 1;
+                int state = (int)t + (g == 0xFFFFFFFFu ? 1 : 0);
+
+                // SRS internal Next() calls: 1 + (ws & 3)
+                for (uint s = 0; s <= ws_extra; s++) state = pm_next(state);
+
+                // ── Run full chain ──
+                bool bypassed, is_rare;
+                int capacity;
+                get_gun_data(state, cost, level, false, bypassed, capacity, is_rare);
+
+                if (bypassed && capacity > 10) {
+                    // Update global max
+                    atomic_fetch_max_explicit(global_max_cap, (uint)capacity, memory_order_relaxed);
+
+                    // Store hit if buffer has room
+                    uint idx = atomic_fetch_add_explicit(hit_count, 1, memory_order_relaxed);
+                    if (idx < 1000000) {
+                        top_hits[idx].capacity = (uint)capacity;
+                        top_hits[idx].seed = ws;
+                        top_hits[idx].x = px;
+                        top_hits[idx].y = py;
+                        top_hits[idx].config = (uint)ci;
+                        top_hits[idx].rare = is_rare ? 1u : 0u;
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,103 @@
+## EAST SIDE
+
+### M0 east-1
+```
+⟨o⟩ · Ahtio · ⟨iäi⟩ · osaa · lund · ⟨pm⟩ · pani · kanši · Ainon · iti · [?] · päivän · itki · toisen · ⟨ono⟩ · [?] · ⟨äotnis⟩ · ättäri · mui · ⟨is⟩ · kokoni · ⟨tu⟩ · sonin · sivu · ⟨hiotros⟩
+```
+**Gloss:** *O Ahti! ⟨ ⟩ knows ⟨ ⟩ pmp put people Aino's cried [?] day cried second ⟨ ⟩ [?] ⟨ ⟩ ättäri others ⟨ ⟩ whole.1sg ⟨ ⟩ sons side ⟨ ⟩*  
+**Kalevala phrase:** `Ainon iti päivän itki toisen` = "Aino's [she] cried the day, cried the second" (Runo III)
+
+### M2 east-2
+```
+⟨o⟩ · Ahtio · ⟨iäi⟩ · osaa · lund · ⟨pm⟩ · pani · ⟨ktpen⟩ · oAtus · [?] · ⟨ast⟩ · [?] · ⟨enks⟩ · [?] · ⟨nsprktsvn⟩ · huu · ⟨onko⟩ · nro · ⟨vhm⟩ · [?] · ⟨toi⟩ · noo · ikä · [?] · ⟨teioit⟩ · koi · [?] · ⟨euäolkni⟩ · kevät · ⟨oi⟩ · ovi · ⟨sdvkheosn⟩ · [?] · ⟨pea⟩
+```
+**Gloss:** *O Ahti! ⟨ ⟩ knows ⟨ ⟩ put ⟨ ⟩ ⟨ ⟩ huu ⟨ ⟩ nro ⟨ ⟩ noo age ⟨ ⟩ koi ⟨ ⟩ spring ⟨ ⟩ door ⟨ ⟩*  
+**Notable:** `kevät` (spring) and `ikä` (age) — possibly references to seasons/aging in Aino's lament.
+
+### M4 east-3
+```
+⟨o⟩ · Aino · itkii · kestä · ⟨oumun⟩ · vittu · ⟨oo⟩ · kitie · ⟨sovkeoaesäästiadioumomnhuoonks⟩ · äkie · ⟨tenpsnoievehopnšsaAkta⟩ · [?] · ⟨sšisAäun⟩ · [?] · ⟨i⟩ · [?] · ⟨š⟩ · ilin · ⟨i⟩ · [?] · ⟨ihnhmstsiontavnhnitsv⟩ · ker · ⟨nkd⟩ · [?] · ⟨o⟩
+```
+**Gloss:** *Aino weeps lasts ⟨ ⟩ vittu ⟨ ⟩ kitie ⟨ ⟩ äkie ⟨ ⟩ ilin ⟨ ⟩ time ⟨ ⟩*  
+**Note:** `vittu` is technically in the corpus (Finnish profanity, also archaic word for vulva), but very probably a spurious match — those bindings are likely wrong.
+
+### M6 east-4
+```
+⟨o⟩ · Aino · itkielie · ⟨isv⟩ · Aokso · ⟨vnk⟩ · [?] · ⟨d⟩ · kionoä · ⟨Atiua⟩ · [?] · ⟨enkh⟩ · noo · ⟨änsee⟩ · ine · ⟨dndtepseh⟩ · uni · ⟨oileokäišer⟩ · [?] · ⟨v⟩ · [?] · ⟨aopnputnea⟩ · iikki · ⟨iooknoio⟩ · tai · ⟨Asnä⟩ · koton · sun · ⟨i⟩
+```
+**Gloss:** *O Aino kept-weeping ⟨ ⟩ Aokso ⟨ ⟩ kionoä ⟨ ⟩ noo ⟨ ⟩ ine ⟨ ⟩ uni ⟨ ⟩ small ⟨ ⟩ or ⟨ ⟩ in-your-home*  
+**Striking:** `koton sun(i)` = "in your home" — addressing Aino directly?
+
+### M8 east-5
+```
+⟨o⟩ · Aino · itkielie · ⟨isv⟩ · Aokso · [?] · ite · ⟨dkat⟩ · noo · ⟨itsiivenvdd⟩ · vikki · ⟨onoiannn⟩ · [?] · ⟨p⟩ · unoi · ⟨išnošoiv⟩ · osA · ⟨ntvi⟩ · sid · ⟨oaiisn⟩ · kokit · ⟨Auioou⟩ · oro · ⟨k⟩ · hotin · ⟨d⟩ · iki · ⟨ou⟩ · [?]
+```
+**Gloss:** *O Aino kept-weeping ⟨ ⟩ Aokso [?] cries ⟨ ⟩ noo ⟨ ⟩ a-week ⟨ ⟩ unoi ⟨ ⟩ ⟨ ⟩ kokit ⟨ ⟩ oro ⟨ ⟩ hotin ⟨ ⟩ eternal-stem ⟨ ⟩*
+
+---
+
+## WEST SIDE
+
+### M1 west-1
+```
+⟨o⟩ · Ahtio · ⟨iäi⟩ · osaa · lund · ⟨pm⟩ · pani · ⟨k⟩ · sun · ⟨Atinoun⟩ · sänpäivän · itkitoä · ⟨uoAioioittt⟩ · hoi · ⟨Aatoiieoniääk⟩ · saiho · ⟨istoämoisopkpäounoun⟩
+```
+**Gloss:** *O Ahti! ⟨ ⟩ knows ⟨ ⟩ put ⟨ ⟩ your ⟨ ⟩ sun-day weeping-form ⟨ ⟩ hoi ⟨ ⟩ saiho ⟨ ⟩*  
+**Notable:** `sänpäivän itkitoä` = "the sun-day, weeping" — a specific weeping day named.
+
+### M3 west-2
+```
+⟨o⟩ · Ainos · ⟨i⟩ · okšA · ⟨äAnok⟩ · tie · ⟨okstismtiošvko⟩ · voi · ⟨odkti⟩ · [?] · ⟨thi⟩ · [?] · ⟨issnvliotiotoen⟩ · [?] · ⟨te⟩ · tai · ilkA · ⟨ovsv⟩ · osovA · ⟨oäiatdaavoootoiAiodvo⟩
+```
+**Gloss:** *Aino-? ⟨ ⟩ branch ⟨ ⟩ road/way ⟨ ⟩ can/butter ⟨ ⟩ or ⟨ ⟩*  
+**Aligns with Kalevala Runo IV:** Aino goes to the forest to gather *birch branches* (`okša`) when she encounters Väinämöinen.
+
+### M5 west-3
+```
+⟨o⟩ · Aino · krt · ⟨nsn⟩ · [?] · tnomien · ⟨knpsop⟩ · [?] · ⟨ieoi⟩ · etoi · ⟨oa⟩ · nuu · ⟨toäl⟩ · vou · ⟨i⟩ · ott · ⟨poneaoii⟩ · sen · ⟨hnnvth⟩ · [?] · ⟨atntvsat⟩ · kiroiu · ⟨eatno⟩ · oli · ⟨tknniiiionouth⟩ · sie · ⟨t⟩ · toan · ⟨nk⟩ · [?] · ⟨kovmleio⟩
+```
+**Gloss:** *Aino krt ⟨ ⟩ tnomien(="our"?) ⟨ ⟩ etoi ⟨ ⟩ ⟨ ⟩ ⟨ ⟩ sen ⟨ ⟩ cursed ⟨ ⟩ was ⟨ ⟩ you ⟨ ⟩ toan ⟨ ⟩*  
+**Notable cluster:** `tnomien ... kiroiu ... oli ... sie` = "our (?) ... cursed ... was ... you" — possibly "our [story], [she was] cursed, was you..."
+
+### M7 west-4
+```
+⟨o⟩ · Aino · itkielie · ⟨isvAokseieä⟩ · [?] · ⟨aiaiAeuuksoeep⟩ · što · sun · eineh · ⟨u⟩ · [?] · ⟨np⟩ · [?] · ⟨š⟩ · äisoo · ⟨vnhni⟩ · pii · ⟨niuouiioeoonvši⟩ · nooa · ⟨kodovo⟩ · Asonov · ⟨ltto⟩ · ite · ⟨oeoA⟩ · [?] · ⟨äo⟩ · ite · ⟨to⟩
+```
+**Gloss:** *O Aino kept-weeping ⟨ ⟩ what your food ⟨ ⟩ O father ⟨ ⟩ pii ⟨ ⟩ Asonov ⟨ ⟩ cries ⟨ ⟩ cries ⟨ ⟩*  
+**Striking sequence:** `što sun eineh ... äisoo ... Asonov` = "what your food... O father... Asonov" — Aino addressing her father, with `Asonov` possibly an embedded signature.
+
+---
+
+## Recurring high-value tokens across messages
+
+| Token | Meaning | Where |
+|---|---|---|
+| `Ahtio` | O Ahti! (vocative) | M0, M1, M2 |
+| `Aino` / `Ainon` | Aino / Aino's | M0, M3-M8 |
+| `osaa` / `äi-osaa` | knows / doesn't know | M0, M1, M2 |
+| `pani` | put/placed | M0, M1, M2 |
+| `iti` / `itki` / `itkii` / `itkielie` / `ite` | weeps (Karelian forms) | M0, M4, M6, M7, M8 |
+| `päivän` / `sänpäivän` | day / sun-day | M0, M1, M2 |
+| `toisen` | second | M0 |
+| `okša` | branch | M3 |
+| `kevät` / `ikä` | spring / age | M2 |
+| `koton sun(i)` | in your home | M6 |
+| `što sun eineh` | what (is) your food | M7 |
+| `äisoo` | father-vocative | M7 |
+| `Aokso` | ⚠ unknown proper noun | M3, M6, M7, M8 |
+
+---
+
+## Specific asks for Karelian speakers
+
+Looking at the segmentation above, can you tell me:
+
+1. **What's `Aokso`?** It's the most-recurring unidentified word (M3, M6, M7, M8). Place name? Object? Person?
+2. **What's `ättäri`** (M0)? Is it a Karelian word for porch/step/threshold?
+3. **What's `kionoä`** (M6)? Verb form? Adjective?
+4. **Is `tnomien`** (M5) actually `meijän` ("our") with a coding error?
+5. **Is `Asonov`** (M7) a real Karelian/Russian-Karelian name?
+6. The unrecognized `⟨gap⟩` regions — can you read any of them as Karelian words I'm missing?
+7. **What dialect** does this look like — Olonets/Livvi, North/South Karelian Proper, or Tver?
+
+Even identifying ONE of these would let me unblock several more bindings.

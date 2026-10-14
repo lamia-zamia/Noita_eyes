@@ -1,0 +1,32 @@
+I can extract them from the ciphertext. The issue is not extraction, it is definition.
+
+What is easy to extract automatically:
+- repeated gap patterns
+- their occurrences by `message + start + length`
+- a chance score based on length and repeat structure
+
+I already have that working in `extract_isomorph_catalog.py`, with outputs in:
+- `isomorph_catalog.txt`
+- `isomorph_catalog.csv`
+- `isomorph_catalog_top.json`
+
+What is not trivial to extract automatically:
+- the exact community notion of “high-confidence isomorphs”
+
+That is harder because the ciphertext generates many nested variants of the same thing. For example:
+- the core `A.B.CB.AC`
+- larger wrappers around it
+- smaller subpatterns inside it
+- mixed groups where 6 occurrences are real and 1 extra occurrence is probably incidental
+
+So the hard part is not finding repeated patterns. The hard part is deciding which ones are:
+- the core pattern rather than padded versions
+- one family rather than several overlapping derivatives
+- “high-confidence” by community standards, not just by raw score
+
+That is why the pinned image is useful: it is partly data, partly editorial judgment.
+
+Short version:
+- Yes, I can extract isomorphs from the ciphertext.
+- I cannot blindly equate “top repeated patterns” with “the accepted high-confidence set” without a cleanup step.
+- I’m currently in that cleanup step.

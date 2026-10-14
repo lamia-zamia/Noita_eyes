@@ -1,0 +1,256 @@
+================================================================
+NOITA EYE MESSAGE — TOP 30 CRIB CANDIDATES (linguistic ranking)
+================================================================
+
+Author:   Null-H3x  (cybersecurity practitioner / Hak5 user)
+Purpose:  Screen plaintext crib hypotheses against the 9-message
+          Noita "eye message" ciphertext (1,036 positions, 83-symbol
+          alphabet). Output is a ranked list of candidate words +
+          placements to drive the next attack stage.
+Status:   Screening only. A high score is "worth investigating",
+          NOT a claim of decryption. Single-crib SMT is wildly
+          underdetermined (~33 sigma keys touched, ~6,889 unknowns).
+
+
+----------------------------------------------------------------
+METHODOLOGY
+----------------------------------------------------------------
+
+SCORING FORMULA
+---------------
+  total_score = linguistic_score + position_bonus
+
+  linguistic_score =
+        max(direct_zipf, compound_zipf * 0.7)        # word vs split
+      + length_bonus      (= 0.5 per char above L=4)
+      + curated_boost     (= +3.0 if word in noita_wordlist.txt)
+
+  position_bonus = sum of weights for every high-interest region
+                   that fully contains the placement [start, end)
+
+
+WORD-FREQUENCY BACKEND CASCADE
+------------------------------
+  1.  wordfreq library                    (real Zipf for en, fi, ...)
+  2.  freq_data.json     27,827 en + 14,724 fi  (real Zipf, top-N)
+  3.  extra_words_fi.txt    92,019 words  (Kotus + Apertium FI side)
+                                          baseline Zipf 3.0
+  4.  extra_words_krl.txt    1,878 words  (Apertium Karelian side)
+                                          baseline Zipf 3.0
+  5.  /usr/share/dict/words              (binary known/unknown,
+                                          baseline 3.0, English only)
+
+  Each backend falls through if the word scores 0; this lets a
+  word known only to the Kotus/Apertium lists still get a 3.0
+  baseline rather than 0. wordfreq's lookup is pre-filtered to
+  the languages it actually supports (a 30x perf fix — without
+  this, every krl lookup triggers a pathlib.glob inside wordfreq).
+
+
+COMPOUND DECOMPOSITION
+----------------------
+  Every word is tested as 2-way and 3-way splits with min part
+  length 3. A split counts only if every part has Zipf >= 2.
+  Compound score = sum of part Zipfs + (+1 per part matching the
+  Noita lore-parts list: noita, sampo, eye, watch, deep, gods,
+  sigil, void, hiisi, kalevala, ...).
+
+
+HIGH-INTEREST REGIONS (position bonus weights)
+----------------------------------------------
+  GROUP_A skeleton sweet spot, msgs {0,1,2} pos 12-22   w=3.0
+  Pair (0,1) 13-position consecutive agreement,  37-49  w=3.0
+  Pair (0,1) FLO 4-4-4-13 region,                25-49  w=2.5
+  GROUP_A early shared range, msgs {0,1,2}        3-11  w=1.8
+  All-9 universal share (CT[1]=66, CT[2]=5)       1-2   w=1.5
+
+  Region msg-sets reflect actual shared-prefix structure derived
+  from the data: msgs {0,1,2} share CT[1..24] (so PT also matches
+  there); the FLO 13-position region is a CT coincidence in pair
+  (0,1) outside the shared-prefix group.
+
+
+CANDIDATE GENERATION
+--------------------
+  Source corpus: 166,545 unique words after dedup, drawn from
+  every backend listed above. Each word is placed at every valid
+  start position in every message; the top --max-per-word=3
+  placements per word are kept. Default score threshold = 4.0.
+
+
+----------------------------------------------------------------
+TOP 30 CANDIDATES (raw, by total score)
+----------------------------------------------------------------
+
+  Notation:
+    ★    = word is in the curated noita_wordlist.txt (lore boost)
+    M    = message index (0-8)
+    pos  = start-end position (inclusive)
+    L    = crib length in characters
+    ct   = ciphertext slice at the placement
+
+
+ RANK   SCORE  ★  M    POS     L  WORD              DECOMPOSITION
+ ----   -----  -  -  -------  --  ----------------  -----------------
+   1    25.60  ★  0  37-46   10  forthegods        for+the+gods
+   2    25.60  ★  0  38-47   10  forthegods        for+the+gods
+   3    25.60  ★  0  39-48   10  forthegods        for+the+gods
+   4    25.34  ★  0  37-46   10  youaredeep        you+are+deep
+   5    25.34  ★  0  38-47   10  youaredeep        you+are+deep
+   6    25.34  ★  0  39-48   10  youaredeep        you+are+deep
+   7    25.28  ★  0  37-46   10  youarehere        you+are+here
+   8    25.28  ★  0  38-47   10  youarehere        you+are+here
+   9    25.28  ★  0  39-48   10  youarehere        you+are+here
+  10    24.59  ★  0  37-49   13  forgottenones     for+gotten+ones
+  11    24.59  ★  1  37-49   13  forgottenones     for+gotten+ones
+  12    24.14  ★  0  37-49   13  trueknowledge     true+know+ledge
+  13    24.14  ★  1  37-49   13  trueknowledge     true+know+ledge
+  14    24.09  ★  0  37-47   11  watchingyou       watch+ing+you
+  15    24.09  ★  0  38-48   11  watchingyou       watch+ing+you
+  16    24.09  ★  0  39-49   11  watchingyou       watch+ing+you
+  17    23.59     0  37-48   12  nevertheless      never+the+less
+  18    23.59     0  38-49   12  nevertheless      never+the+less
+  19    23.59     1  37-48   12  nevertheless      never+the+less
+  20    23.58  ★  0  37-45    9  forgotten         for+got+ten
+  21    23.58  ★  0  38-46    9  forgotten         for+got+ten
+  22    23.58  ★  0  39-47    9  forgotten         for+got+ten
+  23    23.37  ★  0  37-49   13  understanding     under+stand+ing
+  24    23.37  ★  1  37-49   13  understanding     under+stand+ing
+  25    23.10     0  37-49   13  hyväkuntoinen     hyvä+kun+toinen
+  26    23.10     1  37-49   13  hyväkuntoinen     hyvä+kun+toinen
+  27    22.82     0  37-49   13  mieskuntoinen     mies+kun+toinen
+  28    22.82     1  37-49   13  mieskuntoinen     mies+kun+toinen
+  29    22.77     0  37-49   13  jälkeenjäänyt     jälkeen+jää+nyt
+  30    22.77     1  37-49   13  jälkeenjäänyt     jälkeen+jää+nyt
+
+
+CT slice at the dominant placement (msg 0 pos 37-49):
+  [14, 21, 70, 47, 44, 48, 42, 19, 48, 13, 47, 19, 49]
+
+
+----------------------------------------------------------------
+DEDUPED RANKING — 12 UNIQUE WORDS
+----------------------------------------------------------------
+
+  RANK  SCORE  ★  L   WORD             COMPOUND PARTS
+  ----  -----  -  --  ---------------  --------------------
+   1    25.60  ★  10  forthegods       for + the + gods
+   2    25.34  ★  10  youaredeep       you + are + deep
+   3    25.28  ★  10  youarehere       you + are + here
+   4    24.59  ★  13  forgottenones    for + gotten + ones
+   5    24.14  ★  13  trueknowledge    true + know + ledge
+   6    24.09  ★  11  watchingyou      watch + ing + you
+   7    23.59     12  nevertheless     never + the + less
+   8    23.58  ★   9  forgotten        for + got + ten
+   9    23.37  ★  13  understanding    under + stand + ing
+  10    23.10     13  hyväkuntoinen    hyvä + kun + toinen
+  11    22.82     13  mieskuntoinen    mies + kun + toinen
+  12    22.77     13  jälkeenjäänyt    jälkeen + jää + nyt
+
+
+----------------------------------------------------------------
+INTERPRETATION
+----------------------------------------------------------------
+
+1.  EVERY top-30 placement lies in the FLO/13-position region
+    (msg 0 or 1, start 37-39). That region carries a +5.5
+    position bonus (2.5 from FLO + 3.0 from 13-position) which
+    DOMINATES the ranking. Read this as: "of the words I
+    consider plausible English/Finnish text, here are the ones
+    that fit the data's strongest CT-coincidence region."
+
+2.  Multiple ranks per word represent the SAME crib at SHIFTED
+    starts (37/38/39), not independent confirmations. They tie
+    on score because all three placements lie inside both the
+    FLO and the 13-position regions. Test each unique word
+    once.
+
+3.  6 of the top 9 unique words are curated lore phrases (★):
+    forthegods, youaredeep, youarehere, forgottenones,
+    trueknowledge, watchingyou, forgotten, understanding.
+    "watchingyou" matches the documented in-game inscription
+    "We are watching you" — strong prior independent of CT
+    structure.
+
+4.  Three Finnish compounds enter the top 12. All three contain
+    'ä', so cribbing them through crib_test.py requires an
+    --alphabet-map providing a value for 'ä' (and 'ö' for
+    others); the cipher's true 83-symbol alphabet is unknown.
+        hyväkuntoinen — "in good shape"
+        mieskuntoinen — fitness/condition (man + condition)
+        jälkeenjäänyt — "left behind / lagging"
+    These are linguistic plausibility hits, not lore matches.
+
+5.  Many of these candidates share the SAME ct slice
+    [14, 21, 70, 47, 44, 48, 42, 19, 48, 13, 47, 19, 49].
+    That CT slice is what we're trying to decrypt. Whichever
+    candidate is correct (if any), it must produce that CT
+    when run forward through the cipher with the right keys.
+
+
+----------------------------------------------------------------
+NEXT STEP — CRIB-TO-CONSTRAINT EXTRACTION
+----------------------------------------------------------------
+
+For each unique candidate, generate the SMT-LIB2 cipher equation
+set with crib_test.py:
+
+    python3 crib_test.py --word watchingyou --msg 0 --start 37 \
+                         --smt-encoding enumerate
+
+This emits the per-position equations under the assumed cipher
+model (right-multiplicative CT-autokey GAK):
+
+    sigma[0] o sigma[ct[0]] o ... o sigma[ct[p-1]] [pt_p] = ct_p
+
+A single 11-char crib touches ~33 of 83 sigma keys but pins NO
+entries directly (each equation is a long chain composition).
+Z3 will return sat for any single crib — the system is wildly
+underdetermined.
+
+The intended path: combine 5-20 high-confidence cribs that
+overlap on shared sigma keys, hand the union to a solver, and
+look for sigma entries that get pinned by intersection.
+
+Cipher-model caveat: the brute force exhausted 16 PRNG variants
+(Park-Miller, V0/V1, CTAK/PTAK, left/right mult, deck-83/82) and
+none produced a working keystream. The CTAK_RIGHT model assumed
+above is the journal's preferred candidate but is not confirmed.
+If the actual cipher differs structurally, the SMT export needs
+adjustment — but the candidate ranking itself only depends on
+linguistic plausibility + region weights, not on the cipher
+model, so this list stands regardless.
+
+
+----------------------------------------------------------------
+TOOLING / REPRODUCIBILITY
+----------------------------------------------------------------
+
+Run:
+    python3 crib_attack.py --top 30 --output crib_candidates.json
+
+Required files in same directory:
+    crib_attack.py
+    noita_eye_data.json       9-message validated CT
+    noita_wordlist.txt        ~700 curated lore terms
+    freq_data.json.gz         en/fi top-N with real Zipf
+    extra_words_fi.txt        92,019 words (Kotus + Apertium)
+    extra_words_krl.txt       1,878 words (Apertium Karelian)
+
+Optional:
+    Python wordfreq library   pip install wordfreq
+
+Knobs:
+    --languages en,fi,krl     default; krl uses extras only
+    --score-threshold 4.0     default; raise to filter low-quality
+    --curated-boost 3.0       default; raise to elevate lore words
+    --ascii-only              filter out words with diacritics
+    --max-per-word 3          keep top N placements per word
+
+Output capping: --output-top 10000 (default) — without this the
+JSON would be ~80 MB because the expanded vocabulary makes
+~150k candidates pass threshold. The display still shows --top.
+
+================================================================
+END OF DOCUMENT
+================================================================

@@ -1,0 +1,139 @@
+import csv
+import sys
+
+INPUT_FILE = 'trigrams.csv'
+SYNC_MARKER = [66, 5]
+
+# Standard Vector Map
+VECTOR_MAP = {
+    0: (0, 1), 1: (1, 0), 2: (-1, 0), 3: (0, -1), 4: (0, 0)
+}
+
+# Transform Logic (Opcode?)
+TRANSFORMS = {
+    4: lambda x, y: (x, y),    # Stay
+    2: lambda x, y: (-x, y),   # Flip X
+    1: lambda x, y: (x, -y),   # Flip Y
+    0: lambda x, y: (-x, -y),  # Invert
+}
+
+def get_base5_digits(val):
+    if val is None: return [0,0,0]
+    return [val // 25, (val % 25) // 5, val % 5]
+
+def get_base5_val(digits):
+    return digits[0] * 25 + digits[1] * 5 + digits[2]
+
+def parse_packets(filename):
+    packets = []
+    try:
+        with open(filename, 'r', newline='', encoding='utf-8') as f:
+            reader = csv.reader(f)
+            next(reader, None)
+            for row in reader:
+                if not row or len(row) < 3: continue
+                name = row[1]
+                raw = [int(x.strip()) for x in row[2:] if x.strip().isdigit()]
+                stream = []
+                for i in range(0, len(raw), 3):
+                    stream.append(get_base5_val(raw[i:i+3]))
+                
+                start = 0
+                if stream[:2] == SYNC_MARKER: start = 0
+                else:
+                    for i in range(len(stream)-1):
+                        if stream[i:i+2] == SYNC_MARKER:
+                            start = i
+                            break
+                if len(stream) > start + 20:
+                    x_off = stream[start+3]
+                    y_off = stream[start+4]
+                    op_val = stream[start+10]
+                    op_digits = get_base5_digits(op_val)
+                    
+                    try: layer_num = int(name.split()[-1])
+                    except: layer_num = 0
+
+                    packets.append({
+                        'name': name,
+                        'layer': layer_num,
+                        'data': stream[start:],
+                        'x_global': x_off,
+                        'y_global': y_off,
+                        'opcode_type': op_digits[1]
+                    })
+    except: pass
+    return packets
+
+def render_heightmap(packets):
+
+    
+    grid = {}
+    
+    for pkt in packets:
+        name = pkt['name']
+        z = pkt['layer']
+        start_gx = pkt['x_global']
+        start_gy = pkt['y_global']
+        opcode = pkt['opcode_type']
+        
+        trans_func = TRANSFORMS.get(opcode, TRANSFORMS[4])
+        
+        local_x, local_y = 0, 0
+        
+        for val in pkt['data'][4:]:
+            digits = get_base5_digits(val)
+            outer = digits[0]
+            middle = digits[1]
+            
+            dx, dy = VECTOR_MAP.get(middle, (0,0))
+            local_x += dx
+            local_y += dy
+            
+            # Apply Opcode Transform
+            tx, ty = trans_func(local_x, local_y)
+            
+            # Global Position
+            gx = start_gx + tx
+            gy = start_gy + ty
+            
+            # Rotate 180 degrees
+
+            gx = -gx
+            gy = -gy
+            
+            if outer > 0:
+                if (gx, gy) not in grid: grid[(gx, gy)] = set()
+                grid[(gx, gy)].add(z)
+
+    if not grid: return
+
+    xs = [k[0] for k in grid.keys()]
+    ys = [k[1] for k in grid.keys()]
+    min_x, max_x = min(xs), max(xs)
+    min_y, max_y = min(ys), max(ys)
+    
+    print(f"Object Bounds: {max_x - min_x} x {max_y - min_y}")
+    
+    # Render
+    print("_" * (max_x - min_x + 4))
+    for y in range(max_y, min_y - 1, -1):
+        line = "|"
+        for x in range(min_x, max_x + 1):
+            if (x,y) in grid:
+                layers = grid[(x,y)]
+                top_z = max(layers)
+                
+ 
+                
+                line += f"{top_z}\033[0m"
+            else:
+                line += " "
+        line += "|"
+        print(line)
+    print("¯" * (max_x - min_x + 4))
+
+if __name__ == "__main__":
+    pkts = parse_packets(INPUT_FILE)
+    if pkts:
+        render_heightmap(pkts)

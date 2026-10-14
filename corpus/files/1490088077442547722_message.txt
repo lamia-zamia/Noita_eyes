@@ -1,0 +1,431 @@
+/*
+ * gpu_oversized.metal — Optimized oversized wand scanner.
+ *
+ * Optimizations:
+ *   - Precompute dy_, y_mul_3483, d_x_off once per seed (shared across all SRS calls)
+ *   - Skip y_big/x_small branch (never taken for our coord range)
+ *   - Precompute pedestal X as emulated doubles
+ *   - Single-pass: full cost tracking required (cost affects PRNG branching)
+ */
+#include <metal_stdlib>
+using namespace metal;
+
+struct ScanParams {
+    uint start_seed;
+    uint seed_count;
+    int hm_sx;
+    int hm_sy;
+    int hm_level;
+    int shuf_cost;
+    int unshuf_cost;
+    int hm_index;
+    int pw;
+};
+
+struct WandHit {
+    uint seed;
+    uint pillar;
+    uint deck;
+    int pw;
+};
+
+// ─── Double emulation ──────────────────────────────────────────────
+static ulong d_from_uint(uint v) {
+    if (v == 0) return 0UL;
+    ulong a = (ulong)v; int s = 0; ulong t = a;
+    while (t > 1UL) { t >>= 1; s++; }
+    return ((ulong)(s + 1023) << 52) | ((s >= 52) ? ((a >> (s-52)) & 0xFFFFFFFFFFFFFUL) : ((a << (52-s)) & 0xFFFFFFFFFFFFFUL));
+}
+static ulong d_from_int(int v) {
+    if (v == 0) return 0UL;
+    ulong sign = 0UL; uint av;
+    if (v < 0) { sign = 1UL << 63; av = (uint)(-v); } else { av = (uint)v; }
+    return sign | d_from_uint(av);
+}
+static ulong d_from_float(float f) {
+    if (f == 0.0f) return 0;
+    uint ui = as_type<uint>(f);
+    ulong sign = (ulong)(ui >> 31) << 63;
+    int exp = ((ui >> 23) & 0xFF) - 127;
+    return sign | ((ulong)(exp + 1023) << 52) | ((ulong)(ui & 0x7FFFFF) << 29);
+}
+static ulong d_mul(ulong a, ulong b) {
+    ulong sign = ((a >> 63) ^ (b >> 63)) << 63;
+    int ea = (int)((a >> 52) & 0x7FFUL), eb = (int)((b >> 52) & 0x7FFUL);
+    if (ea == 0 || eb == 0) return sign;
+    ulong ma = (a & 0xFFFFFFFFFFFFFUL) | 0x10000000000000UL;
+    ulong mb = (b & 0xFFFFFFFFFFFFFUL) | 0x10000000000000UL;
+    ulong ah = ma >> 26, al = ma & 0x3FFFFFFUL, bh = mb >> 26, bl = mb & 0x3FFFFFFUL;
+    ulong hh = ah*bh, hl = ah*bl, lh = al*bh, ll = al*bl;
+    ulong mid = hl+lh, res = hh+(mid>>26), low = ((mid&0x3FFFFFFUL)<<26)+ll;
+    res += (low>>52); ulong rb = low & 0xFFFFFFFFFFFFFUL;
+    int er = ea+eb-1023;
+    while (res >= (1UL<<53)) { rb = ((res&1UL)<<51)|(rb>>1); res >>= 1; er++; }
+    if (rb > (1UL<<51)) res++; else if (rb == (1UL<<51)) res += (res&1);
+    if (res >= (1UL<<53)) { res >>= 1; er++; }
+    if (er >= 2047) return sign | 0x7FF0000000000000UL;
+    if (er <= 0) return sign;
+    return sign | ((ulong)er << 52) | (res & 0xFFFFFFFFFFFFFUL);
+}
+static ulong d_add(ulong a, ulong b) {
+    int ea = (int)((a>>52)&0x7FFUL), eb = (int)((b>>52)&0x7FFUL);
+    if (ea==0) return b; if (eb==0) return a;
+    long ma = (long)((a&0xFFFFFFFFFFFFFUL)|0x10000000000000UL)<<3;
+    long mb = (long)((b&0xFFFFFFFFFFFFFUL)|0x10000000000000UL)<<3;
+    if (a>>63) ma=-ma; if (b>>63) mb=-mb;
+    int er = max(ea,eb);
+    if (ea<er){int s=er-ea; if(s<56){long l=ma&((1L<<s)-1);ma>>=s;if(l)ma|=1;}else ma=ma?1:0;}
+    if (eb<er){int s=er-eb; if(s<56){long l=mb&((1L<<s)-1);mb>>=s;if(l)mb|=1;}else mb=mb?1:0;}
+    long mr=ma+mb; if(mr==0) return 0UL;
+    ulong sr=0,umr; if(mr<0){sr=1UL<<63;umr=(ulong)(-mr);}else umr=(ulong)mr;
+    while(umr>=(1UL<<56)){umr=(umr>>1)|(umr&1);er++;}
+    while(umr>0&&umr<(1UL<<55)){umr<<=1;er--;}
+    ulong g=umr&7;umr>>=3;
+    if(g>4)umr++;else if(g==4)umr+=(umr&1);
+    if(umr>=(1UL<<53)){umr>>=1;er++;}
+    if(er>=2047) return sr|0x7FF0000000000000UL;
+    if(er<=0) return 0UL;
+    return sr|((ulong)er<<52)|(umr&0xFFFFFFFFFFFFFUL);
+}
+
+// ─── SRS helpers ───────────────────────────────────────────────────
+static uint srs_helper(ulong e) {
+    if (((e>>0x20)&0x7FFFFFFF)>=0x7FF00000) return 0;
+    int exp=(int)((e>>52)&0x7FF)-1023; if(exp>=63) return 0;
+    ulong ab=e&0x7FFFFFFFFFFFFFFF, sb=e>>63, i=0;
+    if (ab!=0&&((ab>>52)&0x7FF)!=0) {
+        ulong f=(ab&0xFFFFFFFFFFFFF)|0x0010000000000000;
+        ulong g2=0x433-(ab>>0x34), h=(g2<64)?(f>>g2):0;
+        uint j=(uint)(-(int)(0x433<(((uint)(ab>>0x20))>>0x14)));
+        ulong im=((ulong)j<<0x20)|j;
+        ulong sv=((ab>>0x34)-0x433)&0x3F;
+        ulong ls=(sv<64)?(f<<sv):0;
+        i=(~im&h)|(ls&im);
+        if(sb) i=-i;
+    }
+    return (uint)(i&0xFFFFFFFF);
+}
+static uint srs_helper2(uint a, uint b, uint ws) {
+    uint v2=((a-b)-ws)^(ws>>0xD), v1=((b-v2)-ws)^(v2<<8), v3=((ws-v2)-v1)^(v1>>0xD);
+    v2=((v2-v1)-v3)^(v3>>0xC); v1=((v1-v2)-v3)^(v2<<0x10); v3=((v3-v2)-v1)^(v1>>5);
+    v2=((v2-v1)-v3)^(v3>>3); v1=((v1-v2)-v3)^(v2<<10);
+    return ((v3-v2)-v1)^(v1>>0xF);
+}
+constant uint diddle[17]={0,4,6,25,12,39,52,9,21,64,78,92,104,118,18,32,44};
+constant ulong D_134M=0x419FFFFFFC000000UL;
+constant ulong D_3483=0x40AB36A7EF9DB22DUL;
+
+// ─── Park-Miller ───────────────────────────────────────────────────
+static int pm_next(int state) {
+    ulong prod = (ulong)((uint)state) * 16807UL;
+    int v = (int)((prod & 0x7FFFFFFFUL) + (prod >> 31));
+    return (v >= 0x7FFFFFFF) ? (v - 0x7FFFFFFF) : v;
+}
+static int pm_random(thread int &state, int a, int b) {
+    state = pm_next(state);
+    uint us = (uint)state;
+    if (state < 0) us &= 0x7FFFFFFFUL;
+    return a + (int)((ulong)us * (ulong)((uint)(b + 1 - a)) / 2147483647UL);
+}
+static float pm_nextf(thread int &state) {
+    state = pm_next(state);
+    return (float)state / 2147483647.0f;
+}
+
+// ─── Shared diddle correction + pm_next finalization ───────────────
+static int srs_finalize(uint e, uint f, uint ws, uint ws_extra) {
+    uint g = srs_helper2(e, f, ws);
+    uint t = g + (uint)(g < 2147483648u) + (uint)(g == 0u);
+    t -= g / 252645135u;
+    uint gd = g / 252645135u;
+    if (gd < 17u && (g % 252645135u) < diddle[gd]) {
+        if (g < (0xC3C3C3C3u + 4u) || g >= (0xC3C3C3C3u + 62u)) t++;
+    }
+    t = (t + (uint)(g > 0x80000000u)) >> 1;
+    int state = (int)t + (g == 0xFFFFFFFFu ? 1 : 0);
+    state = pm_next(state);
+    for (uint s = 0; s < ws_extra; s++) state = pm_next(state);
+    return state;
+}
+
+// ─── SetRandomSeed for float X inputs (shop_wand P2-P5) ───────────
+static int srs_fast(uint ws, ulong dx_base, ulong d_x_off,
+                    ulong dy_, ulong y_mul_3483, uint ws_extra) {
+    ulong dx_ = d_add(dx_base, d_x_off);
+    ulong r = d_mul(dx_, D_134M);
+    uint e = srs_helper(r);
+    r = d_mul(dy_, d_add(y_mul_3483, d_from_uint(e)));
+    uint f = srs_helper(r);
+    return srs_finalize(e, f, ws, ws_extra);
+}
+
+// ─── SetRandomSeed for integer X inputs (shop check + generate_gun) ─
+// Eliminates d_from_int + d_add + d_mul + srs_helper for X path.
+// For integer x_int: srs_helper(d_mul(d_from_int(x_int), D_134M)) == (uint)((long)x_int * 134217727L)
+static int srs_int_x(uint ws, int x_int,
+                     ulong dy_, ulong y_mul_3483, uint ws_extra) {
+    uint e = (uint)((long)x_int * 134217727L);
+    ulong r = d_mul(dy_, d_add(y_mul_3483, d_from_uint(e)));
+    uint f = srs_helper(r);
+    return srs_finalize(e, f, ws, ws_extra);
+}
+
+// ─── GetDistribution ───────────────────────────────────────────────
+// Integer power via repeated multiplication — exact, no transcendental
+static float ipow(float base, int exp) {
+    float r = 1.0f;
+    for (int i = 0; i < exp; i++) r *= base;
+    return r;
+}
+
+static float GetDistribution(thread int &state, float mean, int sharpness, float baseline) {
+    const float pi = 3.1415f;
+    const float mean_offset = 0.5f - mean;
+    for (int i = 0; i < 100; i++) {
+        float r1 = pm_nextf(state);
+        float r2 = pm_nextf(state);
+        float div = abs(r1 - mean);
+        if (r2 < ((1.0f - div) * baseline)) return r1;
+        if (div < 0.5f) {
+            float v11 = sin((mean_offset + r1) * pi);
+            float v12 = ipow(v11, sharpness);
+            if (v12 > r2) return r1;
+        }
+    }
+    return pm_nextf(state);
+}
+
+static int RandomDistribution(thread int &state, int mn, int mx, int mean, int sharpness) {
+    if (sharpness == 0) return pm_random(state, mn, mx);
+    float adjMean = (float)(mean - mn) / (float)(mx - mn);
+    float v7 = GetDistribution(state, adjMean, sharpness, 0.005f);
+    return mn + (int)round((float)(mx - mn) * v7);
+}
+
+static float RandomDistributionf(thread int &state, float mn, float mx, float mean, int sharpness) {
+    if (sharpness == 0) { float r = pm_nextf(state); return (r * (mx - mn)) + mn; }
+    float adjMean = (mean - mn) / (mx - mn);
+    return mn + (mx - mn) * GetDistribution(state, adjMean, sharpness, 0.005f);
+}
+
+// ─── Probability tables ────────────────────────────────────────────
+struct GP { float prob; int mn; int mx; int mean; int sharpness; };
+struct GPf { float prob; float mn; float mx; float mean; int sharpness; };
+
+constant GP deck_probs[7] = {{1,3,10,6,2},{0.1,2,7,4,4},{0.05,1,5,3,4},{0.15,5,11,8,2},{0.12,2,20,8,4},{0.15,3,12,6,6},{1,1,20,6,0}};
+constant GP reload_probs[4] = {{1,5,60,30,2},{0.5,1,100,40,2},{0.02,1,100,40,0},{0.35,1,240,40,0}};
+constant GP fire_probs[4] = {{1,1,30,5,2},{0.1,1,50,15,3},{0.1,-15,15,0,3},{0.45,0,35,12,0}};
+constant GP spread_probs[2] = {{1,-5,10,0,3},{0.1,-35,35,0,0}};
+constant GPf speed_probs[5] = {{1,0.8,1.2,1,6},{0.05,1,2,1.1,3},{0.05,0.5,1,0.9,3},{1,0.8,1.2,1,0},{0.001,1,10,5,2}};
+constant GP action_probs[4] = {{1,1,3,1,3},{0.2,2,4,2,8},{0.05,1,5,2,2},{1,1,5,2,0}};
+
+static GP pick_gp(thread int &state, constant GP *arr, int n) {
+    float tp = 0; for (int i=0;i<n;i++) tp += arr[i].prob;
+    float r = pm_nextf(state) * tp;
+    for (int i=0;i<n;i++) { if (r <= arr[i].prob) return arr[i]; r -= arr[i].prob; }
+    return arr[n-1];
+}
+static GPf pick_gpf(thread int &state, constant GPf *arr, int n) {
+    float tp = 0; for (int i=0;i<n;i++) tp += arr[i].prob;
+    float r = pm_nextf(state) * tp;
+    for (int i=0;i<n;i++) { if (r <= arr[i].prob) return arr[i]; r -= arr[i].prob; }
+    return arr[n-1];
+}
+
+static void shuffleTable(thread int &state, thread int *arr, int len) {
+    for (int i = len-1; i >= 1; i--) {
+        int j = pm_random(state, 0, i);
+        int t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+}
+
+static float clampf(float v, float lo, float hi) {
+    if (lo > hi) { float t = lo; lo = hi; hi = t; }
+    return v < lo ? lo : (v > hi ? hi : v);
+}
+
+static float rhoe(float x) {
+    float r = round(x);
+    if (abs(r - x) != 0.5f) return r;
+    if (fmod(r, 2.0f) == 0.0f) return r;
+    return r - 1.0f;
+}
+
+// ─── Wand generation from pre-computed SRS states ──────────────────
+// state_sw: shop_wand SRS state (determines shuffle type + price)
+// state_gg: generate_gun SRS state (drives entire wand generation)
+static int check_wand_from_states(int level, int shuf_cost, int unshuf_cost,
+                                  int state_sw, int state_gg) {
+    int rand_type = pm_random(state_sw, 0, 100);
+    int cost_init = (rand_type <= 50) ? shuf_cost : unshuf_cost;
+    pm_random(state_sw, -15, 15); // price (advances shop state, unused)
+
+    int state = state_gg;
+    float cost = (float)cost_init;
+    cost += (float)pm_random(state, -3, 3);
+
+    // mana
+    pm_random(state, -5, 5 * level);
+    pm_random(state, -5, 5);
+    int p = pm_random(state, 0, 100);
+    if (p < 20) { pm_random(state, -5, 5*level); pm_random(state, -5, 5); }
+    p = pm_random(state, 0, 100);
+    if (p < 15) { pm_random(state, -5, 5*level); pm_random(state, -5, 5); }
+
+    p = pm_random(state, 0, 100);
+    int fu = (p < 15 + level*6) ? 1 : 0;
+
+    p = pm_random(state, 0, 100);
+    if (p < 5) cost += 65.0f;
+
+    int var1[4] = {0,1,2,3};
+    shuffleTable(state, var1, 4);
+    int var3[2] = {5,6};
+    if (fu != 1) shuffleTable(state, var3, 2);
+
+    float deck = 0, reload = 0, fire_rate = 0;
+    int shuffle_empty = 1;
+
+    for (int i = 0; i < 4; i++) {
+        int v = var1[i];
+        if (v == 0) {
+            GP gp = pick_gp(state, reload_probs, 4);
+            float mn = clampf(60.0f - cost*5.0f, 1, 240);
+            reload = clampf((float)RandomDistribution(state, gp.mn, gp.mx, gp.mean, gp.sharpness), mn, 1024);
+            cost -= (60.0f - reload)/5.0f;
+        } else if (v == 1) {
+            GP gp = pick_gp(state, fire_probs, 4);
+            float mn = clampf(16.0f - cost, -50, 50);
+            fire_rate = clampf((float)RandomDistribution(state, gp.mn, gp.mx, gp.mean, gp.sharpness), mn, 50);
+            cost -= (16.0f - fire_rate);
+        } else if (v == 2) {
+            GP gp = pick_gp(state, spread_probs, 2);
+            float mn = clampf(cost / -1.5f, -35, 35);
+            float spread = clampf((float)RandomDistribution(state, gp.mn, gp.mx, gp.mean, gp.sharpness), mn, 35);
+            cost -= (16.0f - spread);
+        } else {
+            GPf gp = pick_gpf(state, speed_probs, 5);
+            RandomDistributionf(state, gp.mn, gp.mx, gp.mean, gp.sharpness);
+        }
+    }
+
+    // deck_capacity
+    {
+        GP gp = pick_gp(state, deck_probs, 7);
+        float mn = 1, mx = clampf(cost/5.0f+6.0f, 1, 20);
+        if (fu == 1) {
+            mn = 1; mx = (cost-15.0f)/5.0f;
+            if (mx > 6) mx = 6.0f + (cost-(15.0f+30.0f))/10.0f;
+        }
+        mx = clampf(mx, 1, 20);
+        deck = clampf((float)RandomDistribution(state, gp.mn, gp.mx, gp.mean, gp.sharpness), mn, mx);
+        cost -= (deck-6.0f)*5.0f;
+    }
+
+    // ── Early exit: deck + cost/5 is hard upper bound on final deck ──
+    // Shuffle/actions can only DECREASE cost, so this bound is tight.
+    // If max possible deck ≤ 26, skip the rest (zero loss).
+    if (deck + cost / 5.0f <= 26.0f) return -1;
+
+    // shuffle + actions
+    for (int i = 0; i < 2; i++) {
+        int v = var3[i];
+        if (v == 5) {
+            int rnd = pm_random(state, 0, 1);
+            if (fu == 1) rnd = 1;
+            if (rnd == 1 && cost >= 15.0f + deck*5.0f && deck <= 9.0f) {
+                shuffle_empty = 0;
+                cost -= (15.0f + deck*5.0f);
+            }
+        } else {
+            GP gp = pick_gp(state, action_probs, 4);
+            float ac[5] = {0, 5.0f+deck*2.0f, 15.0f+deck*3.5f, 35.0f+deck*5.0f, 45.0f+deck*deck};
+            int mx = 1;
+            for (int m=0;m<5;m++) if (ac[m] <= cost) mx = m+1;
+            mx = (int)clampf((float)mx, 1, deck);
+            float actions = floor(clampf((float)RandomDistribution(state, gp.mn, gp.mx, gp.mean, gp.sharpness), 1, (float)mx));
+            int ci = (int)clampf(actions, 1, 5) - 1;
+            cost -= ac[ci];
+        }
+    }
+
+    // Cost dump (PRNG call conditional on cost > 5)
+    if (cost > 5.0f && pm_random(state, 0, 1000) < 995) {
+        if (shuffle_empty == 1) deck += cost/5.0f;
+        else deck += cost/10.0f;
+        cost = 0;
+    }
+
+    // CLAMP ROLL
+    int clamp_roll = pm_random(state, 0, 10000);
+    if (clamp_roll <= 9999) return -1;
+
+    int raw_deck = (int)deck;
+    return (raw_deck > 26) ? raw_deck : -1;
+}
+
+// ─── Main kernel ───────────────────────────────────────────────────
+kernel void oversized_scan(
+    device const ScanParams &params [[buffer(0)]],
+    device WandHit *hits [[buffer(1)]],
+    device atomic_uint *hit_count [[buffer(2)]],
+    device atomic_uint *global_max [[buffer(3)]],
+    uint tid [[thread_position_in_grid]]
+) {
+    if (tid >= params.seed_count) return;
+    uint seed = params.start_seed + tid;
+
+    int sx = params.hm_sx;
+    int sy = params.hm_sy;
+    int level = params.hm_level;
+
+    // ── Precompute seed-invariant values ──
+    uint a = seed ^ 0x93262e6fu;
+    int x_off = (int)(a & 0xFFFu);
+    ulong d_x_off = d_from_uint((uint)x_off);
+    ulong dy_ = d_add(d_from_int(sy), d_from_uint((a >> 0xCu) & 0xFFFu));
+    ulong y_mul_3483 = d_mul(dy_, D_3483);
+    uint ws_extra = seed & 3u;
+
+    // ── Shop type check (integer X) ──
+    int shop_state = srs_int_x(seed, sx + x_off, dy_, y_mul_3483, ws_extra);
+    int state = pm_next(shop_state);
+    if (pm_random(state, 0, 100) <= 50) return;
+
+    // ── P1: reuse shop_state (same coords as shop check) ──
+    {
+        int d = check_wand_from_states(level, params.shuf_cost, params.unshuf_cost,
+                                       shop_state, shop_state);
+        if (d > 0) {
+            atomic_fetch_max_explicit(global_max, (uint)d, memory_order_relaxed);
+            uint idx = atomic_fetch_add_explicit(hit_count, 1, memory_order_relaxed);
+            if (idx < 1000000) {
+                hits[idx].seed = seed;
+                hits[idx].pillar = 1u;
+                hits[idx].deck = (uint)d;
+                hits[idx].pw = params.pw;
+            }
+        }
+    }
+
+    // ── P2-P5: compute SRS, then check wand ──
+    float iw = 132.0f / 5.0f;
+    for (int p = 1; p < 5; p++) {
+        float raw_x = (float)sx + (float)p * iw;
+        int state_sw = srs_fast(seed, d_from_float(raw_x), d_x_off, dy_, y_mul_3483, ws_extra);
+        int state_gg = srs_int_x(seed, (int)rhoe(raw_x) + x_off, dy_, y_mul_3483, ws_extra);
+
+        int d = check_wand_from_states(level, params.shuf_cost, params.unshuf_cost,
+                                       state_sw, state_gg);
+        if (d > 0) {
+            atomic_fetch_max_explicit(global_max, (uint)d, memory_order_relaxed);
+            uint idx = atomic_fetch_add_explicit(hit_count, 1, memory_order_relaxed);
+            if (idx < 1000000) {
+                hits[idx].seed = seed;
+                hits[idx].pillar = (uint)(p + 1);
+                hits[idx].deck = (uint)d;
+                hits[idx].pw = params.pw;
+            }
+        }
+    }
+}

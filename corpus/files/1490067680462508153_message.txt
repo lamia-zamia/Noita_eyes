@@ -1,0 +1,86 @@
+// ─── Full wand generation chain ────────────────────────────────────
+// Returns (bypassed, approx_capacity, is_rare)
+static void get_gun_data(thread int &state, int cost, int level, bool force_unshuffle,
+                         thread bool &bypassed, thread int &capacity, thread bool &is_rare)
+{
+    // Level 1 cost bonus
+    if (level == 1) {
+        if (pm_random(state, 0, 100) < 50) cost += 5;
+    }
+    cost += pm_random(state, -3, 3);
+    int orig_cost = cost;
+
+    // Mana (consume 2 calls)
+    pm_random(state, -5, 5 * level);
+    pm_random(state, -5, 5);
+
+    // Slow mana gate
+    int p = pm_random(state, 0, 100);
+    if (p < 20) { pm_random(state, -5, 5*level); pm_random(state, -5, 5); }
+
+    // Fast mana gate
+    p = pm_random(state, 0, 100);
+    if (p < 15) { pm_random(state, -5, 5*level); pm_random(state, -5, 5); }
+
+    // Force unshuffle
+    int fu = 0;
+    p = pm_random(state, 0, 100);
+    if (p < 15 + level * 6) fu = 1;
+    if (force_unshuffle) fu = 1;
+
+    // Rare check
+    is_rare = false;
+    p = pm_random(state, 0, 100);
+    if (p < 5) { is_rare = true; cost += 65; }
+
+    // shuffleTable(4): 3 Random calls
+    // We don't need the actual shuffle order for capacity estimation
+    pm_random(state, 0, 3);
+    pm_random(state, 0, 2);
+    pm_random(state, 0, 1);
+
+    // shuffleTable(2): 1 Random call (if not force_unshuffle)
+    if (fu != 1) pm_random(state, 0, 1);
+
+    // 4x apply_random_variable for variables_01
+    // Each: get_gun_probs (1 call) + RandomDistribution (1 call) = 2
+    for (int i = 0; i < 4; i++) {
+        gun_probs_consume(state);
+        rand_dist_consume(state);
+    }
+
+    // deck_capacity: get_gun_probs + RandomDistribution
+    gun_probs_consume(state);
+    rand_dist_consume(state);
+    int deck_cap = 5;  // approximate base
+
+    // shuffle_deck_when_empty: no gun_probs (returns nil) + Random(0,1)
+    int shuffle_val = pm_random(state, 0, 1);
+    bool is_shuffle = true;  // default
+    if (fu == 1 || shuffle_val == 1) {
+        // Might unshuffle — cost deduction, but we're approximating
+        if (fu == 1 && cost >= 15 + deck_cap * 5) {
+            is_shuffle = false;
+            cost -= (15 + deck_cap * 5);
+        }
+    }
+
+    // actions_per_round: get_gun_probs + RandomDistribution
+    gun_probs_consume(state);
+    rand_dist_consume(state);
+
+    // Line 699: dump remaining cost into deck_capacity
+    if (cost > 5 && pm_random(state, 0, 1000) < 995) {
+        if (is_shuffle) {
+            deck_cap += cost / 5;
+        } else {
+            deck_cap += cost / 10;
+        }
+    }
+
+    // LINE 730: THE BYPASS CHECK
+    int roll = pm_random(state, 0, 10000);
+    bypassed = (roll == 10000);
+
+    capacity = deck_cap;
+}

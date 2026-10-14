@@ -1,0 +1,15 @@
+=== Index of Coincidence (Raw Eye Messages) ===
+
+IC_random (1/83): 0.012048
+Global IC: 0.012844
+
+--- Per-Message IC ---
+Message 0 (East 1): 0.011544
+Message 1 (West 1): 0.012564
+Message 2 (East 2): 0.011444
+Message 3 (West 2): 0.011066
+Message 4 (East 3): 0.012344
+Message 5 (West 3): 0.011933
+Message 6 (East 4): 0.012534
+Message 7 (West 4): 0.010504
+Message 8 (East 5): 0.011178

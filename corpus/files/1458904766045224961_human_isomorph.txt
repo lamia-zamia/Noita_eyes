@@ -1,0 +1,331 @@
+AB..C...A.DEF.BF.DB.EC
+53 9:V4.5fOLPJ3P-O3QL: (s: 30, msg2)
+HQn#0X3OHp&-`=Q`_&Q?-0 (s: 35, msg3)
+
+A.....BCD.ED.BE.CAF....F
+0X3OHp&-`=Q`_&Q?-0*M8:m* (s: 39, msg3)
+JE>6 +IhY47YaI72hJ%#:n(% (s: 74, msg3)
+
+ABC..D...D......E.A...F...FB.EC
+oY$X6\2kK\[c_JQAHaom'#:^?n:YeH$ (s: 68, msg7)
+_%E3KbOUBb7i?VFmc+_o&65Sej5%1cE (s: 71, msg8)
+
+ABC..D...D......E.A...F...FB.EC.F
+oY$X6\2kK\[c_JQAHaom'#:^?n:YeH$7: (s: 68, msg7)
+_%E3KbOUBb7i?VFmc+_o&65Sej5%1cE=5 (s: 71, msg8)
+
+A..BAC........B..DE.F....E.DF.C
+G1jqG.n 9aKb`Fq78RY>gk:dVYXRgi. (s: 36, msg8)
+V%QPVWT^he*Y6ZPcU'B@>?3:(BN'>gW (s: 35, msg9)
+
+AB......A.CDE.BE.CB.D
+53 9:V4.5fOLPJ3P-O3QL (s: 30, msg2)
+HQn#0X3OHp&-`=Q`_&Q?- (s: 35, msg3)
+
+A..B.....CDE.AE.CA.DB
+3 9:V4.5fOLPJ3P-O3QL: (s: 31, msg2)
+Qn#0X3OHp&-`=Q`_&Q?-0 (s: 36, msg3)
+
+A.....BCD.ED.BE.CA
+:V4.5fOLPJ3P-O3QL: (s: 34, msg2)
+c&A9`qdN1D-15d-)Nc (s: 64, msg2)
+JE>6 +IhY47YaI72hJ (s: 74, msg3)
+
+ABC.DC.AD.B...E....E
+OLPJ3P-O3QL:[m`Ko<h` (s: 40, msg2)
+dN1D-15d-)NcYB^r/*i^ (s: 70, msg2)
+
+ABC.DC.AD.B.E....E
+&-`=Q`_&Q?-0*M8:m* (s: 45, msg3)
+IhY47YaI72hJ%#:n(% (s: 80, msg3)
+
+AB...C...C......D.A...E...EB.D
+oY$X6\2kK\[c_JQAHaom'#:^?n:YeH (s: 68, msg7)
+_%E3KbOUBb7i?VFmc+_o&65Sej5%1c (s: 71, msg8)
+)&\%79MJp9,6l4S^5H)I*Li(Afi&?5 (s: 69, msg9)
+
+AB..C...C......D.....E...EA.DB
+Y$X6\2kK\[c_JQAHaom'#:^?n:YeH$ (s: 69, msg7)
+%E3KbOUBb7i?VFmc+_o&65Sej5%1cE (s: 72, msg8)
+
+AB..C...C......D.....E...EA.DB.E
+Y$X6\2kK\[c_JQAHaom'#:^?n:YeH$7: (s: 69, msg7)
+%E3KbOUBb7i?VFmc+_o&65Sej5%1cE=5 (s: 72, msg8)
+
+A..BA.........B..CD.E....D.CE
+G1jqG.n 9aKb`Fq78RY>gk:dVYXRg (s: 36, msg8)
+V%QPVWT^he*Y6ZPcU'B@>?3:(BN'> (s: 35, msg9)
+
+A.B........A..CD.E....D.CE.B
+qG.n 9aKb`Fq78RY>gk:dVYXRgi. (s: 39, msg8)
+PVWT^he*Y6ZPcU'B@>?3:(BN'>gW (s: 38, msg9)
+
+A..BC.D....AB.......DC
+b%P^-k=8]Jfb^@.q(/n"=- (s: 1, msg1)
+b%P^-k=8]Jfb^@.q(/n"=- (s: 1, msg2)
+b%P^-k=8]Jfb^@.q(/n"=- (s: 1, msg3)
+
+AB......A.C.D.BD.C
+53 HSa:.5fOLPJ3P-O (s: 30, msg1)
+53 9:V4.5fOLPJ3P-O (s: 30, msg2)
+HQn#0X3OHp&-`=Q`_& (s: 35, msg3)
+
+AB......A.C.D.BD.CB
+53 HSa:.5fOLPJ3P-O3 (s: 30, msg1)
+53 9:V4.5fOLPJ3P-O3 (s: 30, msg2)
+HQn#0X3OHp&-`=Q`_&Q (s: 35, msg3)
+
+A........BCD.AD.BA.C
+3 9:V4.5fOLPJ3P-O3QL (s: 31, msg2)
+Qn#0X3OHp&-`=Q`_&Q?- (s: 36, msg3)
+
+ABC.DC.AD.B
+OLPJ3P-O3QL (s: 40, msg2)
+dN1D-15d-)N (s: 70, msg2)
+IhY47YaI72h (s: 80, msg3)
+
+AB.CB..C.A...D....D
+LPJ3P-O3QL:[m`Ko<h` (s: 41, msg2)
+N1D-15d-)NcYB^r/*i^ (s: 71, msg2)
+
+AB.CB..C.A.D....D
+-`=Q`_&Q?-0*M8:m* (s: 46, msg3)
+hY47YaI72hJ%#:n(% (s: 81, msg3)
+
+AB...C...C........A...D...DB
+oY$X6\2kK\[c_JQAHaom'#:^?n:Y (s: 68, msg7)
+_%E3KbOUBb7i?VFmc+_o&65Sej5% (s: 71, msg8)
+)&\%79MJp9,6l4S^5H)I*Li(Afi& (s: 69, msg9)
+
+A...B...B......C.....D...DA.C
+Y$X6\2kK\[c_JQAHaom'#:^?n:YeH (s: 69, msg7)
+%E3KbOUBb7i?VFmc+_o&65Sej5%1c (s: 72, msg8)
+&\%79MJp9,6l4S^5H)I*Li(Afi&?5 (s: 70, msg9)
+
+A..B...B......C.....D...D..CA
+$X6\2kK\[c_JQAHaom'#:^?n:YeH$ (s: 70, msg7)
+E3KbOUBb7i?VFmc+_o&65Sej5%1cE (s: 73, msg8)
+
+A..B...B......C.....D...D..CA.D
+$X6\2kK\[c_JQAHaom'#:^?n:YeH$7: (s: 70, msg7)
+E3KbOUBb7i?VFmc+_o&65Sej5%1cE=5 (s: 73, msg8)
+
+A..BA.........B..CD......D.C
+G1jqG.n 9aKb`Fq78RY>gk:dVYXR (s: 36, msg8)
+V%QPVWT^he*Y6ZPcU'B@>?3:(BN' (s: 35, msg9)
+
+A..........A..BC.D....C.BD
+qG.n 9aKb`Fq78RY>gk:dVYXRg (s: 39, msg8)
+PVWT^he*Y6ZPcU'B@>?3:(BN'> (s: 38, msg9)
+
+A...........BC.D....C.BD.A
+.n 9aKb`Fq78RY>gk:dVYXRgi. (s: 41, msg8)
+WT^he*Y6ZPcU'B@>?3:(BN'>gW (s: 40, msg9)
+
+A..B..C....AB.......C
+b%P^-k=8]Jfb^@.q(/n"= (s: 1, msg1)
+b%P^-k=8]Jfb^@.q(/n"= (s: 1, msg2)
+b%P^-k=8]Jfb^@.q(/n"= (s: 1, msg3)
+
+AB.C.....A.......CB
+^-k=8]Jfb^@.q(/n"=- (s: 4, msg1)
+^-k=8]Jfb^@.q(/n"=- (s: 4, msg2)
+^-k=8]Jfb^@.q(/n"=- (s: 4, msg3)
+
+AB......A...C.BC
+53 HSa:.5fOLPJ3P (s: 30, msg1)
+53 9:V4.5fOLPJ3P (s: 30, msg2)
+HQn#0X3OHp&-`=Q` (s: 35, msg3)
+
+A........B.C.AC.B
+3 HSa:.5fOLPJ3P-O (s: 31, msg1)
+3 9:V4.5fOLPJ3P-O (s: 31, msg2)
+Qn#0X3OHp&-`=Q`_& (s: 36, msg3)
+
+A........B.C.AC.BA
+3 HSa:.5fOLPJ3P-O3 (s: 31, msg1)
+3 9:V4.5fOLPJ3P-O3 (s: 31, msg2)
+Qn#0X3OHp&-`=Q`_&Q (s: 36, msg3)
+
+A.B.CB.AC
+OLPJ3P-O3 (s: 40, msg1)
+g+jX$j3g$ (s: 68, msg1)
+OLPJ3P-O3 (s: 40, msg2)
+dN1D-15d- (s: 70, msg2)
+&-`=Q`_&Q (s: 45, msg3)
+IhY47YaI7 (s: 80, msg3)
+
+AB.CB..C.A
+LPJ3P-O3QL (s: 41, msg2)
+N1D-15d-)N (s: 71, msg2)
+-`=Q`_&Q?- (s: 46, msg3)
+hY47YaI72h (s: 81, msg3)
+
+A.BA..B.....C....C
+PJ3P-O3QL:[m`Ko<h` (s: 42, msg2)
+1D-15d-)NcYB^r/*i^ (s: 72, msg2)
+
+A........A.B.C..C.B
+`!>i7c&A9`qdN1D-15d (s: 59, msg2)
+6_2N`[Iqr6nDO1$&1%D (s: 90, msg5)
+
+A.BA..B...C....C
+`=Q`_&Q?-0*M8:m* (s: 47, msg3)
+Y47YaI72hJ%#:n(% (s: 82, msg3)
+
+A...A......B.....C...C..B
+Z)f!ZX_d9o'43`"bi>g0,>aE4 (s: 64, msg5)
+\2kK\[c_JQAHaom'#:^?n:YeH (s: 73, msg7)
+bOUBb7i?VFmc+_o&65Sej5%1c (s: 76, msg8)
+9MJp9,6l4S^5H)I*Li(Afi&?5 (s: 74, msg9)
+
+AB.C....B.AC
+OMZdeo9FMiOd (s: 51, msg7)
+RY>gk:dVYXRg (s: 53, msg8)
+'B@>?3:(BN'> (s: 52, msg9)
+
+AB.C....B.AC..B
+OMZdeo9FMiOdRBM (s: 51, msg7)
+'B@>?3:(BN'>gWB (s: 52, msg9)
+
+A.....A..B....C...C........B
+MiOdRBMn:oY$X6\2kK\[c_JQAHao (s: 59, msg7)
+BN'>gWBkV)&\%79MJp9,6l4S^5H) (s: 60, msg9)
+
+A....B...B........A...C...C
+oY$X6\2kK\[c_JQAHaom'#:^?n: (s: 68, msg7)
+_%E3KbOUBb7i?VFmc+_o&65Sej5 (s: 71, msg8)
+)&\%79MJp9,6l4S^5H)I*Li(Afi (s: 69, msg9)
+
+A...B...B............C...CA
+Y$X6\2kK\[c_JQAHaom'#:^?n:Y (s: 69, msg7)
+%E3KbOUBb7i?VFmc+_o&65Sej5% (s: 72, msg8)
+&\%79MJp9,6l4S^5H)I*Li(Afi& (s: 70, msg9)
+
+A...A......B.....C...C..B..C
+\2kK\[c_JQAHaom'#:^?n:YeH$7: (s: 73, msg7)
+bOUBb7i?VFmc+_o&65Sej5%1cE=5 (s: 76, msg8)
+
+A..BA.........B...C......C
+G1jqG.n 9aKb`Fq78RY>gk:dVY (s: 36, msg8)
+V%QPVWT^he*Y6ZPcU'B@>?3:(B (s: 35, msg9)
+
+A..........A..BC......C.B
+qG.n 9aKb`Fq78RY>gk:dVYXR (s: 39, msg8)
+PVWT^he*Y6ZPcU'B@>?3:(BN' (s: 38, msg9)
+
+A..B.......AB
+b%P^-k=8]Jfb^ (s: 1, msg1)
+b%P^-k=8]Jfb^ (s: 1, msg2)
+b%P^-k=8]Jfb^ (s: 1, msg3)
+
+A..B.....A.......B
+^-k=8]Jfb^@.q(/n"= (s: 4, msg1)
+^-k=8]Jfb^@.q(/n"= (s: 4, msg2)
+^-k=8]Jfb^@.q(/n"= (s: 4, msg3)
+
+A.B.............BA
+-k=8]Jfb^@.q(/n"=- (s: 5, msg1)
+-k=8]Jfb^@.q(/n"=- (s: 5, msg2)
+-k=8]Jfb^@.q(/n"=- (s: 5, msg3)
+
+AB......A.....B
+53 HSa:.5fOLPJ3 (s: 30, msg1)
+53 9:V4.5fOLPJ3 (s: 30, msg2)
+HQn#0X3OHp&-`=Q (s: 35, msg3)
+
+A..........B.AB
+3 HSa:.5fOLPJ3P (s: 31, msg1)
+3 9:V4.5fOLPJ3P (s: 31, msg2)
+Qn#0X3OHp&-`=Q` (s: 36, msg3)
+
+A.B..B.A
+OLPJ3P-O (s: 40, msg1)
+g+jX$j3g (s: 68, msg1)
+OLPJ3P-O (s: 40, msg2)
+dN1D-15d (s: 70, msg2)
+&-`=Q`_& (s: 45, msg3)
+IhY47YaI (s: 80, msg3)
+DO1$&1%D (s: 101, msg5)
+
+A.BA..B
+PJ3P-O3 (s: 42, msg1)
+jX$j3g$ (s: 70, msg1)
+PJ3P-O3 (s: 42, msg2)
+1D-15d- (s: 72, msg2)
+`=Q`_&Q (s: 47, msg3)
+Y47YaI7 (s: 82, msg3)
+
+A...A.....B....B
+3P-O3QL:[m`Ko<h` (s: 44, msg2)
+-15d-)NcYB^r/*i^ (s: 74, msg2)
+
+A........A...B..B
+`!>i7c&A9`qdN1D-1 (s: 59, msg2)
+6_2N`[Iqr6nDO1$&1 (s: 90, msg5)
+
+A...A...B....B
+Q`_&Q?-0*M8:m* (s: 49, msg3)
+7YaI72hJ%#:n(% (s: 84, msg3)
+
+A..B.B.......A
+W]O,5,QVB9D/XW (s: 18, msg4)
+[Ip-\-q6CRHG"[ (s: 24, msg5)
+@+23K3qJ$^)NQ@ (s: 23, msg6)
+
+A...A............B...B
+Z)f!ZX_d9o'43`"bi>g0,> (s: 64, msg5)
+\2kK\[c_JQAHaom'#:^?n: (s: 73, msg7)
+bOUBb7i?VFmc+_o&65Sej5 (s: 76, msg8)
+9MJp9,6l4S^5H)I*Li(Afi (s: 74, msg9)
+
+A.....B...B..A
+43`"bi>g0,>aE4 (s: 75, msg5)
+Haom'#:^?n:YeH (s: 84, msg7)
+c+_o&65Sej5%1c (s: 87, msg8)
+5H)I*Li(Afi&?5 (s: 85, msg9)
+
+A...B...B........A
+`"bi>g0,>aE4-6_2N` (s: 77, msg5)
+%QkV"\=H"W)/[2d#D% (s: 2, msg7)
+%QkV"\=H"W)/[2d#D% (s: 2, msg8)
+%QkV"\=H"W)/[2d#D% (s: 2, msg9)
+
+AB......B.A
+OMZdeo9FMiO (s: 51, msg7)
+RY>gk:dVYXR (s: 53, msg8)
+'B@>?3:(BN' (s: 52, msg9)
+
+A.B....A..B
+MZdeo9FMiOd (s: 52, msg7)
+Y>gk:dVYXRg (s: 54, msg8)
+B@>?3:(BN'> (s: 53, msg9)
+
+A.B....A..B..A
+MZdeo9FMiOdRBM (s: 52, msg7)
+B@>?3:(BN'>gWB (s: 53, msg9)
+
+A....B..A..B
+deo9FMiOdRBM (s: 54, msg7)
+>?3:(BN'>gWB (s: 55, msg9)
+
+A.....A.......B...B
+MiOdRBMn:oY$X6\2kK\ (s: 59, msg7)
+BN'>gWBkV)&\%79MJp9 (s: 60, msg9)
+
+A....B...B........A
+oY$X6\2kK\[c_JQAHao (s: 68, msg7)
+_%E3KbOUBb7i?VFmc+_ (s: 71, msg8)
+)&\%79MJp9,6l4S^5H) (s: 69, msg9)
+
+A.....B...B..A..B
+Haom'#:^?n:YeH$7: (s: 84, msg7)
+c+_o&65Sej5%1cE=5 (s: 87, msg8)
+
+A..BA.........B
+G1jqG.n 9aKb`Fq (s: 36, msg8)
+V%QPVWT^he*Y6ZP (s: 35, msg9)
+
+A..........A...B......B
+qG.n 9aKb`Fq78RY>gk:dVY (s: 39, msg8)
+PVWT^he*Y6ZPcU'B@>?3:(B (s: 38, msg9)

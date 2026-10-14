@@ -1,0 +1,615 @@
+
+<h2 class="sr-only">Cipher solver v8: Web Worker accelerated multi-threaded search</h2>
+<style>
+  #app{font-family:var(--font-mono);font-size:13px;padding:1rem;}
+  .label{font-size:11px;color:var(--color-text-secondary);margin-bottom:3px;}
+  .row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:10px;}
+  .metric{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:7px 12px;min-width:88px;}
+  .metric .val{font-size:18px;font-weight:500;color:var(--color-text-primary);}
+  .metric .lab{font-size:10px;color:var(--color-text-secondary);}
+  button{cursor:pointer;padding:5px 12px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-primary);font-family:var(--font-mono);font-size:12px;}
+  button:hover{background:var(--color-background-secondary);}
+  button.active{background:var(--color-background-info);color:var(--color-text-info);border-color:var(--color-border-info);}
+  input[type=number]{width:58px;padding:4px 7px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);font-family:var(--font-mono);font-size:12px;}
+  #log{height:90px;overflow-y:auto;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:7px;font-size:11px;line-height:1.6;}
+  #log .e{color:var(--color-text-secondary);}#log .g{color:var(--color-text-success);}#log .w{color:var(--color-text-warning);}#log .b{color:var(--color-text-info);}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  canvas{width:100%;display:block;}
+  #msg-display{overflow-x:auto;margin-top:4px;}
+  table.cov{border-collapse:collapse;font-size:11px;}
+  table.cov td,table.cov th{border:0.5px solid var(--color-border-tertiary);padding:2px 4px;text-align:center;white-space:nowrap;}
+  table.cov th{color:var(--color-text-secondary);background:var(--color-background-secondary);}
+  td.hit{background:var(--color-background-success);color:var(--color-text-success);}
+  td.miss{background:var(--color-background-danger);color:var(--color-text-danger);}
+  td.fro{background:var(--color-background-warning);color:var(--color-text-warning);font-weight:500;}
+  td.unk{color:var(--color-text-tertiary);}
+  .section-title{font-size:11px;color:var(--color-text-secondary);margin:10px 0 4px;border-bottom:0.5px solid var(--color-border-tertiary);padding-bottom:3px;}
+  .stat-box{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:10px 14px;font-size:12px;line-height:2.0;}
+  .stat-box b{font-weight:500;}
+  #pt-display{overflow-x:auto;}
+  table.pt{border-collapse:collapse;font-size:11px;width:100%;}
+  table.pt td,table.pt th{border:0.5px solid var(--color-border-tertiary);padding:3px 5px;text-align:left;}
+  table.pt th{color:var(--color-text-secondary);background:var(--color-background-secondary);white-space:nowrap;}
+  table.pt td.ct{font-family:var(--font-mono);letter-spacing:1px;word-break:break-all;}
+  table.pt td.pt{font-family:var(--font-mono);letter-spacing:1px;word-break:break-all;}
+  table.pt td.dc{font-family:var(--font-mono);letter-spacing:1px;word-break:break-all;color:var(--color-text-info);}
+  td.miss-pt{color:var(--color-text-danger);}
+  #sub-display{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:10px;font-size:11px;line-height:1.8;font-family:var(--font-mono);}
+  #sub-display b{font-weight:500;}
+  .freq-bar{display:inline-block;height:8px;background:var(--color-background-info);border-radius:2px;vertical-align:middle;margin-left:4px;}
+  #final-out{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:10px;font-size:10px;line-height:1.7;max-height:200px;overflow-y:auto;white-space:pre-wrap;word-break:break-all;color:var(--color-text-primary);}
+  .worker-badge{display:inline-block;font-size:10px;padding:1px 5px;border-radius:3px;background:var(--color-background-secondary);color:var(--color-text-secondary);margin-left:4px;}
+  .worker-badge.active{background:var(--color-background-success);color:var(--color-text-success);}
+  #worker-status{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;}
+</style>
+
+<div id="app">
+  <div class="row">
+    <div><div class="label">swaps/letter (k)</div><input type="number" id="k-val" value="2" min="1" max="8"></div>
+    <div><div class="label">timeout (s)</div><input type="number" id="timeout-val" value="60" min="5" max="600"></div>
+    <div><div class="label">hop after (stale)</div><input type="number" id="hop-val" value="800" min="50" max="20000"></div>
+    <div><div class="label">workers</div><input type="number" id="workers-val" value="4" min="1" max="16"></div>
+    <div class="row" style="margin:0;gap:6px;">
+      <button id="btn-start">Start</button>
+      <button id="btn-stop">Stop</button>
+      <button id="btn-reset">Reset</button>
+      <button id="btn-export">Export best</button>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="metric"><div class="val" id="m-minf">0</div><div class="lab">min frontier ★</div></div>
+    <div class="metric"><div class="val" id="m-front">0</div><div class="lab">frontier sum</div></div>
+    <div class="metric"><div class="val" id="m-mean">0.0</div><div class="lab">mean frontier</div></div>
+    <div class="metric"><div class="val" id="m-iters">0</div><div class="lab">total iterations</div></div>
+    <div class="metric"><div class="val" id="m-hops">0</div><div class="lab">basin hops</div></div>
+    <div class="metric"><div class="val" id="m-elapsed">0s</div><div class="lab">elapsed</div></div>
+    <div class="metric"><div class="val" id="m-rate">0</div><div class="lab">iters/s</div></div>
+  </div>
+
+  <div class="section-title">worker status</div>
+  <div id="worker-status"></div>
+
+  <div class="section-title">search log</div>
+  <div id="log"></div>
+
+  <div class="section-title">coverage — yellow = frontier, · = beyond frontier (unverified greedy)</div>
+  <div id="msg-display"></div>
+
+  <div class="grid2" style="margin-top:10px;">
+    <div>
+      <div class="section-title">min frontier over time</div>
+      <div style="position:relative;height:130px;"><canvas id="chart-minf" role="img" aria-label="Min frontier over time">Min frontier over time.</canvas></div>
+    </div>
+    <div>
+      <div class="section-title">per-message frontier</div>
+      <div style="position:relative;height:130px;"><canvas id="chart-dist" role="img" aria-label="Per-message frontier">Per-message frontier depths.</canvas></div>
+    </div>
+  </div>
+
+  <div class="section-title">full plaintext — green = within frontier (verified), dim = beyond (greedy best-effort)</div>
+  <div id="pt-display"></div>
+
+  <div class="section-title">substitution cipher analysis — frequency mapping of plaintext indices → English</div>
+  <div id="sub-display">Run the solver to see substitution analysis.</div>
+
+  <div class="section-title">statistics</div>
+  <div class="stat-box" id="stat-box">Run the solver to compute statistics.</div>
+
+  <div class="section-title">state export</div>
+  <div id="final-out">Press "Export best" or stop/timeout.</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+// ── shared data ───────────────────────────────────────────────────────────────
+const MSGS=[
+  [50,66,5,48,62,13,75,29,24,61,42,70,66,62,32,14,81,8,15,78,2,29,13,49,1,80,82,40,63,81,21,19,0,40,51,65,26,14,21,70,47,44,48,42,19,48,13,47,19,49,72,31,5,24,3,43,59,67,33,49,41,60,21,26,30,5,25,20,71,11,74,56,4,74,19,71,4,51,41,43,80,72,54,63,79,81,15,16,44,31,30,12,33,57,28,13,64,43,48],
+  [80,66,5,48,62,13,75,29,24,61,42,70,66,62,32,14,81,8,15,78,2,29,13,49,1,29,11,30,52,81,21,19,0,25,26,54,20,14,21,70,47,44,48,42,19,48,13,47,19,49,44,26,59,77,64,43,79,28,72,64,1,30,73,23,67,6,33,25,64,81,68,46,17,36,13,17,21,68,13,9,46,67,57,34,62,82,15,10,73,62,2,11,65,72,37,44,10,43,68,62,9,34,18],
+  [36,66,5,48,62,13,75,29,24,61,42,70,66,62,32,14,81,8,15,78,2,29,13,49,1,69,76,52,9,48,66,80,22,64,57,40,49,78,3,16,56,19,47,40,80,6,13,64,29,49,64,63,6,49,31,13,16,10,45,24,26,77,10,60,81,61,34,54,70,21,15,4,66,77,42,37,30,22,0,11,41,72,57,20,23,57,65,41,23,18,72,42,5,3,26,78,8,5,54,45,77,25,64,61,16,44,54,51,20,63,25,11,26,45,53,60,38,34],
+  [76,66,5,49,75,54,69,46,32,1,42,60,26,48,50,80,32,24,55,61,47,12,21,12,49,54,34,25,36,15,56,55,20,9,8,62,13,82,9,44,29,60,53,82,42,80,5,43,71,3,80,77,47,78,34,25,62,18,10,49,62,64,52,81,11,66,62,13,47,17,52,70,26,23,32,31,64,23,35,32,50,6,1,25,8,37,47,43,26,76,65,68,80,17,7,45,63,14,53,63,60,16],
+  [63,66,5,49,75,54,2,60,29,40,78,47,60,75,67,71,60,2,65,7,47,14,45,74,59,41,80,13,60,13,81,22,35,50,40,39,2,59,48,31,76,2,80,75,1,56,67,11,21,8,40,65,45,75,55,39,60,42,13,3,22,57,2,6,58,9,70,1,58,56,63,68,25,79,7,20,19,64,2,66,73,30,71,16,12,30,65,37,20,13,22,63,18,46,64,59,41,81,82,22,78,36,47,17,4,6,17,5,36,79,63,1,64,69,15,43,4,58,56,31,14,64,58,18,44,78,69,1,0,46,20,71,73,25,35,8,24],
+  [34,66,5,49,75,54,23,74,11,13,28,26,19,48,67,57,37,60,34,28,74,10,17,32,11,18,19,43,19,81,42,4,62,9,46,49,32,51,76,58,4,43,47,17,67,79,21,32,44,16,30,37,26,28,41,68,57,34,51,10,69,70,8,6,46,43,18,39,47,43,15,13,33,30,35,62,37,0,37,5,38,55,37,13,40,25,9,21,11,64,5,79,42,68,11,71,11,48,3,67,61,40,22,14,35,50,61,39,11,2,66,49,51,53,17,73,36,75,74,54,24,30,54,70],
+  [27,66,5,49,75,54,2,60,29,40,2,55,9,15,59,18,68,3,36,5,47,77,44,38,1,18,28,76,4,34,60,63,58,80,17,54,79,75,48,54,55,19,62,64,14,47,51,70,75,5,11,47,45,58,68,69,79,25,38,45,73,47,68,50,34,45,78,26,79,57,4,56,22,60,18,75,43,60,59,67,63,42,49,33,40,65,79,77,7,3,26,62,31,78,26,57,69,40,4,23,26,13,67,42,38,72,11,39,65,60,25,6,80,66,68,77,59,78,19],
+  [77,66,5,49,75,54,2,60,29,40,2,55,9,15,59,18,68,3,36,5,47,60,21,80,1,72,55,16,82,35,57,19,1,66,18,27,39,17,74,81,39,14,78,0,25,65,43,66,64,38,81,23,24,50,57,30,71,75,26,68,54,57,56,50,71,73,14,21,8,32,26,63,5,37,19,43,66,47,53,34,66,23,73,31,54,38,77,67,11,63,79,6,22,21,51,69,74,21,5,17,67,37,29,21,60,14,82,44,30,4,20,42,35,1,31,54,46,20,40,30],
+  [33,66,5,49,75,54,2,60,29,40,2,55,9,15,59,18,68,3,36,5,47,33,21,59,44,18,28,76,59,34,60,63,79,27,12,54,5,49,48,54,55,52,62,72,69,10,57,22,58,48,67,53,7,34,32,30,31,19,26,8,34,46,7,30,71,55,34,75,54,9,6,60,5,23,25,45,42,80,25,12,22,76,20,51,62,21,40,9,41,10,44,73,8,33,70,73,6,31,21,72,5,40,61,51,42,66,64,74,61,25,63,42,24,41]
+];
+const N=83, NM=MSGS.length;
+const EN_FREQ=[0.0817,0.0149,0.0278,0.0425,0.1270,0.0223,0.0202,0.0609,0.0697,0.0015,0.0077,0.0403,0.0241,0.0675,0.0751,0.0193,0.0010,0.0599,0.0633,0.0906,0.0276,0.0098,0.0236,0.0015,0.0197,0.0007];
+const EN_ORDER=[4,19,0,14,8,13,18,7,17,3,11,2,20,12,22,5,6,24,15,1,21,10,9,23,16,25];
+
+// ── Worker source code (runs in separate thread) ──────────────────────────────
+const WORKER_SRC = `
+const MSGS=${JSON.stringify(MSGS)};
+const N=${N}, NM=${NM};
+
+function randPerm(){
+  const p=Array.from({length:N},(_,i)=>i);
+  for(let i=N-1;i>0;i--){const j=0|Math.random()*(i+1);[p[i],p[j]]=[p[j],p[i]];}
+  return p;
+}
+function buildLP(base,swaps){
+  const p=base.slice();
+  for(const[i,j]of swaps)[p[i],p[j]]=[p[j],p[i]];
+  return p;
+}
+function stepState(state,base,lp){
+  const ns=new Array(N);
+  for(let i=0;i<N;i++)ns[i]=state[base[lp[i]]];
+  return ns;
+}
+function frontierOf(msg,initState,base,lps){
+  let state=initState.slice();
+  for(let t=0;t<msg.length-1;t++){
+    const target=msg[t+1];
+    let found=false;
+    for(let p=0;p<26;p++){
+      if(stepState(state,base,lps[p])[0]===target){
+        state=stepState(state,base,lps[p]);
+        found=true;break;
+      }
+    }
+    if(!found)return t;
+  }
+  return msg.length-1;
+}
+function allFrontiers(initState,base,lps){
+  return MSGS.map(m=>frontierOf(m,initState,base,lps));
+}
+function scoreOf(fs){
+  let mn=fs[0],sum=fs[0];
+  for(let i=1;i<NM;i++){if(fs[i]<mn)mn=fs[i];sum+=fs[i];}
+  return{mn,sum,score:mn*100000+sum};
+}
+function randomSwaps(k){
+  const swaps=[],used=new Set();
+  while(swaps.length<k){
+    const a=0|Math.random()*N,b=0|Math.random()*N;
+    if(a!==b&&!used.has(a)&&!used.has(b)){used.add(a);used.add(b);swaps.push([a,b]);}
+  }
+  return swaps;
+}
+function perturbSwaps(swaps,k){
+  const ns=swaps.map(s=>s.slice());
+  const idx=0|Math.random()*k;
+  ns[idx][Math.random()<0.5?0:1]=0|Math.random()*N;
+  if(ns[idx][0]===ns[idx][1])ns[idx][1]=(ns[idx][1]+1)%N;
+  return ns;
+}
+function perturbBase(perm,steps){
+  const p=perm.slice();
+  for(let s=0;s<steps;s++){const i=0|Math.random()*N,j=0|Math.random()*N;[p[i],p[j]]=[p[j],p[i]];}
+  return p;
+}
+function fullPlaintext(msg,initState,base,lps){
+  let state=initState.slice();
+  const pt=[];
+  let frontier=-1,verified=true;
+  for(let t=0;t<msg.length-1;t++){
+    const target=msg[t+1];
+    let chosen=-1;
+    for(let p=0;p<26;p++){
+      const ns=stepState(state,base,lps[p]);
+      if(ns[0]===target){chosen=p;break;}
+    }
+    if(chosen>=0){
+      state=stepState(state,base,lps[chosen]);
+      pt.push({idx:chosen,verified});
+      if(verified)frontier=t;
+    } else {
+      if(verified)verified=false;
+      state=stepState(state,base,lps[0]);
+      pt.push({idx:0,verified:false,miss:true});
+    }
+  }
+  return{frontier,pt};
+}
+
+// Tight synchronous search loop — no UI, no yielding
+self.onmessage=function(e){
+  const{k,timeoutSec,hopLimit,workerId}=e.data;
+  let initState=Array.from({length:N},(_,i)=>i);
+  let base=randPerm();
+  let allSwaps=Array.from({length:26},()=>randomSwaps(k));
+  let lps=allSwaps.map(sw=>buildLP(base,sw));
+  let curFs=allFrontiers(initState,base,lps);
+  let cur=scoreOf(curFs);
+  let best=cur;
+  let bestFrontiers=curFs.slice();
+  let bestSnap={initState:initState.slice(),base:base.slice(),allSwaps:allSwaps.map(s=>s.map(x=>x.slice())),frontiers:curFs.slice(),k};
+  let bestAllPT=null;
+
+  let iters=0,hops=0,noProgress=0,staleAtCur=0;
+  const startTime=Date.now();
+  // Report interval: send status every ~200ms worth of work
+  const REPORT_EVERY=5000; // iterations between status posts
+  const timeoutMs=timeoutSec*1000;
+
+  while(true){
+    // Run a batch of iterations before checking time
+    for(let b=0;b<REPORT_EVERY;b++){
+      iters++;
+      const r=Math.random();
+      let nSwaps=allSwaps.map(s=>s.map(x=>x.slice()));
+      let nBase=base.slice();
+      let nInit=initState.slice();
+
+      if(r<1e-7){const i=0|Math.random()*N,j=0|Math.random()*N;[nInit[i],nInit[j]]=[nInit[j],nInit[i]];}
+      else if(r<0.50){const li=0|Math.random()*26;nSwaps[li]=perturbSwaps(allSwaps[li],k);}
+      else if(r<0.72){
+        const n=(0|Math.random()*3)+2,used=new Set();
+        for(let q=0;q<n;q++){let li;do{li=0|Math.random()*26;}while(used.has(li));used.add(li);nSwaps[li]=perturbSwaps(allSwaps[li],k);}
+      }
+      else if(r<0.88){nBase=perturbBase(base,1);}
+      else{nBase=perturbBase(base,2);}
+
+      const nLPs=nSwaps.map(sw=>buildLP(nBase,sw));
+      const nFs=allFrontiers(nInit,nBase,nLPs);
+      const nS=scoreOf(nFs);
+
+      if(nS.score>cur.score){
+        cur=nS;allSwaps=nSwaps;base=nBase;initState=nInit;lps=nLPs;curFs=nFs;
+        noProgress=0;staleAtCur=0;
+        if(nS.score>best.score){
+          best=nS;bestFrontiers=nFs.slice();
+          bestAllPT=MSGS.map(m=>fullPlaintext(m,nInit,nBase,nLPs));
+          bestSnap={initState:nInit.slice(),base:nBase.slice(),allSwaps:nSwaps.map(s=>s.map(x=>x.slice())),frontiers:nFs.slice(),k};
+          // Immediately post new best to main thread
+          self.postMessage({type:'best',workerId,iters,hops,mn:best.mn,sum:best.sum,frontiers:bestFrontiers.slice(),snap:bestSnap,allPT:bestAllPT});
+        }
+      } else if(nS.score===cur.score){
+        staleAtCur++;
+        allSwaps=nSwaps;base=nBase;initState=nInit;lps=nLPs;curFs=nFs;cur=nS;
+        if(staleAtCur>4){noProgress++;staleAtCur=0;}
+      } else {
+        noProgress++;
+      }
+
+      if(noProgress>=hopLimit){
+        hops++;noProgress=0;staleAtCur=0;
+        const ht=Math.random();
+        if(ht<0.30){const nl=(0|Math.random()*4)+1;for(let q=0;q<nl;q++)allSwaps[0|Math.random()*26]=randomSwaps(k);}
+        else if(ht<0.52){base=perturbBase(base,3);}
+        else if(ht<0.70){base=perturbBase(base,4+(0|Math.random()*10));}
+        else if(ht<0.84){base=randPerm();}
+        else{base=randPerm();allSwaps=Array.from({length:26},()=>randomSwaps(k));}
+        lps=allSwaps.map(sw=>buildLP(base,sw));
+        curFs=allFrontiers(initState,base,lps);
+        cur=scoreOf(curFs);
+      }
+    }
+
+    const elapsed=Date.now()-startTime;
+    // Send periodic heartbeat
+    self.postMessage({type:'tick',workerId,iters,hops,elapsed,mn:cur.mn});
+
+    if(elapsed>=timeoutMs){
+      self.postMessage({type:'done',workerId,iters,hops,elapsed:elapsed/1000});
+      break;
+    }
+  }
+};
+`;
+
+// ── UI state ──────────────────────────────────────────────────────────────────
+let workers=[], running=false, minFChart=null, distChart=null;
+let mfData={labels:[],data:[]};
+let bestFrontiers=Array(NM).fill(0), bestSnap=null;
+let bestAllPT=null, bestSub=null;
+let globalIters=0, globalHops=0, startTime=0;
+let workerStats={}; // workerId -> {iters, hops, mn}
+let lastChartUpdate=0, lastDisplayUpdate=0;
+let globalBestScore=-1;
+
+function log(msg,cls){
+  const el=document.getElementById('log');
+  const d=document.createElement('div');d.className=cls||'e';
+  d.textContent='['+new Date().toLocaleTimeString()+'] '+msg;
+  el.appendChild(d);el.scrollTop=el.scrollHeight;
+}
+
+function scoreOf(fs){
+  let mn=fs[0],sum=fs[0];
+  for(let i=1;i<NM;i++){if(fs[i]<mn)mn=fs[i];sum+=fs[i];}
+  return{mn,sum,score:mn*100000+sum};
+}
+
+function updateWorkerStatus(){
+  const div=document.getElementById('worker-status');
+  let html='';
+  for(const[id,s] of Object.entries(workerStats)){
+    html+=`<span class="worker-badge active">W${id} F=${s.mn}</span>`;
+  }
+  div.innerHTML=html||'No workers running.';
+}
+
+function updateMetrics(){
+  const elapsed=(Date.now()-startTime)/1000;
+  const s=scoreOf(bestFrontiers);
+  document.getElementById('m-minf').textContent=s.mn;
+  document.getElementById('m-front').textContent=s.sum;
+  document.getElementById('m-mean').textContent=(s.sum/NM).toFixed(1);
+  document.getElementById('m-iters').textContent=globalIters>9999?(globalIters/1000).toFixed(1)+'k':globalIters;
+  document.getElementById('m-hops').textContent=globalHops;
+  document.getElementById('m-elapsed').textContent=elapsed.toFixed(1)+'s';
+  const rate=elapsed>0?Math.round(globalIters/elapsed):0;
+  document.getElementById('m-rate').textContent=rate>9999?(rate/1000).toFixed(0)+'k':rate;
+}
+
+function comb(n,k){let r=1;for(let i=0;i<k;i++)r=r*(n-i)/(i+1);return Math.round(r);}
+function factorial(n){let r=1;for(let i=2;i<=n;i++)r*=i;return r;}
+function computeStats(frontiers,k,elapsed){
+  const mn=Math.min(...frontiers),mx=Math.max(...frontiers);
+  const mean=frontiers.reduce((a,b)=>a+b,0)/frontiers.length;
+  const bps=Math.log2(N);
+  const pStep=26/N;
+  const pR=f=>Math.pow(pStep,f).toExponential(2);
+  document.getElementById('stat-box').innerHTML=
+    '<b>frontiers:</b> min='+mn+' mean='+mean.toFixed(2)+' max='+mx+'<br>'+
+    '<b>P(greedy random depth d):</b> (26/'+N+')^d  d=1:'+pR(1)+'  d=5:'+pR(5)+'  d='+Math.round(mean)+':'+pR(Math.round(mean))+'<br>'+
+    '<b>P(all msgs reach min='+mn+' by chance):</b> '+Math.pow(pStep,NM*mn).toExponential(2)+'<br>'+
+    '<b>letter perm space:</b> C('+N+','+k+')·'+k+'!='+comb(N,k)*factorial(k)+'  |  workers: '+workers.length;
+}
+
+function analyzeSubstitution(allPT){
+  const counts=new Array(26).fill(0);
+  let total=0;
+  for(const{pt}of allPT){for(const{idx,miss}of pt){if(!miss){counts[idx]++;total++;}}}
+  if(total===0)return null;
+  const ranked=Array.from({length:26},(_,i)=>i).sort((a,b)=>counts[b]-counts[a]);
+  const subMap=new Array(26);
+  for(let r=0;r<26;r++)subMap[ranked[r]]=EN_ORDER[r];
+  const observed=counts.map(c=>c/total);
+  let chiSq=0;
+  for(let r=0;r<26;r++){
+    const obs=observed[ranked[r]],exp=EN_FREQ[EN_ORDER[r]];
+    chiSq+=Math.pow(obs-exp,2)/(exp+1e-10);
+  }
+  let ioc=0;
+  for(let i=0;i<26;i++)ioc+=counts[i]*(counts[i]-1);
+  ioc=ioc/(total*(total-1));
+  return{counts,total,subMap,ranked,chiSq,ioc};
+}
+
+function renderSubstitution(allPT,sub){
+  if(!sub)return 'No data yet.';
+  const{counts,total,subMap,ranked,chiSq,ioc}=sub;
+  const EN='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  let html='';
+  html+='<b>index of coincidence:</b> '+ioc.toFixed(5)+' (English≈0.0667, random≈0.0385)<br>';
+  html+='<b>chi-squared vs English:</b> '+chiSq.toFixed(3)+' (lower = more English-like)<br>';
+  html+='<b>substitution key</b> (plaintext index → English letter by frequency rank):<br>';
+  html+='<div style="margin:6px 0;display:flex;flex-wrap:wrap;gap:3px;">';
+  for(let r=0;r<26;r++){
+    const ptIdx=ranked[r],engLet=EN[EN_ORDER[r]],pct=(counts[ptIdx]/total*100).toFixed(1);
+    const barW=Math.round(counts[ptIdx]/total*200);
+    html+='<span style="display:inline-flex;align-items:center;gap:3px;background:var(--color-background-secondary);border-radius:3px;padding:1px 5px;font-size:10px;"><b>'+ptIdx+'</b>→'+engLet+'<span style="display:inline-block;width:'+barW+'px;height:6px;background:var(--color-background-info);border-radius:2px;min-width:2px;"></span>'+pct+'%</span>';
+  }
+  html+='</div>';
+  html+='<b>decoded messages (substitution applied to verified plaintext):</b><br>';
+  for(let m=0;m<allPT.length;m++){
+    const{pt,frontier}=allPT[m];
+    let decoded='';
+    for(let i=0;i<pt.length;i++){
+      const{idx,miss,verified}=pt[i];
+      if(miss)decoded+='_';
+      else{const c=EN[subMap[idx]];decoded+=verified?c:c.toLowerCase();}
+    }
+    html+='<div style="margin:2px 0;"><span style="color:var(--color-text-secondary);min-width:40px;display:inline-block;">M'+(m+1)+':</span> <span style="word-break:break-all;">'+decoded+'</span> <span style="color:var(--color-text-tertiary);font-size:10px;">(F='+frontier+')</span></div>';
+  }
+  return html;
+}
+
+function updateCoverage(frontiers){
+  const SHOW=50;
+  let html='<table class="cov"><tr><th>msg</th><th>len</th><th>F</th>';
+  for(let c=0;c<SHOW;c++)html+='<th>'+c+'</th>';
+  html+='</tr>';
+  for(let i=0;i<NM;i++){
+    const msg=MSGS[i],f=frontiers[i];
+    html+='<tr><td>'+(i+1)+'</td><td>'+msg.length+'</td><td>'+f+'</td>';
+    for(let c=0;c<Math.min(SHOW,msg.length-1);c++){
+      if(c===f)html+='<td class="fro">!</td>';
+      else if(c<f)html+='<td class="hit">+</td>';
+      else html+='<td class="miss">·</td>';
+    }
+    html+='</tr>';
+  }
+  html+='</table>';
+  document.getElementById('msg-display').innerHTML=html;
+}
+
+function updatePlaintext(allPT){
+  const EN='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  let html='<table class="pt"><tr><th>msg</th><th>ciphertext</th><th>plaintext indices</th><th>plaintext letters</th></tr>';
+  for(let m=0;m<NM;m++){
+    const{pt,frontier}=allPT[m];
+    const ctStr=MSGS[m].join(' ');
+    let idxStr='',letStr='';
+    for(let i=0;i<pt.length;i++){
+      const{idx,miss,verified}=pt[i];
+      if(miss){idxStr+='<span class="miss-pt">?</span> ';letStr+='<span class="miss-pt">_</span>';}
+      else if(verified){idxStr+='<b>'+idx+'</b> ';letStr+='<b>'+EN[idx]+'</b>';}
+      else{idxStr+='<span style="opacity:0.45">'+idx+'</span> ';letStr+='<span style="opacity:0.45">'+EN[idx]+'</span>';}
+    }
+    html+='<tr><td>M'+(m+1)+'<br><span style="font-size:9px;color:var(--color-text-tertiary)">F='+frontier+'</span></td>'+
+      '<td class="ct">'+MSGS[m].slice(0,60).join(' ')+(MSGS[m].length>60?'…':'')+'</td>'+
+      '<td class="pt">'+idxStr+'</td>'+
+      '<td class="dc">'+letStr+'</td></tr>';
+  }
+  html+='</table>';
+  document.getElementById('pt-display').innerHTML=html;
+}
+
+function formatExport(snap,frontiers,k,allPT,sub){
+  const lines=[],EN='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  lines.push('=== CIPHER STATE EXPORT (v8 – Web Worker) ===');
+  lines.push('k='+k+'  min frontier='+Math.min(...frontiers)+'  sum='+frontiers.reduce((a,b)=>a+b,0));
+  lines.push('per-message frontiers: ['+frontiers.join(', ')+']');
+  lines.push('');
+  lines.push('--- initial state ---');
+  lines.push(snap.initState.join(' '));
+  lines.push('');
+  lines.push('--- base permutation ---');
+  lines.push(snap.base.join(' '));
+  lines.push('');
+  lines.push('--- per-letter swap sets ---');
+  for(let l=0;l<26;l++)
+    lines.push(EN[l]+'('+l+'): '+snap.allSwaps[l].map(([a,b])=>'('+a+','+b+')').join(' '));
+  if(sub){
+    lines.push('');
+    lines.push('--- substitution analysis ---');
+    lines.push('IoC: '+sub.ioc.toFixed(5)+'  chi-sq: '+sub.chiSq.toFixed(3));
+    lines.push('Substitution map (pt index → English letter):');
+    lines.push(sub.subMap.map((e,i)=>i+'→'+EN[e]).join('  '));
+    lines.push('');
+    lines.push('--- decoded messages ---');
+    for(let m=0;m<NM;m++){
+      const{pt,frontier}=allPT[m];
+      const decoded=pt.map(({idx,miss})=>miss?'_':EN[sub.subMap[idx]]).join('');
+      lines.push('M'+(m+1)+' (F='+frontier+'): '+decoded);
+    }
+  }
+  return lines.join('\n');
+}
+
+function doExport(){
+  if(!bestSnap){document.getElementById('final-out').textContent='No state yet.';return;}
+  document.getElementById('final-out').textContent=
+    formatExport(bestSnap,bestFrontiers,bestSnap.k,bestAllPT,bestSub);
+}
+
+// ── message handler from workers ─────────────────────────────────────────────
+function onWorkerMessage(e){
+  const d=e.data;
+  if(d.type==='tick'){
+    // Aggregate iters/hops across workers
+    if(!workerStats[d.workerId]) workerStats[d.workerId]={iters:0,hops:0,mn:0};
+    workerStats[d.workerId].iters=d.iters;
+    workerStats[d.workerId].hops=d.hops;
+    workerStats[d.workerId].mn=d.mn;
+    // Sum totals
+    globalIters=Object.values(workerStats).reduce((a,s)=>a+s.iters,0);
+    globalHops=Object.values(workerStats).reduce((a,s)=>a+s.hops,0);
+    const now=Date.now();
+    if(now-lastChartUpdate>700){
+      lastChartUpdate=now;
+      const s=scoreOf(bestFrontiers);
+      mfData.labels.push(globalIters);mfData.data.push(s.mn);
+      if(mfData.labels.length>300){mfData.labels.shift();mfData.data.shift();}
+      if(minFChart){minFChart.data.labels=mfData.labels.slice();minFChart.data.datasets[0].data=mfData.data.slice();minFChart.update('none');}
+      if(distChart){
+        distChart.data.datasets[0].data=bestFrontiers.slice();
+        const mn=Math.min(...bestFrontiers);
+        distChart.data.datasets[0].backgroundColor=bestFrontiers.map(f=>f===mn?'#EF9F27':'#378ADD');
+        distChart.update('none');
+      }
+    }
+    if(now-lastDisplayUpdate>3000){
+      lastDisplayUpdate=now;
+      computeStats(bestFrontiers,bestSnap?bestSnap.k:2,(now-startTime)/1000);
+    }
+    updateMetrics();
+    updateWorkerStatus();
+  } else if(d.type==='best'){
+    workerStats[d.workerId]={iters:d.iters,hops:d.hops,mn:d.mn};
+    const newScore=d.mn*100000+d.sum;
+    if(newScore>globalBestScore){
+      globalBestScore=newScore;
+      bestFrontiers=d.frontiers;
+      bestSnap=d.snap;
+      bestAllPT=d.allPT;
+      bestSub=analyzeSubstitution(bestAllPT);
+      log('W'+d.workerId+' new best: minF='+d.mn+' sum='+d.sum+' IoC='+bestSub.ioc.toFixed(4),'b');
+      updateCoverage(bestFrontiers);
+      updatePlaintext(bestAllPT);
+      document.getElementById('sub-display').innerHTML=renderSubstitution(bestAllPT,bestSub);
+    }
+    updateMetrics();
+  } else if(d.type==='done'){
+    delete workerStats[d.workerId];
+    log('W'+d.workerId+' done: '+d.iters+' iters in '+d.elapsed.toFixed(1)+'s','w');
+    updateWorkerStatus();
+    // Check if all workers are done
+    if(Object.keys(workerStats).length===0){
+      running=false;
+      document.getElementById('btn-start').classList.remove('active');
+      log('All workers finished.','g');
+      updateMetrics();
+      computeStats(bestFrontiers,bestSnap?bestSnap.k:2,(Date.now()-startTime)/1000);
+      doExport();
+    }
+  }
+}
+
+function startSearch(){
+  if(running)return;
+  running=true;
+  globalBestScore=-1;
+  document.getElementById('btn-start').classList.add('active');
+  const k=parseInt(document.getElementById('k-val').value)||2;
+  const timeoutSec=parseInt(document.getElementById('timeout-val').value)||60;
+  const hopLimit=parseInt(document.getElementById('hop-val').value)||800;
+  const numWorkers=Math.max(1,Math.min(16,parseInt(document.getElementById('workers-val').value)||4));
+
+  globalIters=0;globalHops=0;workerStats={};
+  startTime=Date.now();
+  lastChartUpdate=0;lastDisplayUpdate=0;
+
+  log('Start v8: k='+k+' timeout='+timeoutSec+'s workers='+numWorkers,'g');
+
+  const blob=new Blob([WORKER_SRC],{type:'application/javascript'});
+  const url=URL.createObjectURL(blob);
+  workers=[];
+  for(let i=0;i<numWorkers;i++){
+    const w=new Worker(url);
+    w.onmessage=onWorkerMessage;
+    w.postMessage({k,timeoutSec,hopLimit,workerId:i+1});
+    workers.push(w);
+    log('Worker '+(i+1)+' started','e');
+  }
+  URL.revokeObjectURL(url);
+}
+
+function stopWorkers(){
+  workers.forEach(w=>w.terminate());
+  workers=[];
+  workerStats={};
+  running=false;
+  document.getElementById('btn-start').classList.remove('active');
+  log('Stopped all workers.','w');
+  updateWorkerStatus();
+  updateMetrics();
+  if(bestSnap) doExport();
+}
+
+document.getElementById('btn-start').addEventListener('click',startSearch);
+document.getElementById('btn-stop').addEventListener('click',stopWorkers);
+document.getElementById('btn-reset').addEventListener('click',()=>{
+  stopWorkers();
+  mfData={labels:[],data:[]};
+  globalIters=0;globalHops=0;globalBestScore=-1;
+  if(minFChart){minFChart.data.labels=[];minFChart.data.datasets[0].data=[];minFChart.update();}
+  if(distChart){distChart.data.datasets[0].data=Array(NM).fill(0);distChart.update();}
+  ['log','msg-display','pt-display','final-out'].forEach(id=>document.getElementById(id).innerHTML='');
+  document.getElementById('sub-display').innerHTML='Run the solver to see substitution analysis.';
+  document.getElementById('stat-box').innerHTML='Run the solver to compute statistics.';
+  bestFrontiers=Array(NM).fill(0);bestSnap=null;bestAllPT=null;bestSub=null;
+  document.getElementById('m-minf').textContent='0';
+  document.getElementById('m-front').textContent='0';
+  document.getElementById('m-mean').textContent='0.0';
+  document.getElementById('m-iters').textContent='0';
+  document.getElementById('m-hops').textContent='0';
+  document.getElementById('m-elapsed').textContent='0s';
+  document.getElementById('m-rate').textContent='0';
+  log('Reset.','e');
+});
+document.getElementById('btn-export').addEventListener('click',doExport);
+
+window.addEventListener('load',()=>{
+  const c1=document.getElementById('chart-minf').getContext('2d');
+  minFChart=new Chart(c1,{type:'line',data:{labels:[],datasets:[{label:'min frontier',data:[],borderColor:'#EF9F27',backgroundColor:'rgba(239,159,39,0.07)',pointRadius:0,tension:0.3,fill:true}]},options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false}},scales:{x:{display:false},y:{min:0,ticks:{font:{size:10}}}}}});
+  const c2=document.getElementById('chart-dist').getContext('2d');
+  distChart=new Chart(c2,{type:'bar',data:{labels:MSGS.map((_,i)=>'M'+(i+1)),datasets:[{label:'frontier',data:Array(NM).fill(0),backgroundColor:Array(NM).fill('#378ADD'),borderRadius:2}]},options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:10}}},y:{min:0,ticks:{font:{size:10}}}}}});
+});
+</script>

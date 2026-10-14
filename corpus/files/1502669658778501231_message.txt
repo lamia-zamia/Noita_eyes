@@ -1,0 +1,448 @@
+#!/usr/bin/env python3
+"""
+noita_eye_codec.py — Lookup-table-based encoder/decoder for the Noita Eye Cipher.
+
+Built entirely around four pre-computed lookup tables, with autokey arithmetic
+for the chained encryption/decryption.
+
+  TRIGRAM_TO_VALUE  : str  -> int    "200"  -> 50          (base-5 -> int)
+  VALUE_TO_TRIGRAM  : int  -> str    50     -> "200"       (int -> base-5)
+  VALUE_TO_LETTER   : int  -> str    62     -> 'o'         (cipher -> letter)
+  LETTER_TO_VALUES  : str  -> list   'o'    -> [3,12,16..] (letter -> homophones)
+
+ENCRYPTION pipeline:
+    letter -> pick_homophone(LETTER_TO_VALUES[letter])
+           -> apply autokey: c[i] = (p[i] + c[i-1]) mod 83
+           -> VALUE_TO_TRIGRAM[c[i]]
+           -> base-5 digit string
+
+DECRYPTION pipeline:
+    base-5 digit string -> 3-digit groups
+                        -> TRIGRAM_TO_VALUE[group]
+                        -> apply autokey: p[i] = (c[i] - c[i-1]) mod 83
+                        -> VALUE_TO_LETTER[p[i]]
+                        -> letter string
+
+USAGE:
+    # As a library
+    >>> from noita_eye_codec import encode, decode
+    >>> ciphertext = encode("Aino", message_id=50)
+    >>> plaintext = decode(ciphertext)
+
+    # CLI
+    $ python noita_eye_codec.py --tables           # print all lookup tables
+    $ python noita_eye_codec.py --encode "Aino"    # encode plaintext
+    $ python noita_eye_codec.py --decode "200..."  # decode ciphertext
+    $ python noita_eye_codec.py --self-test        # round-trip validation
+
+Author: Ben Bartunek (Null-H3x), 2026.  License: MIT.
+"""
+
+from __future__ import annotations
+
+import argparse
+import random
+import sys
+from typing import Iterable, Literal
+
+
+# ===========================================================================
+#                    SECTION 1: BUILD THE LOOKUP TABLES
+# ===========================================================================
+
+ALPHABET_SIZE = 83  # mod-N for autokey arithmetic
+
+
+# ---- Table 1 & 2: trigram <-> integer (covers all 125 base-5 codes) -------
+
+TRIGRAM_TO_VALUE: dict[str, int] = {}
+VALUE_TO_TRIGRAM: dict[int, str] = {}
+
+for _value in range(125):
+    _digits = (_value // 25, (_value // 5) % 5, _value % 5)
+    _trigram = f"{_digits[0]}{_digits[1]}{_digits[2]}"
+    TRIGRAM_TO_VALUE[_trigram] = _value
+    VALUE_TO_TRIGRAM[_value] = _trigram
+del _value, _digits, _trigram
+
+
+# ---- Table 3: cipher value -> Karelian letter (76 of 83 mapped) -----------
+
+VALUE_TO_LETTER: dict[int, str] = {
+    # tier-1: anchor-word bootstrap (Aino, Ahti, päivän, sun)
+    18: "A", 22: "A",                                        # 'A' (capital)
+    14: "t", 20: "t", 29: "t", 55: "t", 58: "t",
+    68: "t", 74: "t", 75: "t",                               # 't'
+    11: "i", 23: "i", 24: "i", 31: "i", 34: "i", 36: "i",
+    37: "i", 38: "i", 44: "i", 60: "i", 70: "i",             # 'i'
+    2:  "n", 19: "n", 26: "n", 40: "n", 67: "n",
+    77: "n", 81: "n",                                        # 'n'
+    3:  "o", 12: "o", 16: "o", 30: "o", 32: "o", 33: "o",
+    39: "o", 54: "o", 62: "o", 64: "o", 69: "o",
+    72: "o", 73: "o",                                        # 'o' (most homophones)
+    21: "h", 43: "h",                                        # 'h'
+    7:  "p",                                                 # 'p'
+    4:  "ä", 49: "ä", 78: "ä",                                # 'ä'
+    50: "v", 80: "v", 82: "v",                                # 'v'
+    35: "k", 46: "k", 47: "k", 48: "k", 52: "k",             # 'k'
+    27: "a", 66: "a", 79: "a",                                # 'a'
+    5:  "s", 9:  "s", 15: "s", 28: "s", 42: "s",             # 's'
+    6:  "e", 13: "e", 45: "e", 57: "e", 59: "e", 61: "e",    # 'e'
+    25: "u", 65: "u",                                        # 'u'
+    51: "r",                                                 # 'r'
+    53: "l",                                                 # 'l'
+    63: "m",                                                 # 'm'
+    41: "š",                                                 # 'š' (Karelian)
+    10: "d",                                                 # 'd' (Olonets)
+}
+
+# Cipher values without a confident letter assignment.
+# Frequency analysis suggests these encode y, j, ö (the missing letters).
+UNMAPPED_VALUES: tuple[int, ...] = (0, 8, 56, 71, 76)
+
+# Cipher values rejected as suspect (corpus-pollution false matches).
+EXCLUDED_VALUES: dict[int, str] = {
+    1: "n",   # only matched POS-tag fragments ('noun', 'propn')
+    17: "i",  # only matched placeholder lexicon entries
+}
+
+
+# ---- Table 4: letter -> all homophones (for encoding) ---------------------
+
+LETTER_TO_VALUES: dict[str, list[int]] = {}
+for _v, _l in VALUE_TO_LETTER.items():
+    LETTER_TO_VALUES.setdefault(_l, []).append(_v)
+for _l in LETTER_TO_VALUES:
+    LETTER_TO_VALUES[_l].sort()
+del _v, _l
+
+
+# ===========================================================================
+#                       SECTION 2: HOMOPHONE STRATEGIES
+# ===========================================================================
+
+HomophoneStrategy = Literal["lowest", "highest", "random", "round_robin"]
+
+# Per-letter index used by 'round_robin' to cycle through homophones
+_round_robin_state: dict[str, int] = {}
+
+
+def pick_homophone(letter: str,
+                   strategy: HomophoneStrategy = "random",
+                   rng: random.Random | None = None) -> int:
+    """
+    Pick one cipher value for `letter` using the given strategy.
+
+    Strategies:
+        lowest      - always pick the lowest-numbered homophone (deterministic)
+        highest     - always pick the highest-numbered (deterministic)
+        random      - uniformly random among homophones (most realistic)
+        round_robin - cycle through homophones in order
+
+    For unknown letters (e.g. '?'), uses an UNMAPPED_VALUES placeholder.
+    """
+    if letter == "?":
+        return UNMAPPED_VALUES[0]
+    if letter not in LETTER_TO_VALUES:
+        raise ValueError(f"Letter {letter!r} has no binding")
+
+    candidates = LETTER_TO_VALUES[letter]
+
+    if strategy == "lowest":
+        return candidates[0]
+    if strategy == "highest":
+        return candidates[-1]
+    if strategy == "random":
+        rng = rng or random
+        return rng.choice(candidates)
+    if strategy == "round_robin":
+        idx = _round_robin_state.get(letter, 0)
+        _round_robin_state[letter] = (idx + 1) % len(candidates)
+        return candidates[idx]
+    raise ValueError(f"Unknown homophone strategy: {strategy!r}")
+
+
+# ===========================================================================
+#                  SECTION 3: CORE ENCODE/DECODE (table-driven)
+# ===========================================================================
+
+def encode_letter(letter: str, prev_cipher: int,
+                  strategy: HomophoneStrategy = "random",
+                  rng: random.Random | None = None) -> int:
+    """
+    Encode one plaintext letter -> one cipher value using:
+        1. LETTER_TO_VALUES (pick a homophone)
+        2. autokey rule:  c[i] = (p[i] + c[i-1]) mod 83
+    """
+    plain_value = pick_homophone(letter, strategy, rng)
+    return (plain_value + prev_cipher) % ALPHABET_SIZE
+
+
+def decode_value(cipher: int, prev_cipher: int) -> str:
+    """
+    Decode one cipher value -> one plaintext letter using:
+        1. autokey rule:  p[i] = (c[i] - c[i-1]) mod 83
+        2. VALUE_TO_LETTER (lookup table)
+    """
+    plain_value = (cipher - prev_cipher) % ALPHABET_SIZE
+    return VALUE_TO_LETTER.get(plain_value, "?")
+
+
+# ===========================================================================
+#                       SECTION 4: PIPELINE FUNCTIONS
+# ===========================================================================
+
+def encode(plaintext: str, message_id: int = 0,
+           strategy: HomophoneStrategy = "random",
+           rng: random.Random | None = None,
+           output: Literal["digits", "trigrams", "values"] = "digits") -> str | list[int]:
+    """
+    Encode a plaintext string to cipher output.
+
+    Args:
+        plaintext: Karelian letters from VALUE_TO_LETTER's range. Whitespace
+                   is stripped. '?' is encoded as an UNMAPPED value.
+        message_id: c[0] (per-message identifier, 0..82). Different per message.
+        strategy: how to choose among homophones.
+        rng: optional random.Random for reproducibility.
+        output: 'digits' = "200203...", 'trigrams' = "200 203 ...", 'values' = [50, 53, ...]
+
+    Returns:
+        Encoded ciphertext in the requested format.
+    """
+    # Stage 1: clean input + map to plaintext values
+    plain_values: list[int] = []
+    for char in plaintext:
+        if char.isspace():
+            continue
+        plain_values.append(pick_homophone(char, strategy, rng))
+
+    # Stage 2: autokey encryption (using the lookup-derived plain values)
+    cipher_values: list[int] = [message_id % ALPHABET_SIZE]
+    for p in plain_values:
+        cipher_values.append((p + cipher_values[-1]) % ALPHABET_SIZE)
+
+    # Stage 3: emit in requested format
+    if output == "values":
+        return cipher_values
+    if output == "trigrams":
+        return " ".join(VALUE_TO_TRIGRAM[v] for v in cipher_values)
+    if output == "digits":
+        return "".join(VALUE_TO_TRIGRAM[v] for v in cipher_values)
+    raise ValueError(f"Unknown output format: {output!r}")
+
+
+def decode(ciphertext: str | Iterable[int],
+           input_format: Literal["auto", "digits", "trigrams", "values"] = "auto"
+           ) -> str:
+    """
+    Decode ciphertext to a plaintext letter string.
+
+    Args:
+        ciphertext: cipher values as digits, space-separated trigrams, or a list of ints.
+        input_format: 'auto' detects from input; otherwise specify explicitly.
+
+    Returns:
+        Plaintext string with '?' for unmapped/excluded cipher values.
+    """
+    # Stage 1: normalize input -> list of cipher values
+    if input_format == "values" or (input_format == "auto"
+                                     and not isinstance(ciphertext, str)):
+        cipher_values = list(ciphertext)
+    else:
+        text = ciphertext if isinstance(ciphertext, str) else "".join(ciphertext)
+        if input_format == "trigrams" or " " in text:
+            trigrams = text.split()
+        else:
+            text = "".join(c for c in text if c.isdigit())
+            if len(text) % 3 != 0:
+                raise ValueError(
+                    f"Digit count {len(text)} not divisible by 3"
+                )
+            trigrams = [text[i:i + 3] for i in range(0, len(text), 3)]
+        cipher_values = [TRIGRAM_TO_VALUE[t] for t in trigrams]
+
+    # Stage 2: autokey decryption (table lookups for letter rendering)
+    plaintext_chars: list[str] = []
+    for i in range(1, len(cipher_values)):
+        plain_val = (cipher_values[i] - cipher_values[i - 1]) % ALPHABET_SIZE
+        plaintext_chars.append(VALUE_TO_LETTER.get(plain_val, "?"))
+    return "".join(plaintext_chars)
+
+
+# ===========================================================================
+#                     SECTION 5: SELF-TEST + TABLE DISPLAY
+# ===========================================================================
+
+def self_test() -> bool:
+    """Verify all four lookup tables and the round-trip property."""
+    failures: list[str] = []
+
+    # Test 1: trigram tables are bijective on 0..124
+    if len(TRIGRAM_TO_VALUE) != 125:
+        failures.append(f"TRIGRAM_TO_VALUE has {len(TRIGRAM_TO_VALUE)} entries, expected 125")
+    if len(VALUE_TO_TRIGRAM) != 125:
+        failures.append(f"VALUE_TO_TRIGRAM has {len(VALUE_TO_TRIGRAM)} entries, expected 125")
+    for v in range(125):
+        if TRIGRAM_TO_VALUE[VALUE_TO_TRIGRAM[v]] != v:
+            failures.append(f"trigram round-trip failed for value {v}")
+            break
+
+    # Test 2: VALUE_TO_LETTER has 76 entries
+    if len(VALUE_TO_LETTER) != 76:
+        failures.append(f"VALUE_TO_LETTER has {len(VALUE_TO_LETTER)} entries, expected 76")
+
+    # Test 3: LETTER_TO_VALUES is consistent with VALUE_TO_LETTER
+    for v, letter in VALUE_TO_LETTER.items():
+        if v not in LETTER_TO_VALUES.get(letter, []):
+            failures.append(f"value {v} ({letter!r}) missing from LETTER_TO_VALUES")
+    total_homophones = sum(len(vs) for vs in LETTER_TO_VALUES.values())
+    if total_homophones != 76:
+        failures.append(f"LETTER_TO_VALUES sums to {total_homophones}, expected 76")
+
+    # Test 4: unmapped values are not in VALUE_TO_LETTER
+    for v in UNMAPPED_VALUES:
+        if v in VALUE_TO_LETTER:
+            failures.append(f"value {v} should be unmapped but has letter {VALUE_TO_LETTER[v]!r}")
+
+    # Test 5: 76 + 5 + 2 = 83
+    expected = len(VALUE_TO_LETTER) + len(UNMAPPED_VALUES) + len(EXCLUDED_VALUES)
+    if expected != ALPHABET_SIZE:
+        failures.append(f"76+5+2 = {expected}, expected {ALPHABET_SIZE}")
+
+    # Test 6: encode round-trips through decode (deterministic 'lowest' strategy)
+    test_phrases = ["Aino", "itki", "kevät", "okša", "Ahtio", "päivän"]
+    for phrase in test_phrases:
+        encoded = encode(phrase, message_id=42, strategy="lowest")
+        decoded = decode(encoded)
+        if decoded != phrase:
+            failures.append(f"round-trip failed: {phrase!r} -> {encoded!r} -> {decoded!r}")
+
+    # Test 7: encoding is non-deterministic with 'random' but still round-trips
+    rng = random.Random(0)  # seeded for reproducibility
+    for phrase in test_phrases:
+        encoded = encode(phrase, message_id=42, strategy="random", rng=rng)
+        decoded = decode(encoded)
+        if decoded != phrase:
+            failures.append(f"random-strategy round-trip failed: {phrase!r}")
+
+    # Test 8: known canonical first 10 east-1 values decode to "oAhtioiäi"
+    # (10 cipher values produce 9 plaintext chars since p[0] is skipped)
+    canonical_east1_first_10 = [50, 66, 5, 48, 62, 13, 75, 29, 24, 61]
+    expected_start = "oAhtioiäi"
+    decoded_start = decode(canonical_east1_first_10, input_format="values")
+    if decoded_start != expected_start:
+        failures.append(f"canonical east-1 decode: got {decoded_start!r}, "
+                        f"expected {expected_start!r}")
+
+    # Report
+    if failures:
+        print("SELF-TEST FAILED:")
+        for f in failures:
+            print(f"  - {f}")
+        return False
+    print("Self-test passed:")
+    print(f"  ✓ Trigram tables bijective on 0..124 (125 entries each)")
+    print(f"  ✓ VALUE_TO_LETTER has 76 entries (76 mapped values)")
+    print(f"  ✓ LETTER_TO_VALUES has {len(LETTER_TO_VALUES)} letters, "
+          f"{total_homophones} total homophones")
+    print(f"  ✓ UNMAPPED + EXCLUDED + MAPPED = "
+          f"{len(UNMAPPED_VALUES)}+{len(EXCLUDED_VALUES)}+{len(VALUE_TO_LETTER)} = 83")
+    print(f"  ✓ Round-trip verified for {len(test_phrases)} phrases (lowest + random)")
+    print(f"  ✓ Canonical east-1 first 10 values decode to 'oAhtioiäi' as expected")
+    return True
+
+
+def print_tables() -> None:
+    """Pretty-print all four lookup tables for human inspection."""
+    print(f"\n{'═' * 72}")
+    print(f"  TABLE 1: TRIGRAM_TO_VALUE   ({len(TRIGRAM_TO_VALUE)} entries)")
+    print(f"  TABLE 2: VALUE_TO_TRIGRAM   ({len(VALUE_TO_TRIGRAM)} entries)")
+    print(f"{'═' * 72}")
+    print("  (showing every 25th entry — bijective on 0..124)")
+    for v in [0, 25, 50, 75, 100, 124]:
+        print(f"    value {v:3d}  <->  trigram '{VALUE_TO_TRIGRAM[v]}'")
+
+    print(f"\n{'═' * 72}")
+    print(f"  TABLE 3: VALUE_TO_LETTER   ({len(VALUE_TO_LETTER)} entries)")
+    print(f"{'═' * 72}")
+    for v in range(83):
+        if v in VALUE_TO_LETTER:
+            print(f"  {v:3d} -> {VALUE_TO_LETTER[v]!r}")
+        elif v in UNMAPPED_VALUES:
+            print(f"  {v:3d} -> ?      (unmapped, likely y/j/ö)")
+        elif v in EXCLUDED_VALUES:
+            print(f"  {v:3d} -> ▒      (excluded: {EXCLUDED_VALUES[v]!r}, suspect)")
+
+    print(f"\n{'═' * 72}")
+    print(f"  TABLE 4: LETTER_TO_VALUES   "
+          f"({len(LETTER_TO_VALUES)} letters, "
+          f"{sum(len(v) for v in LETTER_TO_VALUES.values())} homophones)")
+    print(f"{'═' * 72}")
+    for letter in sorted(LETTER_TO_VALUES,
+                         key=lambda l: -len(LETTER_TO_VALUES[l])):
+        homophones = LETTER_TO_VALUES[letter]
+        print(f"  '{letter}'  ({len(homophones):2d} homophones): {homophones}")
+
+
+# ===========================================================================
+#                              SECTION 6: CLI
+# ===========================================================================
+
+def _main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        description="Lookup-table-based Noita Eye Cipher codec.",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--encode", metavar="PLAINTEXT",
+                       help="Encode plaintext to ciphertext digits")
+    group.add_argument("--decode", metavar="CIPHERTEXT",
+                       help="Decode ciphertext (digits or trigrams) to plaintext")
+    group.add_argument("--tables", action="store_true",
+                       help="Print all four lookup tables")
+    group.add_argument("--self-test", action="store_true",
+                       help="Run round-trip and consistency tests")
+
+    parser.add_argument("--id", type=int, default=42,
+                        help="Message ID c[0] for encoding (default: 42)")
+    parser.add_argument("--strategy",
+                        choices=["lowest", "highest", "random", "round_robin"],
+                        default="random",
+                        help="Homophone selection strategy (default: random)")
+    parser.add_argument("--seed", type=int,
+                        help="Random seed for reproducibility")
+    parser.add_argument("--format", choices=["digits", "trigrams", "values"],
+                        default="trigrams",
+                        help="Output format for --encode (default: trigrams)")
+
+    args = parser.parse_args(argv)
+
+    if args.self_test:
+        return 0 if self_test() else 1
+    if args.tables:
+        print_tables()
+        return 0
+    if args.encode is not None:
+        rng = random.Random(args.seed) if args.seed is not None else None
+        result = encode(args.encode, args.id, args.strategy, rng,
+                        output=args.format)
+        print(f"Encoded ({args.strategy}, id={args.id}, format={args.format}):")
+        print(f"  {result}")
+        roundtrip = decode(result if args.format != "values" else result,
+                           input_format=args.format)
+        print(f"Round-trip decode: {roundtrip!r}")
+        return 0
+    if args.decode is not None:
+        result = decode(args.decode)
+        print(f"Decoded: {result!r}")
+        n_total = len(result)
+        n_dec = sum(1 for c in result if c != "?")
+        pct = 100 * n_dec / n_total if n_total else 0
+        print(f"  ({n_dec}/{n_total} chars, {pct:.0f}% decoded)")
+        return 0
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(_main())

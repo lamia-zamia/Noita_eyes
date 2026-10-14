@@ -1,0 +1,145 @@
+import csv
+import random
+import sys
+from PIL import Image, ImageDraw
+
+
+INPUT_FILE = 'trigrams.csv'
+OUTPUT_FILE = 'noita_RANDOM_TEST.png'
+SCALE = 4 
+SYNC_MARKER = [66, 5]
+
+
+VECTOR_MAP = {
+    0: (0, 1), 1: (1, 0), 2: (-1, 0), 3: (0, -1), 4: (0, 0)
+}
+TRANSFORMS = {
+    4: lambda x, y: (x, y),
+    2: lambda x, y: (-x, y),
+    1: lambda x, y: (x, -y),
+    0: lambda x, y: (-x, -y),
+}
+PALETTE = {
+    0: (77, 109, 243), 2: (60, 180, 60), 4: (100, 200, 50), 
+    5: (220, 164, 54), 7: (180, 50, 50)
+}
+
+def get_base5_digits(val):
+    return [val // 25, (val % 25) // 5, val % 5]
+
+def get_base5_val(digits):
+    return digits[0] * 25 + digits[1] * 5 + digits[2]
+
+def parse_real_data(filename):
+    """Parses the actual CSV file."""
+    packets = []
+    try:
+        with open(filename, 'r') as f:
+            reader = csv.reader(f)
+            next(reader, None)
+            for row in reader:
+                if not row or len(row) < 3: continue
+                raw = [int(x.strip()) for x in row[2:] if x.strip().isdigit()]
+                stream = []
+                for i in range(0, len(raw), 3):
+                    chunk = raw[i:i+3]
+                    if len(chunk) == 3:
+                        stream.append(get_base5_val(chunk))
+                
+                # Find Sync
+                start = 0
+                for i in range(len(stream)-1):
+                    if stream[i:i+2] == SYNC_MARKER:
+                        start = i
+                        break
+                
+                if len(stream) > start + 15:
+                    packets.append({
+                        'data': stream[start:],
+                        'gx': stream[start+3],
+                        'gy': stream[start+4],
+                        'opcode': get_base5_digits(stream[start+10])[1],
+                        'layer': int(row[1].split()[-1]) if any(c.isdigit() for c in row[1]) else 0
+                    })
+    except: pass
+    return packets
+def generate_random_packets(template_packets):
+
+    fake_packets = []
+    for pkt in template_packets:
+        length = len(pkt['data'])
+        
+        # Randomize the drawing instructions (0-82)
+
+        random_stream = [random.randint(0, ALPHABET_SIZE-1) for _ in range(length)]
+        
+        fake_packets.append({
+            'data': random_stream,       
+            'gx': pkt['gx'],             
+            'gy': pkt['gy'],              
+            'opcode': pkt['opcode'],      
+            'layer': pkt['layer']         
+        })
+    return fake_packets
+
+def render_to_grid(packets, offset_x, offset_y, draw_obj):
+    """Draws a set of packets onto the main image."""
+    pixel_map = {}
+    for pkt in packets:
+        trans_func = TRANSFORMS.get(pkt['opcode'], TRANSFORMS[4])
+        lx, ly = 0, 0
+        gx_start, gy_start = pkt['gx'], pkt['gy']
+        
+        for val in pkt['data'][4:]:
+            digits = get_base5_digits(val)
+            pen_down = digits[0] > 0
+            dx, dy = VECTOR_MAP.get(digits[1], (0,0))
+            lx += dx
+            ly += dy
+            
+            tx, ty = trans_func(lx, ly)
+            fgx = -(gx_start + tx) 
+            fgy = -(gy_start + ty)
+            
+            if pen_down:
+                pixel_map[(fgx, fgy)] = pkt['layer']
+
+    if not pixel_map: return
+
+    xs = [k[0] for k in pixel_map]
+    ys = [k[1] for k in pixel_map]
+    min_x, min_y = min(xs), min(ys)
+    
+    for (x, y), layer in pixel_map.items():
+        draw_x = offset_x + (x - min_x) * SCALE
+        draw_y = offset_y + (y - min_y) * SCALE
+        col = PALETTE.get(layer, (100,100,100))
+        draw_obj.rectangle([draw_x, draw_y, draw_x+SCALE-1, draw_y+SCALE-1], fill=col)
+
+def run_simulation():
+    print("Parsing Real Data...")
+    real_packets = parse_real_data(INPUT_FILE)
+    if not real_packets: return
+
+
+    W, H = 1000, 400
+    img = Image.new('RGB', (W, H), (20, 20, 30))
+    draw = ImageDraw.Draw(img)
+
+
+    render_to_grid(real_packets, 20, 50, draw)
+    draw.text((20, 30), "REAL DATA (Noita)", fill=(255,255,255))
+
+
+
+    for i in range(4):
+        fake_data = generate_random_packets(real_packets)
+        x_pos = 250 + (i * 180)
+        render_to_grid(fake_data, x_pos, 50, draw)
+        draw.text((x_pos, 30), f"Random #{i+1}", fill=(200,200,200))
+
+    img.save(OUTPUT_FILE)
+    print(f"Comparison generated: {OUTPUT_FILE}")
+
+if __name__ == "__main__":
+    run_simulation()

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Typesetter</title>
+    <style>
+        body { margin: 0; overflow: hidden; background-color: #1a1a1a; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        #info {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            color: rgba(255, 255, 255, 0.8);
+            background: rgba(0, 0, 0, 0.6);
+            padding: 15px;
+            border-radius: 8px;
+            pointer-events: none; /* Let clicks pass through to the canvas */
+            user-select: none;
+            backdrop-filter: blur(4px);
+            font-size: 14px;
+            line-height: 1.6;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        #info h1 {
+            margin: 0 0 5px 0;
+            font-size: 18px;
+            color: #fff;
+        }
+        #loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 24px;
+            pointer-events: none;
+            transition: opacity 0.5s;
+        }
+        kbd {
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 3px;
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 1px 0 rgba(0,0,0,0.2),0 0 0 2px transparent inset;
+            color: #fff;
+            display: inline-block;
+            font-family: monospace;
+            font-size: 11px;
+            line-height: 1.4;
+            margin: 0 .1em;
+            padding: 0.1em 0.6em;
+            text-shadow: 0 1px 0 #000;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="info">
+        <h1>3D Builder</h1>
+        <div><kbd>A-Z</kbd> Spawn letter at <b>Cyan Box</b></div>
+        <div><kbd>L-Click</kbd> Select Object / Empty space to Deselect</div>
+        <div><kbd>Drag</kbd> Move selection (Gizmo)</div>
+        <div><kbd>R-Click + Drag</kbd> Rotate View</div>
+        <div><kbd>Del</kbd> Remove Selected Letter</div>
+    </div>
+    <div id="loading">Loading Font...</div>
+
+    <!-- Import Map to handle Three.js modules easily -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+
+    <script type="module">
+        import * as THREE from 'three';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+        import { TransformControls } from 'three/addons/controls/TransformControls.js';
+        import { FontLoader } from 'three/addons/loaders/FontLoader.js';
+        import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
+
+        // --- Setup Scene ---
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x222222); // Dark grey background
+        
+        // Fog to make the infinite grid look nicer and fade into the distance
+        scene.fog = new THREE.Fog(0x222222, 30, 90);
+
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.set(10, 15, 25);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.shadowMap.enabled = true; // Enable shadows for depth
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        document.body.appendChild(renderer.domElement);
+
+        // --- Lighting ---
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+        scene.add(ambientLight);
+
+        const dirLight = new THREE.DirectionalLight(0xffffff, 1.5);
+        dirLight.position.set(15, 30, 20);
+        dirLight.castShadow = true;
+        dirLight.shadow.mapSize.width = 2048;
+        dirLight.shadow.mapSize.height = 2048;
+        dirLight.shadow.camera.near = 0.5;
+        dirLight.shadow.camera.far = 100;
+        dirLight.shadow.camera.left = -50;
+        dirLight.shadow.camera.right = 50;
+        dirLight.shadow.camera.top = 50;
+        dirLight.shadow.camera.bottom = -50;
+        scene.add(dirLight);
+
+        // --- Grid ---
+        const gridHelper = new THREE.GridHelper(200, 200, 0x555555, 0x333333);
+        scene.add(gridHelper);
+
+        // Invisible plane for raycasting (to determine where to spawn text on the "floor")
+        const planeGeometry = new THREE.PlaneGeometry(1000, 1000);
+        const planeMaterial = new THREE.MeshBasicMaterial({ visible: false });
+        const groundPlane = new THREE.Mesh(planeGeometry, planeMaterial);
+        groundPlane.rotation.x = -Math.PI / 2;
+        scene.add(groundPlane);
+
+        // --- Camera Controls (Orbit) ---
+        const orbit = new OrbitControls(camera, renderer.domElement);
+        orbit.enableDamping = true; // Smooth motion
+        orbit.dampingFactor = 0.05;
+        
+        // Remap controls based on user request
+        orbit.mouseButtons = {
+            LEFT: THREE.MOUSE.PAN,
+            MIDDLE: THREE.MOUSE.DOLLY,
+            RIGHT: THREE.MOUSE.ROTATE
+        };
+        
+        // --- Transform Controls (The Gizmo) ---
+        const control = new TransformControls(camera, renderer.domElement);
+        control.addEventListener('dragging-changed', function (event) {
+            orbit.enabled = !event.value;
+        });
+        scene.add(control);
+
+        // --- Logic Variables ---
+        let loadedFont = null;
+        const objects = []; // Array to store created letters
+        const raycaster = new THREE.Raycaster();
+        const mouse = new THREE.Vector2();
+
+        // --- Create Spawn Point ---
+        const spawnGeo = new THREE.BoxGeometry(2, 2, 2);
+        const spawnMat = new THREE.MeshBasicMaterial({ color: 0x00ffff, wireframe: true });
+        const spawnPoint = new THREE.Mesh(spawnGeo, spawnMat);
+        spawnPoint.position.set(0, 1, 0); // Sit on floor
+        spawnPoint.userData.isSpawnPoint = true; 
+        scene.add(spawnPoint);
+        
+        // Load Font
+        const loader = new FontLoader();
+        loader.load('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/fonts/helvetiker_bold.typeface.json', function (font) {
+            loadedFont = font;
+            const loadingEl = document.getElementById('loading');
+            loadingEl.style.opacity = 0;
+            setTimeout(() => loadingEl.style.display = 'none', 500);
+            
+            // Initial Select Spawn Point
+            control.attach(spawnPoint);
+        });
+
+        // --- Helper: Create Text ---
+        function createText(char, position) {
+            if (!loadedFont) return;
+
+            const geometry = new TextGeometry(char, {
+                font: loadedFont,
+                size: 2,
+                height: 0.5,      // Thickness
+                curveSegments: 6,
+                bevelEnabled: true,
+                bevelThickness: 0.05,
+                bevelSize: 0.03,
+                bevelOffset: 0,
+                bevelSegments: 3
+            });
+
+            // Center the geometry
+            geometry.computeBoundingBox();
+            const centerOffset = - 0.5 * ( geometry.boundingBox.max.x - geometry.boundingBox.min.x );
+            geometry.translate(centerOffset, 0, 0);
+
+            // Random vibrant pastel color
+            const hue = Math.random();
+            const color = new THREE.Color().setHSL(hue, 0.8, 0.6);
+            
+            const material = new THREE.MeshStandardMaterial({ 
+                color: color,
+                roughness: 0.3,
+                metalness: 0.1
+            });
+            
+            const mesh = new THREE.Mesh(geometry, material);
+            mesh.position.copy(position);
+            mesh.position.y = 0; // Snap to floor
+            mesh.castShadow = true;
+            mesh.receiveShadow = true;
+
+            // Add custom property to identify as selectable
+            mesh.userData.isSelectable = true;
+
+            scene.add(mesh);
+            objects.push(mesh);
+            
+            // Auto-select the new object
+            control.attach(mesh);
+        }
+
+        // --- Event Listeners ---
+
+        // 1. Mouse Movement
+        function onPointerMove(event) {
+            mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+            mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+        }
+
+        // 2. Click (Selection logic)
+        function onPointerDown(event) {
+            // Only select on Left Click (button 0)
+            if(event.button !== 0) return;
+
+            raycaster.setFromCamera(mouse, camera);
+
+            // Check if we clicked Spawn Point OR existing letters
+            const interactables = [spawnPoint, ...objects];
+            const intersects = raycaster.intersectObjects(interactables, false);
+
+            if (intersects.length > 0) {
+                // We hit an object, attach Gizmo
+                const object = intersects[0].object;
+                
+                // If checking gizmo handles happens automatically in TransformControls,
+                // we just need to attach if we hit a scene object.
+                control.attach(object);
+            } else {
+                // We hit nothing selectable. 
+                // Check if we clicked the Gizmo handles themselves.
+                // We do this by intersecting EVERYTHING and seeing if a Gizmo part is first.
+                const allIntersects = raycaster.intersectObjects(scene.children, true);
+                
+                let clickedGizmo = false;
+                for(let hit of allIntersects) {
+                    if (hit.object.type === 'TransformControlsPlane' || 
+                        (hit.object.parent && hit.object.parent.type === 'TransformControlsGizmo')) {
+                        clickedGizmo = true;
+                        break;
+                    }
+                }
+
+                // If we didn't click the gizmo, and didn't click an object -> Deselect
+                if (!clickedGizmo) {
+                     control.detach();
+                }
+            }
+        }
+
+        // 3. Keyboard
+        window.addEventListener('keydown', function(event) {
+            // Prevent browser shortcuts for delete/backspace if focused
+            if (event.key === 'Backspace') {
+                // event.preventDefault(); 
+            }
+
+            if (!loadedFont) return;
+
+            // Handle Deletion
+            if (event.key === 'Delete' || event.key === 'Backspace') {
+                if (control.object && control.object !== spawnPoint) {
+                    const obj = control.object;
+                    control.detach();
+                    scene.remove(obj);
+                    // Remove from objects array
+                    const index = objects.indexOf(obj);
+                    if (index > -1) objects.splice(index, 1);
+                    
+                    if(obj.geometry) obj.geometry.dispose();
+                    if(obj.material) obj.material.dispose();
+                }
+                return;
+            }
+
+            // Handle Typing (Single printable characters)
+            if (event.key.length === 1) {
+                // Spawn at the Spawn Point's current location
+                createText(event.key, spawnPoint.position);
+            }
+        });
+
+        window.addEventListener('pointermove', onPointerMove);
+        window.addEventListener('pointerdown', onPointerDown);
+        
+        // Handle window resize
+        window.addEventListener('resize', onWindowResize, false);
+        function onWindowResize() {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+
+        // --- Animation Loop ---
+        function animate() {
+            requestAnimationFrame(animate);
+            orbit.update(); // Required if damping is enabled
+            renderer.render(scene, camera);
+        }
+
+        // Start
+        animate();
+    </script>
+</body>
+</html>

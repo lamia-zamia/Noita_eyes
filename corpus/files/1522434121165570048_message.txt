@@ -1,0 +1,46 @@
+```
+## Avenue A — structured-coloring enumeration + oracle decode  ⭐ BUILD FIRST                                                                                            
+                                                                                                                                                                         
+**Idea.** Enumerate deterministic candidate colorings; oracle-decode each with                                                                                           
+the Round-3 word LM; gate on English. Bypasses the *entire* search wall (no                                                                                              
+`4^26`, no annealing, no left-to-right beam) **iff** truth is structured. Cheap:                                                                                         
+~hundreds of decodes, seconds each, no memory risk. Honest either way — a clean                                                                                          
+negative excludes *these families*, not "deterministic coloring."                                                                                                        
+
+**Candidate families** (union of both consults, priority order):                                                                                                         
+                                                                                                                                                                         
+1. **6-bit / rank code conventions:** rank `A=0` and `A=1`, Caesar offsets                                                                                               
+   `(rank+k) mod 26`, reversed alphabet, 5-bit rank + one pad/parity bit in each                                                                                         
+   position, split into two octal triplets and take the two exposed high bits.                                                                                           
+2. **Binary / Gray projections:** all 2-bit *affine* projections of rank5,                                                                                               
+   `Gray(rank)`, bit-reversed rank — take any 2 of the (possibly XOR-combined)                                                                                           
+   bits as the class.                                                                                                                                                    
+3. **ASCII-derived:** upper/lowercase 7-bit ASCII two-bit projections,                                                                                                   
+   dropped-bit and chunk-boundary variants.                                                                                                                              
+4. **Historical 5-bit codes:** Bacon, Baudot/ITA2 letter codes, Polybius 5×5 /                                                                                           
+   6×5 coordinate parity or high-bit projections.                                                                                                                        
+5. **Simple partitions:** rank mod 4, rank blocks, frequency-rank blocks,                                                                                                
+   vowel/consonant + subclass.                                                                                                                                           
+6. **Keyword-permuted alphabets:** permute rank by a keyword *before* the above                                                                                          
+   projections — `PERMUTATION`, `REPRESENTATION`, `DESTINATION` (the `one`                                                                                               
+   theme), `NOITA`, `EYE`, `GROUP`, `GAK`, `ROTOR`.                                                                                                                      
+
+## Avenue G — repeated-span pattern-crib scan  ⭐ BUILD SECOND (codex)
+
+**Idea.** Attack the doubly-occurring ~34-letter repeated phrase *directly*,
+without dictionary DP or a score-ranked harvest (so it cannot hit the occ1
+explosion). For any candidate English span of the right length, require the
+**isomorph constraint** against the observed class pattern on the tied span:
+
+- same plaintext letter ⇒ same observed class, and
+- different observed classes ⇒ different plaintext letters.
+
+Scan a corpus / phrase list; a surviving span induces a partial coloring that
+**pins ~40% of the text's classes** (the phrase spans ~40% under the model).
+Cheap, falsifiable, and *independent of the head* — so it complements A and D.
+May fail if the plaintext is custom (not corpus phrasing); that is an honest,
+informative negative.
+
+**Vehicle.** Reuse `isoscan`'s translate-isomorph machinery over the 4-class
+token stream on the anchor span; new CLI subcommand or `pairclass` mode.
+```

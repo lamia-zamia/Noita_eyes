@@ -1,0 +1,100 @@
+Analysis of Results (Using Generated Random Data as "Real Data")
+
+The results demonstrate that when randomly generated data is tested as if it were the real dataset, none of the metrics detect deviations from the expected randomness. This aligns with the expectation that data created by a truly random process should not show significant anomalies compared to other random samples.
+
+---
+
+Results by Test:
+
+1. Chi-square (χ²):
+- Random Statistic (used as "real"): 84.5000
+- Average Statistic for Random Draws: 81.9407
+- p-value: 0.401840
+- Deviation Detected: No
+- Interpretation:
+  The Chi-square statistic for the test dataset falls within the range of values observed in other random samples.
+  No significant deviation is detected, confirming that the data resembles a random process.
+
+---
+
+2. Mean Absolute Deviation (MAD):
+- Random Statistic (used as "real"): 2.6672
+- Average Statistic for Random Draws: 2.8105
+- p-value: 0.269050
+- Deviation Detected: No
+- Interpretation:
+  MAD measures the average deviation of outcomes from uniform frequencies.
+  The test data produces MAD values typical for random processes, implying no atypical imbalance among frequencies.
+
+---
+
+3. Entropy:
+- Random Statistic (used as "real"): 4.3780
+- Average Statistic for Random Draws: 4.3787
+- p-value: 0.431840
+- Deviation Detected: No
+- Interpretation:
+  Entropy measures the degree of diversity and randomness in the data.
+  The entropy of the test dataset matches the expected level for a random process, indicating no lack of randomness.
+
+---
+
+4. Kolmogorov-Smirnov (KS):
+- Random Statistic (used as "real"): 0.0216
+- Average Statistic for Random Draws: 0.0250
+- p-value: 0.388060
+- Deviation Detected: No
+- Interpretation:
+  The KS statistic evaluates how similar the cumulative distribution function (CDF) of the dataset is to that of a random process.
+  The test dataset shows no significant deviation in its CDF, confirming alignment with randomness.
+
+---
+
+5. Standard Deviation (STD):
+- Random Statistic (used as "real"): 3.5648
+- Average Statistic for Random Draws: 3.4997
+- p-value: 0.402160
+- Deviation Detected: No
+- Interpretation:
+  STD measures the dispersion in frequencies across outcomes. 
+  The tested dataset’s standard deviation is typical for random draws, suggesting no unexpected variation across the bins.
+
+---
+
+6. Jarque-Bera Test (JB):
+- Random Statistic (used as "real"): 7.1881
+- Average Statistic for Random Draws: 3.1320
+- p-value: 0.084360
+- Deviation Detected: No
+- Interpretation:
+  JB analyzes the skewness and kurtosis of the distribution, ensuring the shape matches expectations of normality.
+  While the p-value is lower than for other metrics, it remains above 0.05, indicating no significant abnormality in the distribution's shape.
+
+---
+
+Summary of Findings:
+- All p-values are above the significance level (α = 0.05), suggesting no significant deviations from randomness in the tested dataset.
+- These results confirm the robustness of the random generation process, as the test dataset behaves consistently with randomness when compared to other simulated random datasets.
+
+---
+
+Definitions of Key Terms:
+
+1. Random Statistic (used as "real"):
+   The test statistic for the dataset under evaluation. It shows how the observed data behaves in comparison to random benchmarks.
+
+2. Average Statistic for Random Draws:
+   The mean value of the test statistic calculated from separate random samples. This represents a typical benchmark for randomness.
+
+3. p-value:
+   The probability of observing a test statistic at least as extreme as the one derived from the dataset, assuming the data is truly random.
+     - p < 0.05: Significant deviation from randomness (not random).
+     - p ≥ 0.05: No evidence to reject the hypothesis of randomness.
+
+4. Deviation Detected (Yes/No):
+   Indicates whether the test identified significant deviations from the behavior of other random datasets.
+
+---
+
+Final Note:
+These results validate the expected behavior of randomly generated data, as it aligns well with the range of statistics for random processes. This confirms that the tests operate as intended and are capable of detecting genuine deviations.
