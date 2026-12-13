@@ -1,0 +1,208 @@
+{
+  "as_of": "2026-12-13",
+  "range_semantics": "half-open [start,stop), UTC for timestamps",
+  "warning": "Provenance-backed candidate hypotheses; not evidence of true cipher. Benchmark, planted recovery, matched null before launch; no full scans automatically.",
+  "prior_completed": {
+    "poro_2020": [
+      [
+        0,
+        100000000
+      ]
+    ],
+    "msvc1": [
+      [
+        0,
+        100000000
+      ],
+      [
+        1483228800,
+        1640995200
+      ]
+    ],
+    "msvc2": [
+      [
+        0,
+        100000000
+      ],
+      [
+        1483228800,
+        1640995200
+      ]
+    ]
+  },
+  "queue": [
+    {
+      "tier": 0,
+      "family": "poro_2020",
+      "range": [
+        1512086400,
+        1603152000
+      ],
+      "count": 91065600,
+      "why": "Exact 2020 branch construction, no full epoch coverage. VectorShuffle introduced 2017-12-01; eyes publicly reported 2020-10-19. Scope is a prior, not an asserted creation date."
+    },
+    {
+      "tier": 1,
+      "family": "poro_2020_inverse",
+      "range": [
+        1,
+        1000001
+      ],
+      "why": "Direction convention for same shuffled list; new B family; low-budget pilot.",
+      "count": 1000000
+    },
+    {
+      "tier": 1,
+      "family": "poro_global_draw_remove",
+      "range": [
+        1,
+        1000001
+      ],
+      "why": "Combine two documented developer utilities; reverse no-warm shuffle. Composition speculative.",
+      "count": 1000000
+    },
+    {
+      "tier": 1,
+      "family": "poro_2020_reseed_twice",
+      "range": [
+        1,
+        1000001
+      ],
+      "why": "Two invocations of explicit-seed shuffle; repeated shuffling observed in CardCreator but not this exact algorithm.",
+      "count": 1000000
+    },
+    {
+      "tier": 1,
+      "family": "poro_2020_shared_initial",
+      "range": [
+        1,
+        1000001
+      ],
+      "why": "Same seeded shuffle used for base and initial deck; tests previously missing initial-deck variant. Speculative.",
+      "count": 1000000
+    },
+    {
+      "tier": 1,
+      "family": "poro_round_legacy",
+      "range": [
+        1,
+        1000001
+      ],
+      "why": "Historical 2012-2014 integer sampling. Older than VectorShuffle; low prior.",
+      "count": 1000000
+    },
+    {
+      "tier": 1,
+      "family": "msvc1_inverse",
+      "range": [
+        0,
+        1000000
+      ],
+      "condition": "native modulo parity first",
+      "why": "Inverse permutation convention.",
+      "count": 1000000
+    },
+    {
+      "tier": 1,
+      "family": "msvc2_inverse",
+      "range": [
+        0,
+        1000000
+      ],
+      "condition": "native modulo parity first",
+      "why": "CardCreator actually calls random_shuffle twice; inverse direction is hypothetical.",
+      "count": 1000000
+    },
+    {
+      "tier": 1,
+      "family": "msvc1_shared_initial",
+      "range": [
+        0,
+        1000000
+      ],
+      "condition": "native modulo parity first",
+      "why": "Nonidentity initial deck, speculative.",
+      "count": 1000000
+    },
+    {
+      "tier": 2,
+      "family": "msvc_reject1",
+      "range": [
+        0,
+        1000000
+      ],
+      "condition": "native probe matches, otherwise do not prioritize",
+      "why": "Candidate for bounded unbiased modulo mapping, not verified STL.",
+      "count": 1000000
+    },
+    {
+      "tier": 2,
+      "family": "msvc_reject2",
+      "range": [
+        0,
+        1000000
+      ],
+      "condition": "native probe matches, otherwise do not prioritize",
+      "why": "Two-pass version of rejection mapping.",
+      "count": 1000000
+    },
+    {
+      "tier": 2,
+      "family": "poro_2020",
+      "ranges_after_tier0": [
+        [
+          100000000,
+          1512086400
+        ],
+        [
+          1603152000,
+          2147483647
+        ],
+        [
+          4294967294,
+          4294967295
+        ]
+      ],
+      "condition": "Only if further evidence or favorable measured budget",
+      "why": "Canonical complement excluding completed range and tier0; one degenerate high state."
+    },
+    {
+      "tier": 2,
+      "family": "msvc1",
+      "ranges": [
+        [
+          100000000,
+          1483228800
+        ],
+        [
+          1640995200,
+          2147483648
+        ]
+      ],
+      "condition": "native parity and reason to expand",
+      "why": "Canonical lower-31-bit complement."
+    },
+    {
+      "tier": 2,
+      "family": "msvc2",
+      "ranges": [
+        [
+          100000000,
+          1483228800
+        ],
+        [
+          1640995200,
+          2147483648
+        ]
+      ],
+      "condition": "native parity and reason to expand",
+      "why": "Canonical lower-31-bit complement."
+    }
+  ],
+  "aliases": {
+    "park_miller_no_warm_to_warm": "seed*1407677000 % 2147483647 for 1<=seed<2147483647",
+    "msvc_canonical": "seed & 0x7fffffff",
+    "fast_random_semantic_seed": "(seed ^ 12) & 0x7fffffff",
+    "poro_degenerate_high_state_raw_seed": 4294967294
+  }
+}
